@@ -102,7 +102,9 @@ body:has(dialog[open]) {overflow:hidden}
 .text {max-width:770px; margin:66px auto 110px}
 .text h1 {font-size:clamp(3rem,6vw,4.6rem)}
 .text h2 {margin-top:2em; font-size:2rem}
-.text img {margin-top:26px}
+.text nav {flex-wrap:wrap; gap:6px 20px; justify-content:flex-start; margin-top:18px}
+.text figure {margin:24px 0}
+.text figcaption {margin-top:10px; font-size:.94rem; color:var(--muted)}
 .text a {color:var(--green)}
 .text table {width:100%; border-collapse:collapse; margin-top:20px}
 th,td {padding:.72em 1em .72em 0; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
