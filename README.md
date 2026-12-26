@@ -2,7 +2,7 @@
 
 An offline football management game for Apple Silicon Macs, built with Rust, Bevy and Blender. Take SV Eichenau through two amateur divisions or manage a top-flight club in Europe. Change the press at half-time, compare your team’s positions on the heatmap and plan training from the match report. The game is single-player and the interface is in German.
 
-[Build on macOS](#build-and-verification) · [First match](#first-match) · [Training](#from-match-to-training) · [Heatmaps](#reading-the-heatmap) · [Model calibration](docs/calibration.md)
+[Website and match replay](https://hendrikreh.github.io/platzelf/) · [Build on macOS](#build-and-verification) · [First match](#first-match) · [Training](#from-match-to-training) · [Heatmaps](#reading-the-heatmap) · [Model calibration](docs/calibration.md)
 
 ![Platzelf matchday](docs/spieltag.png)
 
