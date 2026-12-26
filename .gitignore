@@ -16,3 +16,6 @@
 *.db
 .beads-credential-key
 *.gate.lock*
+
+# Generated locally from art/ground.py
+/art/Heidepark.blend
