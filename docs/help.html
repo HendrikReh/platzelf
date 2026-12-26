@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platzelf · Help and controls</title>
+  <meta name="description" content="Build Platzelf, find your way around the German controls, change tactics, plan training and locate your saved careers on Mac.">
+  <link rel="canonical" href="https://hendrikreh.github.io/platzelf/help.html">
+  <link rel="icon" href="web/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap bar">
+    <a class="brand" href="./"><img src="web/logo.svg" width="44" height="44" alt="">Platzelf</a>
+    <nav aria-label="Main"><a href="./">Overview</a><a href="./#install">Install</a><a href="privacy.html">Privacy</a><a class="outline" href="https://github.com/HendrikReh/platzelf">GitHub ↗</a></nav>
+  </header>
+  <main class="wrap text" id="main">
+    <p class="eyebrow">Help and controls</p>
+    <h1>From kick-off to the next training session</h1>
+    <p>The menus are in German. Here’s how to get through your first week and what to try if something goes wrong.</p>
+    <h2 id="first">How do I start?</h2>
+    <p>Follow the <a href="./#install">Mac build instructions</a>. Choose <strong lang="de">Spiel starten</strong> to manage SV Eichenau. For a professional club, choose <strong lang="de">Karriere auswählen</strong>, select a country and click a club. The green stripe marks teams that start in the Champions League.</p>
+    <table>
+      <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Space</th><td>Start, pause or resume a match.</td></tr>
+        <tr><th scope="row" lang="de">Anpfiff</th><td>Kick off. Select a speed from 1× to 128×.</td></tr>
+        <tr><th scope="row" lang="de">Bis Halbzeit / Bis Abpfiff</th><td>Advance to half-time or the final whistle.</td></tr>
+        <tr><th scope="row" lang="de">Taktik</th><td>Choose a formation, attacking approach and pressing intensity.</td></tr>
+        <tr><th scope="row" lang="de">Kader</th><td>Compare players and open their profiles.</td></tr>
+        <tr><th scope="row" lang="de">Liga</th><td>See results, standings and scorers.</td></tr>
+        <tr><th scope="row" lang="de">Verein</th><td>Check finances, ticket prices and club facilities.</td></tr>
+        <tr><th scope="row">Esc</th><td>Return to the main menu from play. The game pauses and saves.</td></tr>
+      </tbody>
+    </table>
+    <h2>How do I make a substitution?</h2>
+    <p>Pause and open <strong lang="de">Taktik</strong>. Drag a substitute onto a starter, or click the two players in turn. You have five substitutions after kick-off. In a professional career, use the bench page selector to see the rest of the squad.</p>
+    <h2>How do I send a player down the wing?</h2>
+    <p>With the match paused, switch off the heatmap. Enable <strong lang="de">Laufwege</strong> in the tactics panel. Click one of your outfield players and then open space. The orange line marks the target. Each of the three runs is tied to a position, so a substitute inherits it.</p>
+    <h2>What changed after half-time?</h2>
+    <p>Change your formation, approach or pressing intensity, then let play continue. Open <strong lang="de">Heatmap → Taktikvergleich</strong> and select <strong lang="de">Differenz</strong>. Orange shows more time in a zone after the change, blue less. Compare longer stretches of play and check the score and any red cards before drawing conclusions.</p>
+    <h2>How do I plan training?</h2>
+    <p>After the final whistle, select <strong lang="de">Statistik → Analyse &amp; Training</strong>. Accept the recommendations or choose two drills. In <strong lang="de">Gruppen</strong>, set duration, intensity and space. A personal focus takes priority over the group plan until you select <strong>Auto</strong>.</p>
+    <p>Choose <strong lang="de">Nächster Spieltag</strong> to advance and apply training. At the end of the season, open <strong lang="de">Saisonbilanz</strong> to review the table before starting the next year.</p>
+    <h2 id="saves">Where is my career?</h2>
+    <p>Use <strong lang="de">Fortsetzen</strong> for the most recent career. To switch, select the original starting club under <strong lang="de">Karriere</strong>. To make a backup, close the app and use Finder’s Go to Folder command with <code>~/Library/Application Support/Platzelf/</code>. Copy the whole folder somewhere safe.</p>
+    <h2>How do I change sound or display size?</h2>
+    <p>Press Esc, then select <strong lang="de">Einstellungen</strong>. Use <strong lang="de">Ton testen</strong> for a whistle. The crowd plays while the match runs. Select <strong lang="de">Fenster</strong> for a window sized to your screen or <strong lang="de">Vollbild</strong> for full screen. The plus and minus controls cover 14 to 38 inches in one-inch steps.</p>
+    <h2>The build failed. What should I check?</h2>
+    <p>Check that <code>cargo --version</code> works, that you’re in the folder containing <code>bundle.sh</code> and that Apple’s command line tools are installed. Run <code>xcode-select --install</code> if they are missing. The first build needs internet access to download Rust dependencies.</p>
+    <p>For more detail, see the <a href="https://github.com/HendrikReh/platzelf#readme">project guide</a>. You can <a href="https://github.com/HendrikReh/platzelf/issues">report a problem on GitHub</a> with your Mac model, macOS version and steps to reproduce it. Remove personal paths and private information before posting.</p>
+  </main>
+  <footer><div class="wrap"><span>© 2026 Hendrik Reh</span><a href="./">Platzelf</a><a href="./#install">Install</a><a href="privacy.html">Privacy</a></div></footer>
+</body>
+</html>
