@@ -1,0 +1,18 @@
+/target/
+/dist/
+*.blend1
+.DS_Store
+
+# Local design notes, editor integrations and issue database
+/docs/history.md
+/.agents/
+/.beads/
+/.claude/
+/.codex/
+/.cursor/
+/AGENTS.md
+/CLAUDE.md
+.dolt/
+*.db
+.beads-credential-key
+*.gate.lock*
