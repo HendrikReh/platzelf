@@ -17,19 +17,19 @@ pub fn show(c: &Canvas, a: &mut AppState, texture: TextureId, space: bool) {
         true,
     );
     let status = match m.time {
-        0 => "Vor Anpfiff",
-        2700 if !a.running => "Halbzeit",
-        5400 => "Abpfiff",
-        _ if !a.running => "Pause",
-        1..=2700 => "1. Halbzeit",
-        _ => "2. Halbzeit",
+        0 => tr!("match.before"),
+        2700 if !a.running => tr!("match.half_time"),
+        5400 => tr!("match.full_time"),
+        _ if !a.running => tr!("match.paused"),
+        1..=2700 => tr!("match.first_half"),
+        _ => tr!("match.second_half"),
     };
     c.txt(cx, 158., status, 12., LIME, MID, true);
     for (s, kit) in KIT.into_iter().enumerate() {
         let d = if s == 0 { -1. } else { 1. };
         let align = if s == 0 { RIGHT } else { LEFT };
         let x = cx + d * pw * 0.154;
-        c.crest(x + d * 183., 125., 26., m.ids[s], kit);
+        c.crest(x + d * 183., 125., 26., m.ids[s]);
         c.txt(
             x,
             118.,
@@ -48,8 +48,8 @@ pub fn show(c: &Canvas, a: &mut AppState, texture: TextureId, space: bool) {
             143.,
             format!(
                 "{}    ·    {}",
-                ["Heim", "Gast"][s],
-                SHAPES[a.g.teams[m.ids[s]].shape]
+                tr!(["common.home", "common.away"][s]),
+                SHAPES[m.tactics[s].shape]
             ),
             13.,
             kit,
@@ -83,7 +83,7 @@ pub fn show(c: &Canvas, a: &mut AppState, texture: TextureId, space: bool) {
     let board = !a.running && a.screen.panel == 0 && !a.screen.heat;
     let location = |s: usize, i: usize| {
         if board {
-            base(a.g.teams[m.ids[s]].shape, i, s)
+            base(m.tactics[s].shape, i, s)
         } else {
             interp(a.old[s][i], m.pos[s][i])
         }
@@ -173,7 +173,7 @@ pub fn show(c: &Canvas, a: &mut AppState, texture: TextureId, space: bool) {
                     kit
                 },
             );
-            c.txt(x, y + 0.3, p + 1, 13., BG, MID, true);
+            c.txt(x, y + 0.3, t.players[p].shirt, 13., BG, MID, true);
             if m.stats[s][p].yellow > 0 {
                 c.fill([x + 9., y - 14., 6., 9.], C::YELLOW, 1.);
             }
@@ -206,19 +206,19 @@ pub fn show(c: &Canvas, a: &mut AppState, texture: TextureId, space: bool) {
         c.dot(bx + 4.9 * angle.sin(), by + 4.9 * angle.cos(), 1.1, BG);
     }
     if a.running
-        && let Some(e) = m.log.iter().rev().find(|e| {
-            matches!(
-                e.label.as_str(),
-                "Tor" | "Gelb" | "Gelb-Rot" | "Rot" | "Wechsel" | "Elfmeter"
-            )
-        })
+        && let Some(e) = m.log.iter().rev().find(|e| e.note.headline())
         && m.time - e.second < (3u32 << a.g.speed).clamp(6, 100)
     {
         c.fill([cx - 157., fy + 9., 314., 31.], BG, 8.);
         c.txt(
             cx,
             fy + 24.,
-            format!("{}′   {}    {}", e.second.div_ceil(60), e.label, e.detail),
+            format!(
+                "{}   {}    {}",
+                tr!("unit.minutes", n = e.second.div_ceil(60)),
+                e.label(),
+                e.detail(&a.g.teams[m.ids[e.side]])
+            ),
             14.,
             KIT[e.side],
             MID,
@@ -247,7 +247,12 @@ pub fn show(c: &Canvas, a: &mut AppState, texture: TextureId, space: bool) {
     let old_panel = a.screen.panel;
     c.tabs(
         [sx + 8., 78., 307., 50.],
-        &["Taktik", "Statistik", "Ticker", "Heatmap"],
+        &[
+            tr!("match.tactics"),
+            tr!("match.stats"),
+            tr!("match.ticker"),
+            tr!("match.heatmap"),
+        ],
         &mut a.screen.panel,
     );
     if a.screen.panel == 3 && old_panel != 3 {
@@ -265,9 +270,17 @@ pub fn show(c: &Canvas, a: &mut AppState, texture: TextureId, space: bool) {
     {
         let (x, y) = (c.mouse.x / c.k, c.mouse.y / c.k);
         c.dot(x, y, 15., KIT[a.g.side()]);
-        c.txt(x, y, p + 1, 15., BG, MID, true);
+        c.txt(x, y, a.g.club().players[p].shirt, 15., BG, MID, true);
     }
     playback(c, a, pw, space);
+}
+/// Decisions still open at kick-off go to the assistant.
+fn kick_off(a: &mut AppState) {
+    if a.g.live.time == 0 {
+        a.g.delegate_cards();
+        a.old = a.g.live.pos;
+        a.old_ball = a.g.live.ball;
+    }
 }
 fn playback(c: &Canvas, a: &mut AppState, w: f32, space: bool) {
     let y = c.h - 76.;
@@ -286,9 +299,11 @@ fn playback(c: &Canvas, a: &mut AppState, w: f32, space: bool) {
         c.txt(
             140.,
             y + 28.,
-            if let Some(e) = &a.g.europe
-                && e.active
-                && let Some(k) = a.g.midweek()
+            if let Some(k) = a.g.cup_round().filter(|_| a.g.midweek) {
+                cup_result(&a.g, k)
+            } else if let e = &a.g.europe
+                && a.g.midweek
+                && let Some(k) = a.g.midweek_round()
                 && k >= 9
                 && (k % 2 == 1 || k == 16)
             {
@@ -296,59 +311,49 @@ fn playback(c: &Canvas, a: &mut AppState, w: f32, space: bool) {
                 format!(
                     "{}{}",
                     if win {
-                        if k == 16 { "Titel gewonnen" } else { "Weiter" }
+                        if k == 16 {
+                            tr!("match.title_won")
+                        } else {
+                            tr!("match.advanced")
+                        }
                     } else {
-                        "Ausgeschieden"
+                        tr!("match.knocked_out")
                     },
                     if e.shootouts
                         .iter()
                         .any(|(i, id)| *i == k && a.g.live.ids.contains(id))
                     {
-                        " · i. E."
+                        tr!("match.on_penalties")
                     } else {
                         ""
                     }
                 )
             } else {
-                format!("Abpfiff    ·    {} Zuschauer", a.g.live.crowd)
+                tr!("match.full_time_crowd", n = whole(a.g.live.crowd as i64))
             },
             15.,
             SUB,
             LEFT,
             true,
         );
-        if a.g.day + 1 == a.g.rounds() {
-            let offer = (a.g.manager + 7 + a.g.year % 5) % a.g.teams.len();
-            if c.btn(
-                [w - 398., y + 9., 215., 38.],
-                format!("Angebot · {}", c.club(offer)),
-                a.screen.job.is_some(),
-            ) {
-                a.screen.job = if a.screen.job.is_some() {
-                    None
-                } else {
-                    Some(offer)
-                };
-            }
-        }
         if c.btn(
             [w - 166., y + 9., 172., 38.],
-            if a.g.day + 1 == a.g.rounds() {
-                "Saisonbilanz"
+            if a.g.last_day() {
+                tr!("menu.review")
             } else {
                 if a.g.gap(a.g.manager) == 3 {
-                    "Champions League"
+                    tr!("match.next_europe")
                 } else {
-                    "Nächster Spieltag"
+                    tr!("match.next")
                 }
             },
             true,
         ) {
-            if a.g.day + 1 == a.g.rounds() {
+            if a.g.last_day() {
                 a.menu(Page::Season);
                 return;
             }
-            a.g.next(a.screen.job);
+            a.g.next();
             a.screen = Screen::new(&a.g);
             a.screen.fonts = true;
             a.dirty = true;
@@ -359,15 +364,16 @@ fn playback(c: &Canvas, a: &mut AppState, w: f32, space: bool) {
     if c.btn(
         play,
         if a.running {
-            "    Pause"
+            tr!("match.pause")
         } else if time == 0 {
-            "    Anpfiff"
+            tr!("match.kick_off")
         } else {
-            "    Weiter"
+            tr!("match.continue")
         },
         true,
     ) || space
     {
+        kick_off(a);
         a.running = !a.running;
         a.screen.selected = None;
     }
@@ -389,13 +395,14 @@ fn playback(c: &Canvas, a: &mut AppState, w: f32, space: bool) {
     if c.btn(
         [w - 140., y + 9., 145., 38.],
         if time < 2700 {
-            "Bis Halbzeit  »"
+            tr!("match.to_half")
         } else {
-            "Bis Abpfiff  »"
+            tr!("match.to_full")
         },
         false,
     ) {
         a.running = false;
+        kick_off(a);
         a.g.live.until(
             if time < 2700 { 2700 } else { 5400 },
             &a.g.teams,
@@ -407,21 +414,71 @@ fn playback(c: &Canvas, a: &mut AppState, w: f32, space: bool) {
         a.dirty = true;
     }
 }
+/// Who goes through, and after how many penalties.
+fn cup_result(g: &Game, round: usize) -> String {
+    let cup = &g.cup;
+    let line = cup
+        .results
+        .get(round)
+        .and_then(|r| r.iter().find(|l| l.ids.contains(&g.manager)));
+    let Some(line) = line else {
+        return String::new();
+    };
+    let won = cup.winner_of(round, line) == g.manager;
+    let text = match (won, round) {
+        (true, 6) => tr!("match.cup_won"),
+        (true, _) => tr!("match.advanced"),
+        _ => tr!("match.knocked_out"),
+    };
+    let s = g.side();
+    let pens = cup
+        .shootouts
+        .iter()
+        .find(|p| p.round == round && p.ids == line.ids)
+        .map_or(String::new(), |p| {
+            tr!("cup.pens", a = p.goals[s], b = p.goals[1 - s])
+        });
+    format!("{text}{pens}")
+}
 fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
     let s = a.g.side();
+    let scouted = a.g.scouted();
+    let usual = a.g.live.time < 300;
     let t = &mut a.g.teams[a.g.manager];
     let m = &mut a.g.live;
     let over = m.time == 5400;
+    let mut changed = false;
     for (j, (title, items, value)) in [
-        ("FORMATION", SHAPES, &mut t.shape),
-        ("SPIELWEISE", PLAN, &mut t.plan),
-        ("PRESSING", ["Tief", "Mittel", "Hoch"], &mut t.press),
+        (tr!("tactics.shape"), SHAPES, &mut t.shape),
+        (
+            tr!("tactics.plan"),
+            all(["tactics.defensive", "tactics.balanced", "tactics.attacking"]),
+            &mut t.plan,
+        ),
+        (
+            tr!("tactics.press"),
+            [
+                tr!("tactics.low"),
+                tr!("tactics.medium"),
+                tr!("tactics.high"),
+            ],
+            &mut t.press,
+        ),
     ]
     .into_iter()
     .enumerate()
     {
-        let y = 152. + j as f32 * 73.;
+        let y = 152. + j as f32 * 70.;
         c.label(x, y, title);
+        // Every choice has a counter. Show who has the better of it.
+        if let Some(other) = scouted {
+            let (word, color) = match m.tactics[s].edges(other)[j] {
+                1 => (tr!("tactics.ahead"), LIME),
+                -1 => (tr!("tactics.behind"), ORANGE),
+                _ => (tr!("tactics.even"), SUB),
+            };
+            c.txt(x + 289., y, word, 12., color, RIGHT, true);
+        }
         if let Some(i) = c.group([x, y + 14., 289., 36.], &items, *value)
             && !over
         {
@@ -429,40 +486,65 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
             if m.time == 0 && j == 0 {
                 m.pos[s] = std::array::from_fn(|slot| base(i, slot, s))
             }
-            a.dirty = true;
+            changed = true;
         }
     }
-    c.line(x, 368., x + 289., 368., EDGE, 1.);
-    c.label(x, 390., "ERSATZBANK");
+    if changed {
+        m.sync(&a.g.teams);
+        a.dirty = true;
+    }
+    let t = &a.g.teams[a.g.manager];
+    let plan = match scouted {
+        Some(p) if usual => tr!("tactics.usually", plan = p.text()),
+        Some(p) => tr!("tactics.opponent", plan = p.text()),
+        None => tr!("tactics.unknown").into(),
+    };
+    c.txt(x, 360., plan, 12., KIT[1 - s], LEFT, true);
+    let read = m.read[s];
+    c.txt(
+        x,
+        379.,
+        tr!([
+            "tactics.read_little",
+            "tactics.read_some",
+            "tactics.read_well"
+        ][usize::from(read > 0.2) + usize::from(read > 0.5)]),
+        12.,
+        if read > 0.5 { ORANGE } else { SUB },
+        LEFT,
+        false,
+    );
+    c.line(x, 394., x + 289., 394., EDGE, 1.);
+    c.label(x, 416., tr!("tactics.bench"));
     c.txt(
         x + 289.,
-        390.,
-        format!("{} / 5 Wechsel", m.subs[s]),
+        416.,
+        tr!("tactics.changes", n = m.subs[s]),
         12.,
         SUB,
         RIGHT,
         false,
     );
-    let mut y = 422.;
+    let mut y = 448.;
     let mut reserves: Vec<_> = (0..t.players.len())
         .filter(|p| !m.line[s].contains(p))
         .collect();
     reserves.sort_by_key(|&p| m.stats[s][p].sent);
-    let pages = reserves.len().div_ceil(7);
+    let pages = reserves.len().div_ceil(6);
     if pages > 1
         && c.btn(
-            [x + 100., 376., 82., 27.],
+            [x + 100., 402., 82., 27.],
             format!("{} / {}  ›", a.screen.reserve_page + 1, pages),
             false,
         )
     {
         a.screen.reserve_page = (a.screen.reserve_page + 1) % pages;
     }
-    for p in reserves.into_iter().skip(a.screen.reserve_page * 7).take(7) {
+    for p in reserves.into_iter().skip(a.screen.reserve_page * 6).take(6) {
         let player = &t.players[p];
         let st = &m.stats[s][p];
         let b = [x, y - 14., 289., 28.];
-        let disabled = st.seconds > 0 || player.ban > 0 || st.sent;
+        let disabled = st.seconds > 0 || !player.available() || st.sent;
         let hot = c.over(b);
         if hot || a.screen.selected == Some((s, p)) {
             c.fill(b, BAR, 5.)
@@ -476,13 +558,13 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
         c.txt(
             x + 15.,
             y,
-            p + 1,
+            player.shirt,
             13.,
             if disabled { SUB } else { KIT[s] },
             MID,
             true,
         );
-        c.txt(x + 38., y, &player.role, 12., SUB, LEFT, true);
+        c.txt(x + 38., y, player.role.short(), 12., SUB, LEFT, true);
         c.txt(
             x + 77.,
             y,
@@ -497,11 +579,15 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
                 x + 286.,
                 y,
                 if st.sent {
-                    "Rot"
+                    tr!("event.red")
                 } else if st.seconds > 0 {
-                    "Aus"
+                    tr!("common.off")
                 } else {
-                    "Sperre"
+                    if player.injury.is_some() {
+                        tr!("tactics.injured")
+                    } else {
+                        tr!("tactics.banned")
+                    }
                 },
                 12.,
                 RED,
@@ -511,15 +597,7 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
         } else {
             c.fill([x + 201., y - 2., 40., 4.], EDGE, 2.);
             c.fill([x + 201., y - 2., st.fit * 0.4, 4.], LIME, 2.);
-            c.txt(
-                x + 286.,
-                y,
-                format!("{:.0} %", st.fit),
-                12.,
-                SUB,
-                RIGHT,
-                false,
-            );
+            c.txt(x + 286., y, percent(st.fit.round()), 12., SUB, RIGHT, false);
         }
         y += 29.;
     }
@@ -533,7 +611,13 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
         c.txt(
             x + 12.,
             y + 15.,
-            format!("{}  {} {}   ·   {}", p + 1, pl.first, pl.name, pl.role),
+            format!(
+                "{}  {} {}   ·   {}",
+                pl.shirt,
+                pl.first,
+                pl.name,
+                pl.role.short()
+            ),
             14.,
             KIT[s],
             LEFT,
@@ -542,11 +626,13 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
         c.txt(
             x + 12.,
             y + 36.,
-            format!(
-                "Stärke {:.0}    Fitness {:.0} %    {:.1} km",
-                i.map_or(pl.overall(), |slot| pl.rating_at(t.shape, slot, st.fit)),
-                st.fit,
-                st.meters / 1000.
+            tr!(
+                "tactics.player_line",
+                rating = i
+                    .map_or(pl.overall(), |slot| pl.rating_at(t.shape, slot, st.fit))
+                    .round(),
+                fit = percent(st.fit.round()),
+                km = tr!("unit.km", n = dec(st.meters / 1000., 1))
             ),
             13.,
             INK,
@@ -565,15 +651,23 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
                     a.dirty = true;
                     a.screen.selected = None;
                 }
-                c.txt(x + 12., y + 56., "Laufweg löschen", 13., ORANGE, LEFT, true);
+                c.txt(
+                    x + 12.,
+                    y + 56.,
+                    tr!("tactics.run_clear"),
+                    13.,
+                    ORANGE,
+                    LEFT,
+                    true,
+                );
             } else {
                 c.txt(
                     x + 12.,
                     y + 56.,
                     if t.runs.iter().flatten().count() < 3 {
-                        "Für Laufweg aufs freie Feld klicken"
+                        tr!("tactics.run_add")
                     } else {
-                        "Alle drei Laufwege sind belegt"
+                        tr!("tactics.run_full")
                     },
                     13.,
                     ORANGE,
@@ -586,9 +680,9 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
                 x + 12.,
                 y + 56.,
                 if s == a.g.side() && !over {
-                    "Zum Tausch einen Feldspieler wählen"
+                    tr!("tactics.swap")
                 } else {
-                    "Spielerdetails"
+                    tr!("tactics.details")
                 },
                 12.,
                 SUB,
@@ -597,12 +691,20 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
             );
         }
         if c.hit([x + 5., y, 240., 30.]) {
-            a.screen.page = 1;
-            a.screen.profiles = true;
+            a.screen.page = tab::SQUAD;
+            a.screen.squad_tab = 1;
             a.screen.roster = s;
             a.running = false;
         }
-        c.txt(x + 224., y + 15., "Profil ›", 12., SUB, MID, true);
+        c.txt(
+            x + 224.,
+            y + 15.,
+            tr!("tactics.profile"),
+            12.,
+            SUB,
+            MID,
+            true,
+        );
         if c.hit([x + 255., y, 34., 32.]) {
             a.screen.selected = None
         }
@@ -612,9 +714,9 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
             x + 13.,
             y + 21.,
             if t.runs.iter().any(Option::is_some) {
-                format!("Laufwege   ·   {} % einstudiert", t.practice * 10)
+                tr!("tactics.runs", n = percent(t.practice * 10))
             } else {
-                "Aufstellung".into()
+                tr!("tactics.lineup").into()
             },
             14.,
             INK,
@@ -624,7 +726,7 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
         c.txt(
             x + 13.,
             y + 40.,
-            "Spieler anklicken für Details oder",
+            tr!("tactics.hint_click"),
             13.,
             SUB,
             LEFT,
@@ -633,7 +735,7 @@ fn tactics(c: &Canvas, a: &mut AppState, x: f32) {
         c.txt(
             x + 13.,
             y + 56.,
-            "zum Tauschen aufs Feld ziehen.",
+            tr!("tactics.hint_drag"),
             13.,
             SUB,
             LEFT,
@@ -661,7 +763,7 @@ fn numbers(c: &Canvas, a: &mut AppState, x: f32) {
     };
     if let Some(i) = c.group(
         [x, 141., 289., 36.],
-        &["Übersicht", "Standards"],
+        &[tr!("stats.overview"), tr!("stats.restarts")],
         a.screen.stat_tab,
     ) {
         a.screen.stat_tab = i;
@@ -677,37 +779,37 @@ fn numbers(c: &Canvas, a: &mut AppState, x: f32) {
         }
     }
     for (i, key) in [
-        "Ballbesitz %",
-        "Schüsse",
-        "Erwartete Tore",
-        "Pässe",
-        "Fouls",
-        "Gelbe Karten",
-        "Platzverweise",
-        "Laufstrecke km",
+        tr!("stats.possession"),
+        tr!("stats.shots"),
+        tr!("stats.xg"),
+        tr!("stats.passes"),
+        tr!("stats.fouls"),
+        tr!("stats.yellow"),
+        tr!("stats.red"),
+        tr!("stats.distance"),
     ]
     .iter()
     .enumerate()
     {
         let key = if restarts {
             let Some(name) = [
-                "Freistöße",
-                "Elfmeter",
-                "Ecken",
-                "Einwürfe",
-                "Kopfballabschlüsse",
+                "stats.free_kicks",
+                "stats.penalties",
+                "stats.corners",
+                "stats.throw_ins",
+                "stats.headers",
             ]
             .get(i) else {
                 break;
             };
-            name
+            tr!(name)
         } else {
             key
         };
         let y = 204. + i as f32 * if restarts { 87. } else { 54. };
         let value = |n: f32| match if restarts { 0 } else { i } {
-            2 => format!("{n:.2}"),
-            7 => format!("{n:.1}"),
+            2 => dec(n, 2),
+            7 => dec(n, 1),
             _ => format!("{n:.0}"),
         };
         c.txt(x, y, value(l[i]), 15., LIME, LEFT, true);
@@ -724,7 +826,7 @@ fn numbers(c: &Canvas, a: &mut AppState, x: f32) {
     c.txt(
         x + 144.,
         c.h - 108.,
-        format!("{} Zuschauer", m.crowd),
+        tr!("match.crowd", n = whole(m.crowd as i64)),
         14.,
         SUB,
         MID,
@@ -732,18 +834,18 @@ fn numbers(c: &Canvas, a: &mut AppState, x: f32) {
     );
     if c.btn(
         [x, c.h - 79., 289., 40.],
-        "Analyse & Training  ›",
+        tr!("stats.open_training"),
         m.time == 5400,
     ) {
         a.running = false;
-        a.screen.page = 4;
+        a.screen.page = tab::TRAINING;
         a.screen.selected_round = None;
     }
 }
 fn ticker(c: &Canvas, a: &mut AppState, x: f32) {
     let m = &a.g.live;
     if m.log.is_empty() {
-        c.txt(x, 165., "Noch keine Spielereignisse", 15., SUB, LEFT, false);
+        c.txt(x, 165., tr!("ticker.empty"), 15., SUB, LEFT, false);
     }
     let n = ((c.h - 220.) / 47.) as usize;
     for (i, e) in m
@@ -758,19 +860,20 @@ fn ticker(c: &Canvas, a: &mut AppState, x: f32) {
         c.txt(
             x,
             y,
-            format!("{}′", e.second.div_ceil(60)),
+            tr!("unit.minutes", n = e.second.div_ceil(60)),
             14.,
             SUB,
             LEFT,
             true,
         );
-        c.txt(x + 42., y, &e.label, 14., KIT[e.side], LEFT, true);
-        c.txt(x + 42., y + 17., &e.detail, 14., INK, LEFT, false);
+        c.txt(x + 42., y, e.label(), 14., KIT[e.side], LEFT, true);
+        let detail = e.detail(&a.g.teams[m.ids[e.side]]);
+        c.txt(x + 42., y + 17., detail, 14., INK, LEFT, false);
     }
-    if c.btn([x, c.h - 70., 136., 34.], "Neuere", false) {
+    if c.btn([x, c.h - 70., 136., 34.], tr!("ticker.newer"), false) {
         a.screen.log_offset = a.screen.log_offset.saturating_sub(n)
     }
-    if c.btn([x + 153., c.h - 70., 136., 34.], "Ältere", false)
+    if c.btn([x + 153., c.h - 70., 136., 34.], tr!("ticker.older"), false)
         && a.screen.log_offset + n < m.log.len()
     {
         a.screen.log_offset += n

@@ -5,16 +5,21 @@ pub fn show(c: &Canvas, a: &mut AppState) {
     let split = c.w - 428.;
     if let Some(i) = c.group(
         [20., 82., 491., 40.],
-        &["Analyse", "Gruppen", "Verlauf", "Entwicklung"],
+        &[
+            tr!("train.analysis"),
+            tr!("train.groups"),
+            tr!("train.form"),
+            tr!("train.development"),
+        ],
         a.screen.training_tab,
     ) {
         a.screen.training_tab = i;
     }
-    if c.btn([c.w - 198., 82., 177., 39.], "Zum Spieltag  ›", false) {
-        a.screen.page = 0;
+    if c.btn([c.w - 198., 82., 177., 39.], tr!("train.to_match"), false) {
+        a.screen.page = tab::MATCH;
     }
     let days = a.g.gap(a.g.manager);
-    let when = format!("{days} Tage bis zum Folgespiel");
+    let when = tr!("train.days_left", n = days);
     c.txt(c.w - 219., 101., when, 14., SUB, RIGHT, false);
     c.fill([20., 141., split - 38., 303.], CARD, 12.);
     c.fill([20., 460., split - 38., c.h - 480.], CARD, 12.);
@@ -31,15 +36,15 @@ pub fn show(c: &Canvas, a: &mut AppState) {
     }
     let x = split + 20.;
     let mut week = a.g.week();
-    c.txt(x, 170., "Trainerempfehlung", 19., INK, LEFT, true);
+    c.txt(x, 170., tr!("train.advice"), 19., INK, LEFT, true);
     if let Some(advice) = recommend(&a.g.reports) {
         c.txt(
             x + 368.,
             170.,
             if advice.games == 1 {
-                "1 Spiel · vorläufig".into()
+                tr!("train.advice_one").into()
             } else {
-                format!("{} vergleichbar", advice.games)
+                tr!("train.advice_many", n = advice.games)
             },
             13.,
             SUB,
@@ -56,9 +61,9 @@ pub fn show(c: &Canvas, a: &mut AppState) {
         if c.btn(
             [x, 312., 368., 39.],
             if same {
-                "Im Wochenplan"
+                tr!("train.in_plan")
             } else {
-                "Beide Einheiten übernehmen"
+                tr!("train.accept")
             },
             !same,
         ) {
@@ -79,11 +84,11 @@ pub fn show(c: &Canvas, a: &mut AppState) {
             a.dirty = true;
         }
     } else {
-        c.txt(x, 217., "Nach dem ersten Abpfiff", 18., LIME, LEFT, true);
+        c.txt(x, 217., tr!("train.after_first"), 18., LIME, LEFT, true);
         for (i, text) in [
-            "Der Trainer prüft Chancen, Ballbesitz und",
-            "Belastung. Du entscheidest, welche beiden",
-            "Einheiten deine Mannschaft trainiert.",
+            tr!("train.intro_1"),
+            tr!("train.intro_2"),
+            tr!("train.intro_3"),
         ]
         .iter()
         .enumerate()
@@ -91,15 +96,15 @@ pub fn show(c: &Canvas, a: &mut AppState) {
             c.txt(x, 252. + i as f32 * 22., text, 15., SUB, LEFT, false);
         }
     }
-    c.txt(x, 417., "Wochenplan", 20., INK, LEFT, true);
+    c.txt(x, 417., tr!("train.week"), 20., INK, LEFT, true);
     let dates = crate::training::dates(days);
     c.txt(
         x + 368.,
         417.,
         if a.g.teams[a.g.manager].plan_settings.groups {
-            "Gruppentraining"
+            tr!("train.group_mode")
         } else {
-            "Teamtraining"
+            tr!("train.team_mode")
         },
         14.,
         LIME,
@@ -109,17 +114,17 @@ pub fn show(c: &Canvas, a: &mut AppState) {
     for (i, drill) in week.0.iter_mut().enumerate() {
         let y = 455. + i as f32 * 131.;
         let name = if a.g.teams[a.g.manager].pro {
-            format!("TAG +{}", dates[i])
+            tr!("train.day_plus", n = dates[i])
         } else {
-            ["DIENSTAG", "DONNERSTAG"][i].into()
+            tr!(["train.tuesday", "train.thursday"][i]).into()
         };
         c.label(x, y, format!("{name}  ·  {}", drill.name()));
         if c.btn(
             [x + 257., y - 14., 110., 26.],
             if a.screen.extra[i] {
-                "‹ Basis"
+                tr!("train.basic")
             } else {
-                "Spezial ›"
+                tr!("train.special")
             },
             false,
         ) {
@@ -145,11 +150,11 @@ pub fn show(c: &Canvas, a: &mut AppState) {
     }
     c.line(x, 711., x + 368., 711., EDGE, 1.);
     let footer = if days <= 4 {
-        "Kurze Pause · Rotation und leichte Einheiten prüfen"
+        tr!("train.note_short")
     } else if a.g.training_due {
-        "Ausführung beim nächsten Spieltag."
+        tr!("train.note_due")
     } else {
-        "Plan bis zum nächsten Abpfiff anpassbar."
+        tr!("train.note_open")
     };
     c.txt(x, 732., footer, 13., SUB, LEFT, false);
 }
@@ -161,9 +166,9 @@ fn first_game(c: &Canvas, a: &AppState, split: f32) {
         42.,
         172.,
         if m.time == 0 {
-            "Vor dem ersten Spiel"
+            tr!("train.before_first")
         } else {
-            "Zwischenstand"
+            tr!("train.so_far")
         },
         19.,
         INK,
@@ -173,28 +178,28 @@ fn first_game(c: &Canvas, a: &AppState, split: f32) {
     c.txt(
         split - 41.,
         172.,
-        format!("{}  ·  {}. Minute", c.club(m.ids[1 - s]), m.time / 60),
+        tr!("train.minute", club = c.club(m.ids[1 - s]), n = m.time / 60),
         14.,
         SUB,
         RIGHT,
         false,
     );
     for (j, (title, measure)) in [
-        ("Erwartete Tore", m.xg),
-        ("Schüsse", m.shots.map(|v| v as f32)),
+        (tr!("train.xg"), m.xg),
+        (tr!("train.shots"), m.shots.map(|v| v as f32)),
         (
-            "Ballbesitz",
+            tr!("train.possession"),
             m.possession.map(|v| 100. * v as f32 / m.time.max(1) as f32),
         ),
-        ("Fouls", m.fouls.map(|v| v as f32)),
+        (tr!("train.fouls"), m.fouls.map(|v| v as f32)),
     ]
     .iter()
     .enumerate()
     {
         let y = 221. + j as f32 * 54.;
         let label = |n: f32| match j {
-            0 => format!("{n:.2}"),
-            2 => format!("{n:.0} %"),
+            0 => dec(n, 2),
+            2 => percent(n.round()),
             _ => format!("{n:.0}"),
         };
         c.txt(42., y, label(measure[s]), 15., LIME, LEFT, true);
@@ -216,12 +221,12 @@ fn first_game(c: &Canvas, a: &AppState, split: f32) {
             c.fill([42. + left, y + 17., width - left, 5.], BLUE, 3.);
         }
     }
-    c.txt(42., 495., "Worauf achten?", 19., INK, LEFT, true);
+    c.txt(42., 495., tr!("train.watch"), 19., INK, LEFT, true);
     for (i, (hint, drill)) in [
-        ("Wenige gute Chancen", "Technik und Laufwege"),
-        ("Viele Chancen, wenige Tore", "Torabschluss"),
-        ("Hohe gegnerische Torgefahr", "Abwehr unter Druck"),
-        ("Müde Stammspieler", "Erholung einplanen"),
+        (tr!("train.hint_chances"), tr!("train.fix_chances")),
+        (tr!("train.hint_finish"), tr!("train.fix_finish")),
+        (tr!("train.hint_defend"), tr!("train.fix_defend")),
+        (tr!("train.hint_tired"), tr!("train.fix_tired")),
     ]
     .iter()
     .enumerate()
@@ -240,9 +245,9 @@ fn chart(c: &Canvas, sc: &mut Screen, reports: &[Report], club: usize, split: f3
         42.,
         174.,
         if n == 1 {
-            "Letztes Spiel".into()
+            tr!("train.last_one").into()
         } else {
-            format!("Letzte {n} Spiele")
+            tr!("train.last_many", n = n)
         },
         19.,
         INK,
@@ -251,7 +256,12 @@ fn chart(c: &Canvas, sc: &mut Screen, reports: &[Report], club: usize, split: f3
     );
     if let Some(j) = c.group(
         [split - 424., 156., 384., 36.],
-        &["xG", "Schüsse", "Ballbesitz", "Tore"],
+        &[
+            tr!("train.metric_xg"),
+            tr!("train.shots"),
+            tr!("train.possession"),
+            tr!("train.metric_goals"),
+        ],
         metric,
     ) {
         sc.metric = j;
@@ -259,11 +269,11 @@ fn chart(c: &Canvas, sc: &mut Screen, reports: &[Report], club: usize, split: f3
     c.dot(47., 217., 5., LIME);
     c.txt(59., 217., c.club(club), 14., INK, LEFT, true);
     c.dot(235., 217., 5., BLUE);
-    c.txt(247., 217., "Gegner", 14., SUB, LEFT, true);
+    c.txt(247., 217., tr!("train.opponent"), 14., SUB, LEFT, true);
     c.txt(
         split - 42.,
         217.,
-        "Spiel für Details auswählen",
+        tr!("train.pick_match"),
         13.,
         SUB,
         RIGHT,
@@ -306,8 +316,8 @@ fn chart(c: &Canvas, sc: &mut Screen, reports: &[Report], club: usize, split: f3
             let h = 98. * v / peak;
             let col = [LIME, BLUE][j];
             let label = match metric {
-                0 => format!("{v:.2}"),
-                2 => format!("{v:.0}%"),
+                0 => dec(v, 2),
+                2 => percent(v.round()),
                 _ => format!("{v:.0}"),
             };
             if h > 0. {
@@ -322,7 +332,11 @@ fn chart(c: &Canvas, sc: &mut Screen, reports: &[Report], club: usize, split: f3
             412.,
             format!(
                 "{}   {} – {}",
-                if r.home { "H" } else { "A" },
+                tr!(if r.home {
+                    "common.home_short"
+                } else {
+                    "common.away_short"
+                }),
                 r.goals[0],
                 r.goals[1]
             ),
@@ -339,11 +353,11 @@ fn chart(c: &Canvas, sc: &mut Screen, reports: &[Report], club: usize, split: f3
         format!(
             "{}   ·   {}",
             if r.europe {
-                "Champions League".into()
+                tr!("competition.europe").into()
             } else if c.pro {
-                "Liga".into()
+                tr!("train.league").into()
             } else {
-                format!("{}. Spieltag", r.round)
+                tr!("match.day_number", n = r.round)
             },
             c.club(r.opponent)
         ),
@@ -355,24 +369,44 @@ fn chart(c: &Canvas, sc: &mut Screen, reports: &[Report], club: usize, split: f3
     c.txt(
         split - 41.,
         491.,
-        format!("Vorbereitung   {}", r.prepared.title()),
+        tr!("train.prepared", week = r.prepared.title()),
         13.,
         SUB,
         RIGHT,
         false,
     );
-    c.label(42., 533., "KENNZAHL");
-    c.txt(split - 268., 533., "SPIEL", 12., SUB, RIGHT, true);
+    c.label(42., 533., tr!("train.measure"));
     c.txt(
-        split - 162.,
+        split - 268.,
         533.,
-        format!("Ø {n} {}", if n == 1 { "SPIEL" } else { "SPIELE" }),
+        tr!("train.match"),
         12.,
         SUB,
         RIGHT,
         true,
     );
-    c.txt(split - 43., 533., "ÜBUNG", 12., SUB, RIGHT, true);
+    c.txt(
+        split - 162.,
+        533.,
+        if n == 1 {
+            tr!("train.average_one").into()
+        } else {
+            tr!("train.average", n = n)
+        },
+        12.,
+        SUB,
+        RIGHT,
+        true,
+    );
+    c.txt(
+        split - 43.,
+        533.,
+        tr!("train.exercise"),
+        12.,
+        SUB,
+        RIGHT,
+        true,
+    );
     let values = |r: &Report| {
         [
             r.xg[0],
@@ -384,12 +418,12 @@ fn chart(c: &Canvas, sc: &mut Screen, reports: &[Report], club: usize, split: f3
         ]
     };
     for (i, (title, drill)) in [
-        ("Eigene xG", "Technik"),
-        ("Gegnerische xG", "Abwehr"),
-        ("Ballbesitz", "Taktik"),
-        ("Tore minus xG", "Trend prüfen"),
-        ("Fitnessverlust / 90 Min.", "Ausdauer"),
-        ("Spieler unter 65 % Fitness", "Erholung"),
+        (tr!("train.xg_for"), tr!("drill.technique")),
+        (tr!("train.xg_against"), tr!("drill.defence")),
+        (tr!("train.possession"), tr!("train.tactics")),
+        (tr!("train.goals_minus"), tr!("train.check_trend")),
+        (tr!("train.fitness_loss"), tr!("attr.endurance")),
+        (tr!("train.tired"), tr!("drill.recovery")),
     ]
     .iter()
     .enumerate()
@@ -398,10 +432,10 @@ fn chart(c: &Canvas, sc: &mut Screen, reports: &[Report], club: usize, split: f3
         let value = values(r)[i];
         let mean = reports.iter().map(|r| values(r)[i]).sum::<f32>() / n as f32;
         let format = |v: f32| match i {
-            2 => format!("{v:.1} %"),
-            3 => format!("{v:+.2}"),
-            4 | 5 => format!("{v:.1}"),
-            _ => format!("{v:.2}"),
+            2 => percent(dec(v, 1)),
+            3 => signed(v, 2),
+            4 | 5 => dec(v, 1),
+            _ => dec(v, 2),
         };
         c.line(42., y - 15., split - 42., y - 15., EDGE, 1.);
         c.txt(42., y, title, 14., INK, LEFT, false);
@@ -428,10 +462,10 @@ fn groups(c: &Canvas, a: &mut AppState, split: f32, days: usize) {
     let week = a.g.week();
     let t = &mut a.g.teams[a.g.manager];
     let cfg = &mut t.plan_settings;
-    c.txt(42., 172., "Trainingsgruppen", 19., INK, LEFT, true);
+    c.txt(42., 172., tr!("train.group_title"), 19., INK, LEFT, true);
     if let Some(i) = c.group(
         [split - 356., 155., 314., 35.],
-        &["Alle gleich", "Nach Belastung"],
+        &[tr!("train.same"), tr!("train.by_load")],
         usize::from(cfg.groups),
     ) {
         cfg.groups = i == 1;
@@ -442,7 +476,7 @@ fn groups(c: &Canvas, a: &mut AppState, split: f32, days: usize) {
         c.label(40., y, format!("#{}", j + 1));
         if let Some(i) = c.group(
             [74., y - 17., 145., 34.],
-            &["30′", "60′", "90′"],
+            &[30, 60, 90].map(|n| tr!("unit.minutes", n = n)),
             cfg.duration[j],
         ) {
             cfg.duration[j] = i;
@@ -450,7 +484,7 @@ fn groups(c: &Canvas, a: &mut AppState, split: f32, days: usize) {
         }
         if let Some(i) = c.group(
             [227., y - 17., 234., 34.],
-            &["Leicht", "Normal", "Intensiv"],
+            &[tr!("train.light"), tr!("train.normal"), tr!("train.hard")],
             cfg.intensity[j],
         ) {
             cfg.intensity[j] = i;
@@ -458,39 +492,23 @@ fn groups(c: &Canvas, a: &mut AppState, split: f32, days: usize) {
         }
         if let Some(i) = c.group(
             [469., y - 17., split - 511., 34.],
-            &["Eng", "Mittel", "Weit"],
+            &[tr!("train.small"), tr!("train.middle"), tr!("train.large")],
             cfg.space[j],
         ) {
             cfg.space[j] = i;
             a.dirty = true;
         }
     }
-    c.txt(
-        42.,
-        331.,
-        "Feldgröße für Passspiel, Abwehr und Umschalten",
-        14.,
-        SUB,
-        LEFT,
-        false,
-    );
-    c.txt(
-        42.,
-        356.,
-        "Eng · Ballmitnahme & Agilität     /     Weit · Sprint & Wiederholungen",
-        14.,
-        SUB,
-        LEFT,
-        false,
-    );
+    c.txt(42., 331., tr!("train.space_hint"), 14., SUB, LEFT, false);
+    c.txt(42., 356., tr!("train.space_effect"), 14., SUB, LEFT, false);
     c.line(42., 382., split - 42., 382., EDGE, 1.);
     c.txt(
         42.,
         411.,
         if c.pro {
-            "Fokus ersetzt beide Einheiten. Auto berücksichtigt Spielzeit und Erholung."
+            tr!("train.focus_pro")
         } else {
-            "Individueller Fokus ersetzt beide Einheiten. Ausfälle durch Arbeit sind markiert."
+            tr!("train.focus")
         },
         14.,
         INK,
@@ -515,11 +533,11 @@ fn groups(c: &Canvas, a: &mut AppState, split: f32, days: usize) {
         true,
     );
     for (x, label) in [
-        (42., "SPIELER"),
-        (186., "FIT"),
-        (235., "EINHEIT 1"),
-        (352., "EINHEIT 2"),
-        (474., "FOKUS"),
+        (42., tr!("train.col_player")),
+        (186., tr!("train.col_fit")),
+        (235., tr!("train.col_first")),
+        (352., tr!("train.col_second")),
+        (474., tr!("train.col_focus")),
     ] {
         c.label(x, 489., label);
     }
@@ -530,7 +548,7 @@ fn groups(c: &Canvas, a: &mut AppState, split: f32, days: usize) {
         c.txt(
             42.,
             y,
-            format!("#{}  {}", i + 1, pl.name),
+            format!("#{}  {}", pl.shirt, pl.name),
             14.,
             INK,
             LEFT,
@@ -545,13 +563,13 @@ fn groups(c: &Canvas, a: &mut AppState, split: f32, days: usize) {
             LEFT,
             true,
         );
-        for j in 0..2 {
-            let d = t.assignment(i, week.0[j], st, days);
+        for (j, &drill) in week.0.iter().enumerate() {
+            let d = t.assignment(i, drill, st, days);
             let here = t.attends(i, j);
             c.txt(
                 235. + 117. * j as f32,
                 y,
-                if here { d.name() } else { "Arbeit" },
+                if here { d.name() } else { tr!("train.at_work") },
                 14.,
                 if here { INK } else { ORANGE },
                 LEFT,
@@ -572,7 +590,7 @@ fn groups(c: &Canvas, a: &mut AppState, split: f32, days: usize) {
         c.txt(
             563.,
             y,
-            focus.map_or("Auto", |d| d.name()),
+            focus.map_or(tr!("train.auto"), |d| d.name()),
             14.,
             if index == 0 { SUB } else { BLUE },
             MID,
@@ -589,6 +607,7 @@ fn trend(c: &Canvas, a: &mut AppState, split: f32) {
     let t = &a.g.teams[a.g.manager];
     let n = t.players.len();
     let id = &mut a.screen.trainee;
+    *id = (*id).min(n - 1);
     if c.btn([42., 159., 36., 34.], "‹", false) {
         *id = (*id + n - 1) % n;
     }
@@ -599,7 +618,13 @@ fn trend(c: &Canvas, a: &mut AppState, split: f32) {
     c.txt(
         split / 2.,
         176.,
-        format!("#{}  {} {}   ·   {}", *id + 1, p.first, p.name, p.role),
+        format!(
+            "#{}  {} {}   ·   {}",
+            p.shirt,
+            p.first,
+            p.name,
+            p.role.short()
+        ),
         19.,
         INK,
         MID,
@@ -612,21 +637,13 @@ fn trend(c: &Canvas, a: &mut AppState, split: f32) {
     let rows: Vec<_> =
         a.g.reports
             .iter()
-            .filter_map(|r| r.people.get(*id).map(|v| (r, v)))
+            .filter_map(|r| r.people.iter().find(|v| v.id == p.id).map(|v| (r, v)))
             .collect();
     if rows.is_empty() {
-        c.txt(
-            42.,
-            234.,
-            "Nach dem ersten Spiel erscheinen hier die Leistungsdaten.",
-            15.,
-            SUB,
-            LEFT,
-            false,
-        );
+        c.txt(42., 234., tr!("train.no_data"), 15., SUB, LEFT, false);
         return;
     }
-    c.label(42., 221., "FITNESS VOR ANPFIFF   /   EINSATZMINUTEN");
+    c.label(42., 221., tr!("train.fitness_minutes"));
     let step = (split - 82.) / 5.;
     for (i, (r, v)) in rows.iter().enumerate() {
         let x = 42. + step * (i as f32 + 0.5);
@@ -640,17 +657,23 @@ fn trend(c: &Canvas, a: &mut AppState, split: f32) {
         c.txt(
             x,
             414.,
-            format!("Stärke {:.2}", v.skill),
+            tr!("train.rating", n = dec(v.skill, 2)),
             13.,
             SUB,
             MID,
             false,
         );
     }
-    c.txt(42., 492., "Aktionen pro Spiel", 18., INK, LEFT, true);
+    c.txt(42., 492., tr!("train.actions"), 18., INK, LEFT, true);
     let xs = [42., 190., 272., 358., 453., 546., 630.];
     for (x, h) in xs.into_iter().zip([
-        "GEGNER", "SPRINT", "DRUCK", "VERLUST", "GELÖST", "GEWINN", "SCHUSS",
+        tr!("train.act_opponent"),
+        tr!("train.act_sprint"),
+        tr!("train.act_pressure"),
+        tr!("train.act_lost"),
+        tr!("train.act_exit"),
+        tr!("train.act_won"),
+        tr!("train.act_shot"),
     ]) {
         c.label(x, 531., h);
     }
@@ -664,35 +687,29 @@ fn trend(c: &Canvas, a: &mut AppState, split: f32) {
             c.txt(*x, y, count, 14., BLUE, LEFT, true);
         }
     }
-    c.txt(
-        42.,
-        731.,
-        "Druck = bedrängte Annahmen   ·   Gelöst = Pass über 5 m nach vorn",
-        13.,
-        SUB,
-        LEFT,
-        false,
-    );
+    c.txt(42., 731., tr!("train.act_legend"), 13., SUB, LEFT, false);
 }
 
 fn development(c: &Canvas, g: &Game, id: usize, split: f32, metric: &mut usize) {
     use crate::analysis::Progress;
     let labels = [
-        "Stärke",
-        "Erster Kontakt",
-        "Passspiel",
-        "Abschluss",
-        "Tackling",
-        "Schwacher Fuß",
-        "Sprint",
-        "Ausdauer",
-        "Kraft",
-        "Entscheidung",
-        "Stellungsspiel",
-        "Paraden",
+        tr!("train.dev_rating"),
+        tr!("attr.touch"),
+        tr!("attr.passing"),
+        tr!("attr.finishing"),
+        tr!("attr.tackling"),
+        tr!("train.dev_weak_foot"),
+        tr!("attr.sprint"),
+        tr!("attr.endurance"),
+        tr!("attr.strength"),
+        tr!("attr.decision"),
+        tr!("attr.positioning"),
+        tr!("train.dev_saves"),
     ];
     let current = Progress::sample(&g.teams[g.manager].players[id]);
-    let first = g.progress.first().map_or(current, |s| s.players[id]);
+    let number = g.teams[g.manager].players[id].id;
+    let of = |s: &Progress| s.players.iter().find(|p| p.0 == number).map(|p| p.1);
+    let first = g.progress.iter().find_map(of).unwrap_or(current);
     let col = (split - 88.) / 2.;
     for i in 0..12 {
         let x = 42. + (i / 6) as f32 * (col + 8.);
@@ -705,19 +722,11 @@ fn development(c: &Canvas, g: &Game, id: usize, split: f32, metric: &mut usize) 
             c.fill(area, EDGE, 5.);
         }
         c.txt(x + 10., y, labels[i], 14., INK, LEFT, true);
-        c.txt(
-            x + col - 91.,
-            y,
-            format!("{:.2}", current[i]),
-            14.,
-            INK,
-            RIGHT,
-            false,
-        );
+        c.txt(x + col - 91., y, dec(current[i], 2), 14., INK, RIGHT, false);
         c.txt(
             x + col - 12.,
             y,
-            format!("{:+.2}", current[i] - first[i]),
+            signed(current[i] - first[i], 2),
             14.,
             if current[i] > first[i] { LIME } else { SUB },
             RIGHT,
@@ -728,7 +737,7 @@ fn development(c: &Canvas, g: &Game, id: usize, split: f32, metric: &mut usize) 
     let series: Vec<_> = g
         .progress
         .iter()
-        .map(|s| s.players[id][k])
+        .filter_map(|s| of(s).map(|v| v[k]))
         .chain([current[k]])
         .collect();
     let min = first[k].min(current[k]) - 0.05;
@@ -737,7 +746,7 @@ fn development(c: &Canvas, g: &Game, id: usize, split: f32, metric: &mut usize) 
     c.txt(
         split - 42.,
         223.,
-        format!("{} Trainingsblöcke  ·  Auswahl unten", series.len() - 1),
+        tr!("train.blocks", n = series.len() - 1),
         14.,
         SUB,
         RIGHT,
@@ -749,7 +758,7 @@ fn development(c: &Canvas, g: &Game, id: usize, split: f32, metric: &mut usize) 
         c.txt(
             42.,
             y,
-            format!("{:.2}", min + span * (1. - j as f32 / 2.)),
+            dec(min + span * (1. - j as f32 / 2.), 2),
             13.,
             SUB,
             LEFT,
@@ -766,26 +775,26 @@ fn development(c: &Canvas, g: &Game, id: usize, split: f32, metric: &mut usize) 
         c.dot(x, y, if j + 1 == series.len() { 4.5 } else { 2.3 }, LIME);
         previous = Some((x, y));
     }
-    if let Some(s) = g.progress.first() {
+    if let Some(s) = g.progress.iter().find(|s| of(s).is_some()) {
         c.txt(
             97.,
             417.,
-            format!("{} · Spiel {}", s.year, s.game),
+            tr!("train.from_match", year = s.year, n = s.game),
             13.,
             SUB,
             LEFT,
             false,
         );
-        c.txt(split - 56., 417., "Heute", 13., SUB, RIGHT, false);
+        c.txt(
+            split - 56.,
+            417.,
+            tr!("train.today"),
+            13.,
+            SUB,
+            RIGHT,
+            false,
+        );
     } else {
-        c.txt(
-            97.,
-            417.,
-            "Der Verlauf beginnt mit der ersten Trainingswoche.",
-            13.,
-            SUB,
-            LEFT,
-            false,
-        );
+        c.txt(97., 417., tr!("train.dev_empty"), 13., SUB, LEFT, false);
     }
 }

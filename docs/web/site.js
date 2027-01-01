@@ -3,7 +3,7 @@
 async function replay() {
   const response = await fetch('web/replay.json');
   if (!response.ok) return;
-  const {frames, start, shirts} = await response.json();
+  const {frames, start, shirts, clubs, score: goals} = await response.json();
   const pitch = document.querySelector('.stadium');
   const canvas = pitch.querySelector('canvas');
   const ctx = canvas.getContext('2d');
@@ -11,6 +11,8 @@ async function replay() {
   const toggle = document.querySelector('#toggle');
   const score = document.querySelector('.score');
   const clock = score.querySelector('time');
+  ['.home', '.away'].forEach((side, s) => { score.querySelector(side).textContent = clubs[s]; });
+  score.querySelector('b').textContent = goals.join(' – ');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const colours = ['#c0f462', '#71bfff'];
   let wanted = !reduce.matches;

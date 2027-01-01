@@ -1,0 +1,6179 @@
+[
+{
+ "id": "kebab_shirt",
+ "tiers": [
+  0,
+  2
+ ],
+ "sum": 7,
+ "title": [
+  "Ein Döner auf der Brust",
+  "A kebab on the chest"
+ ],
+ "body": [
+  "Der Imbiss am Bahnhof bietet {sum}, wenn ihr bis zum Saisonende mit einem lachenden Döner auf dem Trikot spielt.",
+  "The snack bar by the station offers {sum} if you play with a smiling kebab on your shirts until the season ends."
+ ],
+ "options": [
+  {
+   "say": [
+    "Annehmen",
+    "Accept"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Die Mannschaft trägt den Döner mit Stolz. Nach jedem Sieg gibt es Extra-Soße.",
+      "The team wears the kebab with pride. Every win comes with extra sauce."
+     ],
+     "do": {
+      "money": 1,
+      "team": 3
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Im ganzen Landkreis lacht man über euch. Das Geld ist trotzdem da.",
+      "The whole district is laughing at you. The money is real, though."
+     ],
+     "do": {
+      "money": 1,
+      "team": -3,
+      "fame": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nur auf dem Ärmel",
+    "Only on the sleeve"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ein kleiner Döner auf dem Ärmel, ein kleinerer Scheck. Alle sind zufrieden.",
+      "A small kebab on the sleeve, a smaller cheque. Everybody is happy."
+     ],
+     "do": {
+      "money": 0.4,
+      "team": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ablehnen",
+    "Decline"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Vorstand rechnet dir vor, was man damit hätte kaufen können.",
+      "The board lists everything the money could have bought."
+     ],
+     "do": {
+      "trust": -3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "crate",
+ "tiers": [
+  0,
+  1
+ ],
+ "usual": 1,
+ "title": [
+  "Durst nach dem Training",
+  "Thirsty after training"
+ ],
+ "body": [
+  "Nach dem Training fragt die Mannschaft, ob du heute eine Kiste Bier ausgibst.",
+  "After training the team asks whether you will stand them a crate of beer."
+ ],
+ "options": [
+  {
+   "say": [
+    "Kiste spendieren",
+    "Buy the crate"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Aus einer Kiste werden drei. Die Stimmung ist großartig, die Beine sind schwer.",
+      "One crate becomes three. Spirits are high, legs are heavy."
+     ],
+     "do": {
+      "team": 4,
+      "fitness": -3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Alkoholfrei",
+    "Alcohol-free"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Es wird gemurrt, getrunken und dann doch gelacht.",
+      "They grumble, they drink and in the end they laugh."
+     ],
+     "do": {
+      "team": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Heute nicht",
+    "Not today"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Alle gehen früh nach Hause. Ausgeschlafen sind sie jedenfalls.",
+      "Everybody goes home early. At least they are well rested."
+     ],
+     "do": {
+      "team": -2,
+      "fitness": 1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "mower",
+ "tiers": [
+  0,
+  2
+ ],
+ "sum": 1.6,
+ "title": [
+  "Der Rasenmäher gibt auf",
+  "The mower gives up"
+ ],
+ "body": [
+  "Nach 23 Jahren ist der Rasenmäher des Platzwarts endgültig hinüber. Ein neuer kostet {sum}.",
+  "After 23 years the groundsman's mower is beyond repair. A new one costs {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Neu kaufen",
+    "Buy a new one"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Platzwart poliert den neuen Mäher jeden Abend. Der Rasen war nie schöner.",
+      "The groundsman polishes his new mower every night. The grass has never looked better."
+     ],
+     "do": {
+      "money": -1,
+      "team": 3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Beim Bauern leihen",
+    "Borrow from a farmer"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Der Traktor mäht den Platz in acht Minuten. Problem gelöst.",
+      "The tractor cuts the pitch in eight minutes. Problem solved."
+     ],
+     "do": {
+      "team": 1
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Der Traktor hinterlässt tiefe Spuren. Zwei Wochen lang stolpert ihr durchs Training.",
+      "The tractor leaves deep ruts. You stumble through training for two weeks."
+     ],
+     "do": {
+      "team": -2,
+      "fitness": -4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Schafe",
+    "Sheep"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Zwanzig Schafe erledigen die Arbeit. Die Zeitung kommt, und mit ihr viele Zuschauer.",
+      "Twenty sheep do the job. The paper turns up, and so do plenty of spectators."
+     ],
+     "do": {
+      "crowd": 0.12,
+      "team": 2
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Die Schafe erledigen mehr als nur den Rasen. Alle müssen mit anpacken.",
+      "The sheep do more than cut the grass. Everybody has to help clean up."
+     ],
+     "do": {
+      "team": -3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "late_shift",
+ "tiers": [
+  0,
+  1
+ ],
+ "cast": "any",
+ "sum": 0.3,
+ "usual": 1,
+ "title": [
+  "Spätschicht am Spieltag",
+  "Late shift on match day"
+ ],
+ "body": [
+  "{name} muss am Spieltag arbeiten. Der Chef findet keinen Ersatz.",
+  "{name} has to work on match day. The boss cannot find a replacement."
+ ],
+ "options": [
+  {
+   "say": [
+    "Beim Chef anrufen",
+    "Call the boss"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Der Chef war früher selbst Libero. Er übernimmt die Schicht persönlich.",
+      "The boss used to play sweeper himself. He takes the shift in person."
+     ],
+     "do": {
+      "morale": 8
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Der Chef mag keinen Fußball. {name} fehlt im nächsten Spiel.",
+      "The boss does not like football. {name} misses the next match."
+     ],
+     "do": {
+      "away": 1,
+      "morale": -3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Arbeit geht vor",
+    "Work comes first"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} fehlt einmal, ist dir aber dankbar für das Verständnis.",
+      "{name} misses one match but is grateful that you understand."
+     ],
+     "do": {
+      "away": 1,
+      "morale": 6
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kollegen bezahlen",
+    "Pay a colleague"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ein Kollege springt für {sum} ein. {name} kann spielen.",
+      "A colleague steps in for {sum}. {name} can play."
+     ],
+     "do": {
+      "money": -1,
+      "morale": 5
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "harvest",
+ "tiers": [
+  0,
+  1
+ ],
+ "days": [
+  1,
+  7
+ ],
+ "sum": 2,
+ "usual": 1,
+ "title": [
+  "Erntezeit",
+  "Harvest time"
+ ],
+ "body": [
+  "Das halbe Dorf steht auf dem Feld, und für morgen ist Gewitter gemeldet. Mehrere Spieler wollen lieber helfen als trainieren.",
+  "Half the village is out in the fields and storms are due tomorrow. Several players would rather help than train."
+ ],
+ "options": [
+  {
+   "say": [
+    "Alle helfen mit",
+    "Everybody helps"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ihr bringt die Ernte bis Mitternacht ein. Die Bauern danken mit einer Spende und kommen jetzt zu jedem Spiel.",
+      "You bring the harvest in by midnight. The farmers say thanks with a donation and now come to every match."
+     ],
+     "do": {
+      "team": 5,
+      "fitness": -6,
+      "money": 0.5,
+      "crowd": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Wer will, darf gehen",
+    "Let them go"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Fünf Mann fehlen im Training. Die übrigen üben Ecken.",
+      "Five men miss training. The others practise corners."
+     ],
+     "do": {
+      "team": 2,
+      "fitness": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Training ist Pflicht",
+    "Training is compulsory"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Alle sind da, und alle schauen auf die Wolken.",
+      "Everybody is there, and everybody is watching the clouds."
+     ],
+     "do": {
+      "team": -5,
+      "crowd": -0.03,
+      "trust": 1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "roof",
+ "tiers": [
+  0,
+  2
+ ],
+ "sum": 4,
+ "title": [
+  "Regen im Vereinsheim",
+  "Rain in the clubhouse"
+ ],
+ "body": [
+  "Nach dem Sturm tropft es mitten auf die Theke. Der Dachdecker verlangt {sum}.",
+  "After the storm water drips right onto the bar. The roofer wants {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Dachdecker holen",
+    "Call the roofer"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Nach zwei Tagen ist das Dach dicht. Der Wirt gibt eine Runde aus.",
+      "The roof is fixed within two days. Drinks are on the landlord."
+     ],
+     "do": {
+      "money": -1,
+      "team": 2,
+      "trust": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Selbst flicken",
+    "Patch it yourselves"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Mit Plane, Teer und viel guter Laune wird das Dach tatsächlich dicht.",
+      "Tarpaulin, tar and good cheer: the roof really is watertight."
+     ],
+     "do": {
+      "money": -0.2,
+      "team": 4
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Es sieht dicht aus. Ganz sicher ist sich aber niemand.",
+      "It looks watertight. Nobody is quite sure, though."
+     ],
+     "do": {
+      "money": -0.2,
+      "team": 3
+     },
+     "next": [
+      {
+       "story": "roof_again",
+       "weeks": [
+        5,
+        14
+       ],
+       "odds": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Eimer aufstellen",
+    "Put buckets out"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Vier Eimer und ein Kochtopf. Vorerst reicht das.",
+      "Four buckets and a saucepan. That will do for now."
+     ],
+     "next": [
+      {
+       "story": "roof_again",
+       "weeks": [
+        3,
+        10
+       ],
+       "odds": 0.9
+      }
+     ]
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "roof_again",
+ "tiers": [
+  0,
+  2
+ ],
+ "sum": 7,
+ "follows": true,
+ "title": [
+  "Die Decke kommt herunter",
+  "The ceiling comes down"
+ ],
+ "body": [
+  "In der Nacht ist die nasse Decke in die Kabine gestürzt. Jetzt kostet die Reparatur {sum}.",
+  "Last night the soaked ceiling fell into the changing room. Repairs now cost {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Richtig reparieren",
+    "Repair it properly"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Teuer, aber diesmal hält es. Der Vorstand fragt, warum nicht gleich so.",
+      "Expensive, but this time it will last. The board asks why you did not do that at once."
+     ],
+     "do": {
+      "money": -1,
+      "trust": -2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "In die Turnhalle",
+    "Use the school gym"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Umziehen zwischen Sprossenwand und Turnkasten. Lustig ist das nur am ersten Tag.",
+      "Changing between wall bars and vaulting boxes. That is only funny on the first day."
+     ],
+     "do": {
+      "team": -6,
+      "money": -0.3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "fair",
+ "tiers": [
+  0,
+  2
+ ],
+ "days": [
+  0,
+  6
+ ],
+ "sum": 3,
+ "usual": 1,
+ "title": [
+  "Das Sommerfest",
+  "The summer fair"
+ ],
+ "body": [
+  "Der Festausschuss will wissen, wie groß das Vereinsfest werden soll. Band und Zelt kosten {sum}.",
+  "The committee wants to know how big the club fair should be. A band and a marquee cost {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Mit Band und Zelt",
+    "Band and marquee"
+   ],
+   "ends": [
+    {
+     "odds": 2,
+     "text": [
+      "Das Zelt ist voll, die Kasse auch. Noch Wochen später redet man davon.",
+      "The marquee is full and so is the till. People talk about it for weeks."
+     ],
+     "do": {
+      "money": 1.6,
+      "team": 4,
+      "crowd": 0.08
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Dauerregen. Die Band spielt vor dem Vorstand und zwei Hunden.",
+      "It never stops raining. The band plays to the board and two dogs."
+     ],
+     "do": {
+      "money": -0.9,
+      "trust": -3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Grill und Kuchen",
+    "Barbecue and cake"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Würstchen, Kuchen, Torwandschießen. Ein schöner Nachmittag.",
+      "Sausages, cake and a shooting contest. A lovely afternoon."
+     ],
+     "do": {
+      "money": 0.5,
+      "team": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Dieses Jahr nicht",
+    "Not this year"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Kuchenfrauen sind enttäuscht. Mit denen legt man sich besser nicht an.",
+      "The cake ladies are disappointed. They are not people to cross."
+     ],
+     "do": {
+      "trust": -2,
+      "crowd": -0.04
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "dog",
+ "tiers": [
+  0,
+  2
+ ],
+ "sum": 1.2,
+ "title": [
+  "Der Hund am Platz",
+  "The dog by the pitch"
+ ],
+ "body": [
+  "Seit einer Woche läuft ein herrenloser Hund bei jedem Training mit. Er ist schneller als eure Außenverteidiger.",
+  "For a week now a stray dog has joined every training session. It is faster than your full-backs."
+ ],
+ "options": [
+  {
+   "say": [
+    "Er darf bleiben",
+    "It can stay"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Hund heißt jetzt Libero und schläft im Geräteraum.",
+      "The dog is now called Libero and sleeps in the equipment room."
+     ],
+     "do": {
+      "team": 5
+     },
+     "next": [
+      {
+       "story": "dog_star",
+       "weeks": [
+        6,
+        20
+       ],
+       "odds": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Besitzer suchen",
+    "Look for the owner"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Eine alte Dame weint vor Freude und spendet {sum} für die Jugend.",
+      "An old lady cries with joy and donates {sum} to the youth teams."
+     ],
+     "do": {
+      "money": 1,
+      "team": 1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "dog_star",
+ "tiers": [
+  0,
+  3
+ ],
+ "sum": 4,
+ "follows": true,
+ "title": [
+  "Libero ist berühmt",
+  "Libero is famous"
+ ],
+ "body": [
+  "Ein Video von eurem Hund, der einen Freistoß ins Tor köpft, hat hunderttausend Zuschauer. Alle wollen ihn sehen.",
+  "A video of your dog heading in a free kick has a hundred thousand views. Everybody wants to see him."
+ ],
+ "options": [
+  {
+   "say": [
+    "Schals verkaufen",
+    "Sell scarves"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Hundeschals sind nach einem Wochenende ausverkauft.",
+      "The dog scarves sell out within a weekend."
+     ],
+     "do": {
+      "money": 1,
+      "crowd": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ihm seine Ruhe lassen",
+    "Leave him in peace"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Libero verschläft seinen Ruhm unter der Ersatzbank. Die Mannschaft liebt ihn.",
+      "Libero sleeps through his fame under the substitutes' bench. The team loves him."
+     ],
+     "do": {
+      "team": 5,
+      "crowd": 0.04
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "grades",
+ "tiers": [
+  0,
+  3
+ ],
+ "cast": "youngster",
+ "title": [
+  "Schule oder Fußball",
+  "School or football"
+ ],
+ "body": [
+  "Die Noten von {name} rutschen ab. Die Eltern wollen das Training streichen, bis es besser wird.",
+  "{name}'s grades are slipping. The parents want to stop training until things improve."
+ ],
+ "options": [
+  {
+   "say": [
+    "Weniger Training",
+    "Less training"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} trainiert vorerst nur einmal in der Woche und atmet auf.",
+      "For now {name} trains once a week, and breathes more easily."
+     ],
+     "do": {
+      "morale": 8,
+      "growth": -0.3
+     },
+     "next": [
+      {
+       "story": "graduate",
+       "weeks": [
+        20,
+        36
+       ],
+       "odds": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nachhilfe im Team",
+    "Lessons from teammates"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Euer Innenverteidiger ist Mathelehrer. Nach vier Wochen stimmt die Kurve wieder.",
+      "Your centre-back teaches maths. Four weeks later the curve points up again."
+     ],
+     "do": {
+      "morale": 8,
+      "team": 2
+     },
+     "next": [
+      {
+       "story": "graduate",
+       "weeks": [
+        20,
+        36
+       ],
+       "odds": 0.9
+      }
+     ]
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Statt Algebra lernt {name} Skat. Die Eltern sind nicht begeistert.",
+      "Instead of algebra {name} learns to play cards. The parents are not impressed."
+     ],
+     "do": {
+      "morale": 4,
+      "trust": -2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Fußball geht vor",
+    "Football comes first"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} trainiert weiter voll mit. Zu Hause herrscht Eiszeit.",
+      "{name} keeps training in full. At home the mood is icy."
+     ],
+     "do": {
+      "morale": -10,
+      "growth": 0.2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "graduate",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "any",
+ "follows": true,
+ "title": [
+  "Bestanden!",
+  "Passed!"
+ ],
+ "body": [
+  "{name} hat die Abschlussprüfung geschafft und steht mit dem Zeugnis in der Kabine.",
+  "{name} has passed the final exams and stands in the changing room holding the certificate."
+ ],
+ "options": [
+  {
+   "say": [
+    "Feiern",
+    "Celebrate"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Es wird laut, es wird spät, und {name} vergisst euch das nie.",
+      "It gets loud, it gets late, and {name} will never forget it."
+     ],
+     "do": {
+      "morale": 14,
+      "team": 3,
+      "fitness": -2,
+      "gain": "Loyal"
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Gratulieren, weiter",
+    "Congratulate, carry on"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Mit freiem Kopf trainiert {name} besser als je zuvor.",
+      "With a clear head {name} trains better than ever."
+     ],
+     "do": {
+      "morale": 6,
+      "growth": 0.7
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "boots",
+ "tiers": [
+  0,
+  2
+ ],
+ "cast": "youngster",
+ "sum": 0.3,
+ "title": [
+  "Zu kleine Schuhe",
+  "Boots too small"
+ ],
+ "body": [
+  "{name} spielt seit Monaten in Schuhen, die zwei Nummern zu klein sind. Für neue ist zu Hause kein Geld da.",
+  "{name} has been playing in boots two sizes too small for months. There is no money for new ones at home."
+ ],
+ "options": [
+  {
+   "say": [
+    "Schuhe kaufen",
+    "Buy a pair"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} sagt nichts, zieht sie aber auch auf dem Heimweg nicht aus.",
+      "{name} says nothing but does not take them off on the way home."
+     ],
+     "do": {
+      "money": -1,
+      "morale": 15,
+      "growth": 0.3
+     },
+     "next": [
+      {
+       "story": "boots_back",
+       "weeks": [
+        60,
+        150
+       ],
+       "odds": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "In der Kabine sammeln",
+    "Pass the hat round"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Kasse geht herum, und jeder gibt etwas. Auch der Zeugwart.",
+      "The hat goes round and everybody gives something. Even the kit man."
+     ],
+     "do": {
+      "team": 3,
+      "morale": 10
+     },
+     "next": [
+      {
+       "story": "boots_back",
+       "weeks": [
+        60,
+        150
+       ],
+       "odds": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Alte vom Zeugwart",
+    "Old ones from stores"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Sie passen. Fast. {name} bedankt sich leise.",
+      "They fit. Almost. {name} says a quiet thank you."
+     ],
+     "do": {
+      "morale": 2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "boots_back",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "any",
+ "follows": true,
+ "anywhere": true,
+ "title": [
+  "Ein Paket für die Jugend",
+  "A parcel for the youth team"
+ ],
+ "body": [
+  "Ein Lieferwagen bringt vierzig Paar neue Fußballschuhe für eure Jugend. Absender: {name}. „Ich habe das nie vergessen.“",
+  "A van delivers forty pairs of new boots for your youth team. The sender is {name}. “I never forgot.”"
+ ],
+ "options": [
+  {
+   "say": [
+    "Alle Kinder einladen",
+    "Invite all the kids"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "An diesem Nachmittag wollen sehr viele Kinder unbedingt Fußball spielen.",
+      "That afternoon a great many children decide to play football."
+     ],
+     "do": {
+      "team": 4,
+      "crowd": 0.06,
+      "youth": 1,
+      "fame": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Danke sagen",
+    "Say thank you"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ihr telefoniert eine Stunde. Danach ist die Kabine sehr still.",
+      "You talk on the phone for an hour. Afterwards the changing room is very quiet."
+     ],
+     "do": {
+      "team": 7,
+      "morale": 10
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "referee",
+ "tiers": [
+  0,
+  2
+ ],
+ "cast": "veteran",
+ "sum": 1,
+ "title": [
+  "Kein Schiedsrichter",
+  "No referee"
+ ],
+ "body": [
+  "Der Verband verlangt, dass euer Verein einen Schiedsrichter stellt. Sonst werden {sum} Strafe fällig.",
+  "The association insists that your club provides a referee. Otherwise there is a fine of {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "{name} fragen",
+    "Ask {name}"
+   ],
+   "ends": [
+    {
+     "odds": 2,
+     "text": [
+      "{name} pfeift jetzt sonntags die Jugend und versteht plötzlich die Regeln.",
+      "{name} now referees youth matches on Sundays and suddenly understands the rules."
+     ],
+     "do": {
+      "morale": 5,
+      "trust": 2
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "{name} pfeift ein Spiel, zeigt sieben Karten und gibt die Pfeife zurück. Die Strafe kommt trotzdem.",
+      "{name} referees one match, shows seven cards and hands back the whistle. The fine arrives anyway."
+     ],
+     "do": {
+      "money": -1,
+      "morale": -2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Strafe zahlen",
+    "Pay the fine"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Verband bedankt sich für die pünktliche Überweisung.",
+      "The association thanks you for paying on time."
+     ],
+     "do": {
+      "money": -1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "mayor",
+ "tiers": [
+  0,
+  3
+ ],
+ "sum": 5,
+ "usual": 2,
+ "title": [
+  "Der Bürgermeister sucht ein Foto",
+  "The mayor wants a photo"
+ ],
+ "body": [
+  "In drei Wochen ist Wahl. Der Bürgermeister verspricht {sum} Zuschuss, wenn er mit der Mannschaft aufs Plakat darf.",
+  "The election is in three weeks. The mayor promises a grant of {sum} if the team poses for the poster."
+ ],
+ "options": [
+  {
+   "say": [
+    "Lächeln bitte",
+    "Smile, please"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Er gewinnt knapp und hält Wort. Der Zuschuss ist da.",
+      "He wins by a whisker and keeps his word. The grant arrives."
+     ],
+     "do": {
+      "money": 1
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Er verliert. Die neue Bürgermeisterin hat das Plakat gesehen.",
+      "He loses. The new mayor has seen the poster."
+     ],
+     "do": {
+      "trust": -3,
+      "crowd": -0.03
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Erst das Geld",
+    "Money first"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Er lacht, flucht und unterschreibt.",
+      "He laughs, he curses and he signs."
+     ],
+     "do": {
+      "money": 1,
+      "fame": 1
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "„Dann eben die Feuerwehr.“ Auf dem Plakat steht nun ein Löschzug.",
+      "“The fire brigade it is, then.” The poster now shows a fire engine."
+     ],
+     "do": {
+      "trust": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Neutral bleiben",
+    "Stay neutral"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Verein bleibt aus der Politik heraus. Das gefällt auch im Dorf vielen.",
+      "The club stays out of politics. Many people like that."
+     ],
+     "do": {
+      "trust": 2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "wedding",
+ "tiers": [
+  0,
+  1
+ ],
+ "cast": "any",
+ "usual": 1,
+ "title": [
+  "Hochzeit am Freitag",
+  "Friday wedding"
+ ],
+ "body": [
+  "{name} heiratet am Abend vor dem Spiel. Die ganze Mannschaft ist eingeladen.",
+  "{name} is getting married the night before the match. The whole team is invited."
+ ],
+ "options": [
+  {
+   "say": [
+    "Alle feiern mit",
+    "Everybody celebrates"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Um vier Uhr tragt ihr den Brautvater nach Hause. Diese Mannschaft hält zusammen.",
+      "At four in the morning you carry the bride's father home. This team sticks together."
+     ],
+     "do": {
+      "team": 8,
+      "morale": 10,
+      "fitness": -8
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bis Mitternacht",
+    "Until midnight"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Zehn Minuten nach zwölf sind alle im Bett. Fast alle.",
+      "By ten past twelve everybody is in bed. Almost everybody."
+     ],
+     "do": {
+      "team": 4,
+      "morale": 8,
+      "fitness": -3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Erst das Spiel",
+    "The match comes first"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} feiert ohne die Mannschaft. Die Braut merkt sich das.",
+      "{name} celebrates without the team. The bride will remember that."
+     ],
+     "do": {
+      "team": -4,
+      "morale": -8
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "greenhouse",
+ "tiers": [
+  0,
+  2
+ ],
+ "sum": 0.8,
+ "title": [
+  "Scherben im Gewächshaus",
+  "Broken glass next door"
+ ],
+ "body": [
+  "Schon der dritte Ball ist im Gewächshaus des Nachbarn gelandet. Er droht mit dem Anwalt. Neues Glas kostet {sum}.",
+  "The third ball has landed in the neighbour's greenhouse. He threatens to call a lawyer. New glass costs {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Glas bezahlen",
+    "Pay for the glass"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Nachbar brummt etwas, das fast nach Danke klingt.",
+      "The neighbour mutters something that almost sounds like thanks."
+     ],
+     "do": {
+      "money": -1,
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Zum Spiel einladen",
+    "Invite him to a match"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Er kommt mit verschränkten Armen und geht mit einem Schal.",
+      "He arrives with folded arms and leaves with a scarf."
+     ],
+     "do": {
+      "crowd": 0.02
+     },
+     "next": [
+      {
+       "story": "neighbour_gift",
+       "weeks": [
+        16,
+        50
+       ],
+       "odds": 0.8
+      }
+     ]
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Er schaut zehn Minuten zu, geht nach Hause und ruft den Anwalt an.",
+      "He watches for ten minutes, goes home and calls his lawyer."
+     ],
+     "do": {
+      "money": -1.5,
+      "trust": -2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Höherer Zaun",
+    "A higher fence"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Zaun ist sechs Meter hoch. Der Nachbar hat jetzt Schatten und schlechte Laune.",
+      "The fence is six metres high. The neighbour now has shade and a bad temper."
+     ],
+     "do": {
+      "money": -1.3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "neighbour_gift",
+ "tiers": [
+  0,
+  3
+ ],
+ "sum": 14,
+ "follows": true,
+ "title": [
+  "Der Nachbar steht vor der Tür",
+  "The neighbour at the door"
+ ],
+ "body": [
+  "Der Nachbar vom Gewächshaus will die Gärtnerei aufgeben. Er bietet dem Verein sein Grundstück an, oder den Erlös daraus: {sum}.",
+  "The neighbour with the greenhouse is giving up gardening. He offers the club his land, or the proceeds from selling it: {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Platz für die Jugend",
+    "A field for the kids"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Wo Tomaten wuchsen, spielen jetzt Kinder. Er steht jeden Tag am Zaun und gibt Tipps.",
+      "Children play where tomatoes used to grow. He stands at the fence every day and gives advice."
+     ],
+     "do": {
+      "youth": 2,
+      "crowd": 0.05,
+      "trust": 3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Den Erlös nehmen",
+    "Take the money"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Scheck ist echt. Beim nächsten Heimspiel bekommt er den besten Platz.",
+      "The cheque is real. At the next home match he gets the best seat."
+     ],
+     "do": {
+      "money": 1,
+      "crowd": 0.02
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "pink",
+ "tiers": [
+  0,
+  2
+ ],
+ "sum": 1.5,
+ "usual": 1,
+ "title": [
+  "Rosa Trikots",
+  "Pink shirts"
+ ],
+ "body": [
+  "Eine rote Socke war mit in der Wäsche. Der ganze Trikotsatz ist rosa.",
+  "A red sock got into the wash. The entire kit is now pink."
+ ],
+ "options": [
+  {
+   "say": [
+    "Wir spielen in Rosa",
+    "We play in pink"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Fans kommen in Rosa, der Gegner lacht, bis der Ball rollt.",
+      "The fans turn up in pink. The opponents laugh until the ball rolls."
+     ],
+     "do": {
+      "team": 5,
+      "crowd": 0.08
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Neue Trikots kaufen",
+    "Buy new shirts"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der neue Satz ist in den richtigen Farben. Der Zeugwart wäscht ab jetzt zweimal nach Farben sortiert.",
+      "The new kit has the right colours. The kit man now sorts the laundry twice."
+     ],
+     "do": {
+      "money": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Leibchen überziehen",
+    "Wear training bibs"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ihr seht aus wie eine Müllabfuhr. Keiner sagt etwas, alle denken es.",
+      "You look like bin collectors. Nobody says so, everybody thinks it."
+     ],
+     "do": {
+      "team": -3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "bus",
+ "tiers": [
+  0,
+  3
+ ],
+ "needs": [
+  "Away"
+ ],
+ "sum": 0.8,
+ "usual": 1,
+ "title": [
+  "Der Bus bleibt liegen",
+  "The bus breaks down"
+ ],
+ "body": [
+  "Auf dem Weg zum Auswärtsspiel qualmt der Motor. In zwei Stunden ist Anpfiff, und hier gibt es nur Felder.",
+  "On the way to the away match the engine starts smoking. Kick-off is in two hours and there is nothing but fields."
+ ],
+ "options": [
+  {
+   "say": [
+    "Fans anrufen",
+    "Call the fans"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Zwanzig Minuten später kommt ein Autokorso hupend um die Kurve.",
+      "Twenty minutes later a motorcade comes honking round the bend."
+     ],
+     "do": {
+      "team": 6,
+      "fitness": -1
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Die Hälfte verfährt sich. Ihr zieht euch auf dem Parkplatz um.",
+      "Half of them get lost. You change in the car park."
+     ],
+     "do": {
+      "team": -1,
+      "fitness": -4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ersatzbus bestellen",
+    "Order another bus"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Er kommt knapp, ist teuer und riecht nach Karneval.",
+      "It arrives just in time, costs a fortune and smells of carnival."
+     ],
+     "do": {
+      "money": -1,
+      "fitness": -2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Den Rest laufen",
+    "Walk the rest"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Sieben Kilometer mit Taschen. Aufwärmen müsst ihr euch nicht mehr.",
+      "Seven kilometres with your bags. No need to warm up."
+     ],
+     "do": {
+      "team": 3,
+      "fitness": -8
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "double_booking",
+ "tiers": [
+  0,
+  1
+ ],
+ "needs": [
+  "Home"
+ ],
+ "title": [
+  "Kaninchen auf dem Platz",
+  "Rabbits on the pitch"
+ ],
+ "body": [
+  "Der Platz ist doppelt vergeben. Am selben Nachmittag findet dort die Kreisschau der Kaninchenzüchter statt.",
+  "The pitch has been booked twice. The district rabbit show takes place there on the same afternoon."
+ ],
+ "options": [
+  {
+   "say": [
+    "Beides zusammen",
+    "Do both"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Vierhundert Züchter bleiben zum Spiel. Der beste Rammler bekommt den Anstoß.",
+      "Four hundred breeders stay for the match. The prize buck gets to kick off."
+     ],
+     "do": {
+      "crowd": 0.14,
+      "team": 2
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Ein Ball fliegt in die Käfige. Ihr sucht bis zum Abend Kaninchen.",
+      "A ball flies into the cages. You spend the evening looking for rabbits."
+     ],
+     "do": {
+      "team": 2,
+      "fitness": -3,
+      "crowd": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Wir waren zuerst da",
+    "We were here first"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Du bekommst recht. Dafür fehlt dem Festausschuss jetzt die Kuchentheke.",
+      "You get your way. The committee now has to do without a cake stall."
+     ],
+     "do": {
+      "trust": -3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "lottery",
+ "tiers": [
+  0,
+  2
+ ],
+ "sum": 4,
+ "usual": 2,
+ "title": [
+  "Der Lottoschein",
+  "The lottery ticket"
+ ],
+ "body": [
+  "Der gemeinsame Lottoschein der Mannschaft hat {sum} gewonnen. Nun schauen alle dich an.",
+  "The team's shared lottery ticket has won {sum}. Now everybody is looking at you."
+ ],
+ "options": [
+  {
+   "say": [
+    "Alles der Mannschaft",
+    "All for the team"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ein Wochenende am Meer. Was dort passiert ist, erzählt keiner.",
+      "A weekend by the sea. Nobody will say what happened there."
+     ],
+     "do": {
+      "team": 9,
+      "fitness": -3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Alles in die Kasse",
+    "All for the club"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Vernünftig. Die Mannschaft applaudiert sehr langsam.",
+      "Very sensible. The team applauds very slowly."
+     ],
+     "do": {
+      "money": 1,
+      "team": -4,
+      "trust": 3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Halbe-halbe",
+    "Half and half"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ein Grillabend, und der Rest hilft dem Verein.",
+      "One barbecue, and the rest helps the club."
+     ],
+     "do": {
+      "money": 0.5,
+      "team": 4
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "bequest",
+ "tiers": [
+  0,
+  3
+ ],
+ "sum": 9,
+ "title": [
+  "Ein Testament",
+  "A will"
+ ],
+ "body": [
+  "Ein Gründungsmitglied hinterlässt euch {sum}. Im Testament steht: „Für die Jugend, und hängt mein Bild nicht wieder ab.“",
+  "A founding member leaves you {sum}. The will says: “For the young ones, and do not take my picture down again.”"
+ ],
+ "options": [
+  {
+   "say": [
+    "Alles für die Jugend",
+    "All for the kids"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die neuen Jugendtrikots tragen seine Initialen. Das Bild hängt über der Tür.",
+      "The new youth shirts carry his initials. His picture hangs above the door."
+     ],
+     "do": {
+      "money": 0.3,
+      "youth": 2,
+      "crowd": 0.03,
+      "trust": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Für die erste Elf",
+    "For the first team"
+   ],
+   "ends": [
+    {
+     "odds": 2,
+     "text": [
+      "Das Geld tut der Kasse gut. Das Bild hängt jetzt gegenüber der Dusche.",
+      "The money helps. The picture now hangs opposite the showers."
+     ],
+     "do": {
+      "money": 1,
+      "crowd": -0.03
+     }
+    },
+    {
+     "odds": 3,
+     "text": [
+      "Das Geld tut der Kasse gut. Nur seine Enkel schauen sehr genau hin.",
+      "The money helps. But his grandchildren are watching closely."
+     ],
+     "do": {
+      "money": 1
+     },
+     "next": [
+      {
+       "story": "heirs",
+       "weeks": [
+        10,
+        30
+       ],
+       "odds": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "heirs",
+ "tiers": [
+  0,
+  5
+ ],
+ "sum": 5,
+ "follows": true,
+ "title": [
+  "Post vom Anwalt",
+  "A letter from the lawyer"
+ ],
+ "body": [
+  "Die Erben verlangen das Geld zurück. Es sei für die Jugend bestimmt gewesen, und das stimmt leider.",
+  "The heirs want the money back. It was meant for the young ones, and sadly they are right."
+ ],
+ "options": [
+  {
+   "say": [
+    "Die Hälfte für die Jugend",
+    "Half for the kids"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ihr einigt euch. Die Jugend bekommt neue Tore, die Erben ein Foto davon.",
+      "You settle. The kids get new goals, the heirs get a photo of them."
+     ],
+     "do": {
+      "money": -1,
+      "youth": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Vor Gericht gehen",
+    "Go to court"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Das Gericht gibt euch recht. Im Dorf grüßen euch trotzdem weniger Leute.",
+      "The court rules in your favour. Fewer people in the village say hello, though."
+     ],
+     "do": {
+      "crowd": -0.06
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Ihr verliert, mit Zinsen und Anwaltskosten.",
+      "You lose, with interest and legal fees."
+     ],
+     "do": {
+      "money": -2.2,
+      "trust": -5
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "lookalike",
+ "tiers": [
+  0,
+  4
+ ],
+ "title": [
+  "Der Mann mit dem Pferdeschwanz",
+  "The man with the ponytail"
+ ],
+ "body": [
+  "Ein Fremder will mittrainieren. Er habe früher in der brasilianischen Liga gespielt, sagt er, und zeigt ein unscharfes Foto.",
+  "A stranger wants to join training. He says he used to play in the Brazilian league and shows you a blurry photo."
+ ],
+ "options": [
+  {
+   "say": [
+    "Mitmachen lassen",
+    "Let him join"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Nach fünf Minuten liegt er flach. Danach kocht er für alle, und wie!",
+      "He is flat on his back after five minutes. Then he cooks for everybody, and how!"
+     ],
+     "do": {
+      "team": 5
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Er tunnelt drei Leute, zeigt der Jugend seine Tricks und verschwindet für immer.",
+      "He nutmegs three players, shows the youngsters his tricks and vanishes for ever."
+     ],
+     "do": {
+      "team": 3,
+      "young": 0.35
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Freundlich absagen",
+    "Politely decline"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Er nickt, jongliert den Ball bis zum Parkplatz und fährt davon.",
+      "He nods, juggles the ball all the way to the car park and drives off."
+     ]
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "snow",
+ "tiers": [
+  0,
+  3
+ ],
+ "days": [
+  14,
+  20
+ ],
+ "needs": [
+  "Home"
+ ],
+ "sum": 0.7,
+ "usual": 1,
+ "title": [
+  "Der Platz ist weiß",
+  "A white pitch"
+ ],
+ "body": [
+  "Zwanzig Zentimeter Neuschnee, und in drei Stunden ist Anpfiff. Eine Räummaschine kostet {sum}.",
+  "Twenty centimetres of fresh snow, and kick-off is in three hours. A snow plough costs {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Alle an die Schaufeln",
+    "Everybody shovels"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Spieler, Fans und Schiedsrichter schaufeln gemeinsam. Der Glühwein ist schon vor dem Anpfiff aus.",
+      "Players, fans and the referee shovel together. The mulled wine runs out before kick-off."
+     ],
+     "do": {
+      "team": 5,
+      "fitness": -4,
+      "crowd": 0.04
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Maschine mieten",
+    "Hire the plough"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "In vierzig Minuten ist der Platz grün. Die Mannschaft schaut aus der warmen Kabine zu.",
+      "The pitch is green within forty minutes. The team watches from the warm changing room."
+     ],
+     "do": {
+      "money": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Mit rotem Ball spielen",
+    "Play with a red ball"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Es wird eine Rutschpartie, an die sich alle gern erinnern. Nur die Knöchel nicht.",
+      "It turns into a slide that everybody remembers fondly. Except for the ankles."
+     ],
+     "do": {
+      "team": 2,
+      "fitness": -5,
+      "crowd": 0.06
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "licence",
+ "tiers": [
+  0,
+  4
+ ],
+ "cast": "veteran",
+ "sum": 0.5,
+ "title": [
+  "Der nächste Schritt",
+  "The next step"
+ ],
+ "body": [
+  "{name} denkt an die Zeit nach der Karriere und möchte den Trainerschein machen. Der Kurs kostet {sum}.",
+  "{name} is thinking about life after playing and wants to take a coaching course. It costs {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Kurs bezahlen",
+    "Pay for the course"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} sitzt jetzt abends mit Taktikbüchern im Mannschaftsbus.",
+      "{name} now sits on the team bus at night with books on tactics."
+     ],
+     "do": {
+      "money": -1,
+      "morale": 12,
+      "gain": "Leader"
+     },
+     "next": [
+      {
+       "story": "licence_done",
+       "weeks": [
+        18,
+        34
+       ],
+       "odds": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Später vielleicht",
+    "Maybe later"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} nickt. Besonders glücklich wirkt das nicht.",
+      "{name} nods, without looking particularly happy."
+     ],
+     "do": {
+      "morale": -6
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "licence_done",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "any",
+ "follows": true,
+ "title": [
+  "Trainerschein in der Tasche",
+  "Licence in the pocket"
+ ],
+ "body": [
+  "{name} hat die Prüfung bestanden und möchte gleich etwas ausprobieren.",
+  "{name} has passed the exam and wants to try something straight away."
+ ],
+ "options": [
+  {
+   "say": [
+    "Mit den Jungen arbeiten",
+    "Work with the young"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Jüngsten hängen an den Lippen von {name}. Man sieht es ihnen auf dem Platz an.",
+      "The youngest hang on {name}'s every word. You can see it on the pitch."
+     ],
+     "do": {
+      "young": 0.7,
+      "morale": 8
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Die Abwehr ordnen",
+    "Organise the defence"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Plötzlich verschieben alle im Gleichschritt. Der nächste Gegner wird sich wundern.",
+      "Suddenly everybody shifts in step. The next opponents are in for a surprise."
+     ],
+     "do": {
+      "team": 4,
+      "morale": 8,
+      "secret": 0.5
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "captain",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "leader",
+ "other": "star",
+ "days": [
+  0,
+  5
+ ],
+ "usual": 2,
+ "title": [
+  "Wer trägt die Binde?",
+  "Who wears the armband?"
+ ],
+ "body": [
+  "Die Mannschaft braucht einen Kapitän. {name} ist der geborene Anführer, {other} der beste Spieler.",
+  "The team needs a captain. {name} is a born leader, {other} is the best player."
+ ],
+ "options": [
+  {
+   "say": [
+    "{name}",
+    "{name}"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} hält eine Rede von elf Sekunden. Danach wissen alle, was zu tun ist.",
+      "{name} gives an eleven-second speech. Everybody knows what to do."
+     ],
+     "do": {
+      "team": 3,
+      "morale": 12,
+      "other": -7
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "{other}",
+    "{other}"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{other} trägt die Binde auf dem Platz. In der Kabine hören alle auf {name}.",
+      "{other} wears the armband on the pitch. In the changing room they listen to {name}."
+     ],
+     "do": {
+      "other": 12,
+      "morale": -8
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Abstimmen lassen",
+    "Let the team vote"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Mit zwei Stimmen Vorsprung gewinnt {name}. {other} gratuliert als Erster.",
+      "{name} wins by two votes. {other} is the first to offer congratulations."
+     ],
+     "do": {
+      "team": 5,
+      "morale": 6,
+      "other": -1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "prank",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "joker",
+ "title": [
+  "Fisch in der Lüftung",
+  "Fish in the vents"
+ ],
+ "body": [
+  "Seit Montag stinkt die Kabine. {name} hat einen Hering in der Lüftung versteckt und findet das sehr komisch.",
+  "The changing room has stunk since Monday. {name} hid a herring in the vents and finds it hilarious."
+ ],
+ "options": [
+  {
+   "say": [
+    "Mitlachen",
+    "Laugh along"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Alle lachen, bis auf den Zeugwart.",
+      "Everybody laughs, except the kit man."
+     ],
+     "do": {
+      "team": 4,
+      "morale": 4
+     },
+     "next": [
+      {
+       "story": "prank_back",
+       "weeks": [
+        3,
+        10
+       ],
+       "odds": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kabine putzen lassen",
+    "Make them clean up"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} schrubbt zwei Stunden lang und singt dabei.",
+      "{name} scrubs for two hours and sings all the while."
+     ],
+     "do": {
+      "morale": -4,
+      "trust": 1,
+      "team": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Zurückschlagen",
+    "Strike back"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Am nächsten Tag steckt das Fahrrad von {name} im Flutlichtmast. Unentschieden.",
+      "The next day {name}'s bike hangs from the floodlight. All square."
+     ],
+     "do": {
+      "team": 7
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Das Juckpulver landet im falschen Schrank. Die halbe Abwehr kratzt sich.",
+      "The itching powder ends up in the wrong locker. Half the defence is scratching."
+     ],
+     "do": {
+      "team": 2,
+      "fitness": -4
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "prank_back",
+ "tiers": [
+  0,
+  5
+ ],
+ "follows": true,
+ "title": [
+  "Dein Auto steht im Mittelkreis",
+  "Your car is in the centre circle"
+ ],
+ "body": [
+  "Auf Ziegelsteinen, mit Schleife und dem Schild „Zu verschenken“. Die Mannschaft steht am Fenster und wartet auf deine Reaktion.",
+  "On bricks, with a ribbon and a sign saying “Free to a good home”. The team is at the window, waiting for your reaction."
+ ],
+ "options": [
+  {
+   "say": [
+    "Training um das Auto",
+    "Train around the car"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ihr übt Doppelpässe mit der Fahrertür. Das beste Training seit Wochen.",
+      "You practise one-twos off the driver's door. Best session in weeks."
+     ],
+     "do": {
+      "team": 8
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Zwanzig Runden",
+    "Twenty laps"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Sie laufen, und sie lachen dabei. So richtig gewirkt hat das nicht.",
+      "They run, and they laugh while running. It did not quite work."
+     ],
+     "do": {
+      "team": -1,
+      "fitness": 2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "late_night",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "casual",
+ "sum": 0.2,
+ "title": [
+  "Um drei Uhr gesehen",
+  "Seen at three in the morning"
+ ],
+ "body": [
+  "Zwei Tage vor dem Spiel wurde {name} um drei Uhr nachts in der Disco gesehen. Auf dem Tisch.",
+  "Two days before the match {name} was seen in a club at three in the morning. On a table."
+ ],
+ "options": [
+  {
+   "say": [
+    "Unter vier Augen",
+    "A quiet word"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Ihr redet lange. Danach kommt {name} jeden Tag als Erster zum Training.",
+      "You talk for a long time. From then on {name} is the first to arrive every day."
+     ],
+     "do": {
+      "morale": 4,
+      "lose": "Casual",
+      "growth": 0.4
+     }
+    },
+    {
+     "odds": 3,
+     "text": [
+      "{name} nickt zu allem. Ein bisschen zu schnell.",
+      "{name} nods at everything. A little too quickly."
+     ],
+     "next": [
+      {
+       "story": "late_again",
+       "weeks": [
+        4,
+        14
+       ],
+       "odds": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Geldstrafe",
+    "A fine"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} zahlt {sum} in die Mannschaftskasse, ohne mit der Wimper zu zucken.",
+      "{name} pays {sum} into the team fund without blinking."
+     ],
+     "do": {
+      "money": 1,
+      "morale": -7,
+      "team": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nichts gesehen",
+    "Look the other way"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Mannschaft hat es auch gehört. Sie wartet, ob du etwas sagst.",
+      "The team has heard about it too. They wait for you to say something."
+     ],
+     "do": {
+      "team": -4
+     },
+     "next": [
+      {
+       "story": "late_again",
+       "weeks": [
+        3,
+        10
+       ],
+       "odds": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "late_again",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "any",
+ "follows": true,
+ "title": [
+  "Schon wieder",
+  "Not again"
+ ],
+ "body": [
+  "Diesmal gibt es ein Foto. {name} trägt darauf einen Verkehrskegel als Hut.",
+  "This time there is a photo. In it {name} is wearing a traffic cone as a hat."
+ ],
+ "options": [
+  {
+   "say": [
+    "Ein Spiel Tribüne",
+    "One match in the stand"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} schaut von oben zu und wirkt zum ersten Mal nachdenklich.",
+      "{name} watches from above and looks thoughtful for the first time."
+     ],
+     "do": {
+      "away": 1,
+      "morale": -8,
+      "team": 3,
+      "lose": "Casual"
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Letzte Warnung",
+    "Final warning"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Es wirkt. Der Verkehrskegel steht jetzt als Mahnmal in der Kabine.",
+      "It works. The traffic cone now stands in the changing room as a reminder."
+     ],
+     "do": {
+      "morale": -3,
+      "lose": "Casual",
+      "team": 2
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "{name} fühlt sich ungerecht behandelt und macht nur noch das Nötigste.",
+      "{name} feels unfairly treated and only does the bare minimum."
+     ],
+     "do": {
+      "morale": -16
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Foto aufhängen",
+    "Frame the photo"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Alle lachen, {name} am lautesten. Ernst nimmt das nun keiner mehr.",
+      "Everybody laughs, {name} loudest of all. Nobody takes it seriously now."
+     ],
+     "do": {
+      "team": 3,
+      "trust": -3,
+      "fitness": -1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "scuffle",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "hothead",
+ "other": "any",
+ "title": [
+  "Rangelei im Training",
+  "A training-ground scuffle"
+ ],
+ "body": [
+  "{name} und {other} geraten nach einem Foul aneinander und müssen getrennt werden.",
+  "{name} and {other} square up after a foul and have to be pulled apart."
+ ],
+ "options": [
+  {
+   "say": [
+    "Handschlag vor allen",
+    "Shake hands"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Beide murmeln etwas, dann lachen sie. Abends sitzen sie nebeneinander.",
+      "Both mumble something, then they laugh. That evening they sit side by side."
+     ],
+     "do": {
+      "team": 4,
+      "morale": 3,
+      "other": 3
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Der Handschlag dauert zu lange und ist viel zu fest.",
+      "The handshake lasts too long and is far too firm."
+     ],
+     "do": {
+      "team": -3,
+      "morale": -4,
+      "other": -4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Beide nach Hause",
+    "Send both home"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Klare Kante. Die anderen trainieren so konzentriert wie lange nicht.",
+      "A clear line. The others train with more focus than they have in ages."
+     ],
+     "do": {
+      "morale": -7,
+      "other": -7,
+      "team": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Weiterspielen",
+    "Play on"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Das Training wird hart, laut und ziemlich gut. Einer humpelt.",
+      "The session gets rough, loud and rather good. Somebody is limping."
+     ],
+     "do": {
+      "team": 1,
+      "fitness": -3,
+      "other": -5
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "mentor",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "veteran",
+ "other": "youngster",
+ "title": [
+  "Der Alte und der Junge",
+  "The old hand and the kid"
+ ],
+ "body": [
+  "{name} möchte {other} unter die Fittiche nehmen: jeden Tag eine halbe Stunde zusätzlich.",
+  "{name} wants to take {other} under their wing: half an hour extra every day."
+ ],
+ "options": [
+  {
+   "say": [
+    "Gute Idee",
+    "Good idea"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Aus der halben Stunde wird meist eine ganze. {other} lernt jeden Trick.",
+      "Half an hour usually turns into an hour. {other} learns every trick."
+     ],
+     "do": {
+      "morale": 6,
+      "other": 6,
+      "other_growth": 0.9
+     },
+     "next": [
+      {
+       "story": "pupil",
+       "weeks": [
+        20,
+        45
+       ],
+       "odds": 0.7,
+       "who": "other"
+      }
+     ]
+    },
+    {
+     "odds": 1,
+     "text": [
+      "{other} lernt schnell, auch das Lamentieren beim Schiedsrichter.",
+      "{other} learns fast, including how to moan at the referee."
+     ],
+     "do": {
+      "morale": 6,
+      "other_growth": 0.5,
+      "other_gain": "Hothead"
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Lieber schonen",
+    "Save your strength"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} zuckt mit den Schultern und geht in die Sauna.",
+      "{name} shrugs and heads for the sauna."
+     ],
+     "do": {
+      "morale": -4,
+      "fitness": 1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "pupil",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "any",
+ "follows": true,
+ "title": [
+  "Der Schüler bedankt sich",
+  "The pupil says thanks"
+ ],
+ "body": [
+  "{name} erzählt in der Zeitung, was die Zusatzstunden mit dem alten Hasen gebracht haben. Jetzt wollen alle Jungen einen Lehrer.",
+  "{name} tells the paper how much the extra hours with the old hand have helped. Now every youngster wants a teacher."
+ ],
+ "options": [
+  {
+   "say": [
+    "Patenschaften einführen",
+    "Pair everybody up"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Jeder Junge bekommt einen Alten. Beim Aufwärmen sieht es aus wie im Ruderboot.",
+      "Every youngster gets a veteran. Warm-ups look like a rowing club."
+     ],
+     "do": {
+      "young": 0.5,
+      "team": 4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "{name} loben",
+    "Praise {name}"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} wird rot und trifft am selben Tag dreimal den Winkel.",
+      "{name} blushes and hits the top corner three times that day."
+     ],
+     "do": {
+      "morale": 14
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "homesick",
+ "tiers": [
+  1,
+  5
+ ],
+ "cast": "youngster",
+ "sum": 0.3,
+ "title": [
+  "Heimweh",
+  "Homesick"
+ ],
+ "body": [
+  "{name} sitzt nach dem Training allein in der Kabine und telefoniert mit zu Hause. Schon wieder.",
+  "{name} sits alone after training and is on the phone to the family. Again."
+ ],
+ "options": [
+  {
+   "say": [
+    "Ein paar Tage frei",
+    "A few days off"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} kommt mit einem selbst gebackenen Kuchen für alle zurück.",
+      "{name} comes back with a home-made cake for everybody."
+     ],
+     "do": {
+      "away": 1,
+      "morale": 18,
+      "team": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Gastfamilie suchen",
+    "Find a host family"
+   ],
+   "ends": [
+    {
+     "odds": 4,
+     "text": [
+      "Bei den Gasteltern gibt es Hund, Garten und Nachtisch. {name} blüht auf.",
+      "The hosts have a dog, a garden and pudding. {name} blossoms."
+     ],
+     "do": {
+      "money": -1,
+      "morale": 16,
+      "gain": "Loyal"
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Die Gastfamilie spielt Blasmusik. Alle. {name} zieht wieder aus.",
+      "The host family plays brass. All of them. {name} moves out again."
+     ],
+     "do": {
+      "money": -1,
+      "morale": -2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Da muss man durch",
+    "Tough it out"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} sagt nichts mehr. Auch auf dem Platz nicht.",
+      "{name} stops talking. On the pitch, too."
+     ],
+     "do": {
+      "morale": -13
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "baby",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "any",
+ "usual": 1,
+ "title": [
+  "Es ist so weit",
+  "The baby is coming"
+ ],
+ "body": [
+  "In der Nacht vor dem Spiel ruft {name} aus dem Krankenhaus an. Das erste Kind kommt.",
+  "The night before the match {name} calls from the hospital. The first child is on its way."
+ ],
+ "options": [
+  {
+   "say": [
+    "Bleib dort",
+    "Stay there"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ein Mädchen, 3.400 Gramm, kräftiger Abstoß. {name} fehlt einmal und strahlt monatelang.",
+      "A girl, 3,400 grams, with a strong goal kick. {name} misses one match and beams for months."
+     ],
+     "do": {
+      "away": 1,
+      "morale": 22,
+      "team": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Entscheide selbst",
+    "You decide"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} erlebt die Geburt, schläft zwei Stunden und steht pünktlich in der Kabine.",
+      "{name} is there for the birth, sleeps two hours and turns up on time."
+     ],
+     "do": {
+      "morale": 16,
+      "team": 4
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "{name} bleibt bei der Familie. Ihr widmet den beiden das Spiel.",
+      "{name} stays with the family. You dedicate the match to them."
+     ],
+     "do": {
+      "away": 1,
+      "morale": 18
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Wir brauchen dich",
+    "We need you"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} kommt, ist aber in Gedanken woanders. Das Gespräch zu Hause wird lang.",
+      "{name} turns up with their mind elsewhere. There will be a long talk at home."
+     ],
+     "do": {
+      "morale": -15,
+      "team": -3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "bonus",
+ "tiers": [
+  0,
+  5
+ ],
+ "needs": [
+  "Winning"
+ ],
+ "sum": 1,
+ "usual": 1,
+ "title": [
+  "Die Mannschaft will eine Prämie",
+  "The team wants a bonus"
+ ],
+ "body": [
+  "Es läuft, und der Mannschaftsrat hat gerechnet. Er schlägt eine Siegprämie vor: {sum}.",
+  "Things are going well and the players have done the maths. They suggest a win bonus: {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Zahlen",
+    "Pay"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ein Händedruck, ein Umschlag, sehr breites Grinsen.",
+      "A handshake, an envelope, very broad grins."
+     ],
+     "do": {
+      "money": -1,
+      "team": 7
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ein gutes Essen",
+    "A good dinner"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Drei Gänge und der Nachtisch zweimal. Der Mannschaftsrat ist versöhnt.",
+      "Three courses and pudding twice. The players are appeased."
+     ],
+     "do": {
+      "money": -0.3,
+      "team": 4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Siege sind Prämie genug",
+    "Winning is the bonus"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ein schöner Satz. Leider findet ihn nur der Vorstand schön.",
+      "A fine sentence. Unfortunately only the board thinks so."
+     ],
+     "do": {
+      "team": -6,
+      "trust": 3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "crisis_talk",
+ "tiers": [
+  0,
+  5
+ ],
+ "needs": [
+  "Losing"
+ ],
+ "sum": 0.15,
+ "usual": 1,
+ "title": [
+  "Aussprache ohne Trainer",
+  "A talk without the coach"
+ ],
+ "body": [
+  "Nach den Niederlagen will die Mannschaft reden. Ohne dich.",
+  "After the defeats the team wants to talk. Without you."
+ ],
+ "options": [
+  {
+   "say": [
+    "Redet",
+    "Go ahead"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Zwei Stunden lang wird es laut. Dann kommen alle mit erhobenem Kopf heraus.",
+      "It gets loud for two hours. Then they all come out with their heads held high."
+     ],
+     "do": {
+      "team": 9
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Sie reden über die Aufstellung, das Training und dich. Vor allem über dich.",
+      "They talk about the line-up, the training and you. Mostly you."
+     ],
+     "do": {
+      "team": 3,
+      "trust": -4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pizza mitbringen",
+    "Bring pizza"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Mit vollem Mund streitet es sich schlecht.",
+      "It is hard to argue with your mouth full."
+     ],
+     "do": {
+      "team": 5,
+      "money": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Straftraining",
+    "Punishment drills"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Treppenläufe, bis keiner mehr Zeit zum Grübeln hat.",
+      "Stair runs until nobody has time to brood."
+     ],
+     "do": {
+      "team": 3,
+      "fitness": -5
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Die Beine sind jetzt so schwer wie die Köpfe.",
+      "Now their legs are as heavy as their hearts."
+     ],
+     "do": {
+      "team": -7,
+      "fitness": -5
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "derby_paint",
+ "tiers": [
+  0,
+  5
+ ],
+ "needs": [
+  "Derby"
+ ],
+ "sum": 0.9,
+ "title": [
+  "Über Nacht umgestrichen",
+  "Repainted overnight"
+ ],
+ "body": [
+  "Vor dem Derby leuchtet euer Vereinsheim in den Farben von {rival}. Auch der Briefkasten.",
+  "Before the derby your clubhouse glows in the colours of {rival}. Even the letterbox."
+ ],
+ "options": [
+  {
+   "say": [
+    "Hängen lassen",
+    "Leave it"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Jeder Spieler geht einmal langsam daran vorbei. Mehr Ansprache braucht es nicht.",
+      "Every player walks past it once, slowly. No team talk needed."
+     ],
+     "do": {
+      "team": 7
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Alle streichen mit",
+    "Everybody paints"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Zweihundert Fans kommen mit Pinseln. Am Abend ist das Haus schöner als vorher.",
+      "Two hundred fans turn up with brushes. By evening it looks better than before."
+     ],
+     "do": {
+      "team": 4,
+      "crowd": 0.07,
+      "fitness": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Revanche",
+    "Revenge"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Am Morgen steht bei {rival} ein Esel in euren Farben im Strafraum. Niemand weiß etwas.",
+      "By morning a donkey in your colours stands in {rival}'s penalty area. Nobody knows anything."
+     ],
+     "do": {
+      "team": 9,
+      "crowd": 0.06
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Der Zeugwart wird mit Farbeimer erwischt. Das kostet {sum} und Nerven.",
+      "The kit man is caught with a bucket of paint. That costs {sum} and a lot of nerves."
+     ],
+     "do": {
+      "money": -1,
+      "trust": -4,
+      "team": 3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "derby_bet",
+ "tiers": [
+  0,
+  5
+ ],
+ "needs": [
+  "Derby"
+ ],
+ "title": [
+  "Die Derbywette",
+  "The derby bet"
+ ],
+ "body": [
+  "Der Trainer von {rival} schlägt eine Wette vor: Wer verliert, trägt am Montag öffentlich das Trikot des anderen.",
+  "The coach of {rival} suggests a bet: whoever loses wears the other side's shirt in public on Monday."
+ ],
+ "options": [
+  {
+   "say": [
+    "Abgemacht",
+    "You're on"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ihr gebt euch die Hand. Die Zeitung druckt schon beide Fotomontagen.",
+      "You shake on it. The paper has already mocked up both photos."
+     ],
+     "do": {
+      "team": 4,
+      "crowd": 0.06
+     },
+     "next": [
+      {
+       "story": "bet_won",
+       "weeks": [
+        1,
+        1
+       ],
+       "odds": 1
+      },
+      {
+       "story": "bet_lost",
+       "weeks": [
+        1,
+        1
+       ],
+       "odds": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kein Interesse",
+    "Not interested"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Er ruft noch dreimal an und gackert dabei.",
+      "He calls three more times, clucking like a chicken."
+     ],
+     "do": {
+      "team": -1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "bet_won",
+ "tiers": [
+  0,
+  5
+ ],
+ "needs": [
+  "WonLast"
+ ],
+ "follows": true,
+ "title": [
+  "Montag ist Wetttag",
+  "Time to collect"
+ ],
+ "body": [
+  "Der Trainer von {rival} steht in eurem Trikot auf dem Marktplatz. Es ist ihm zwei Nummern zu klein.",
+  "The coach of {rival} stands in the market square wearing your shirt. It is two sizes too small."
+ ],
+ "options": [
+  {
+   "say": [
+    "Die ganze Stadt einladen",
+    "Invite the whole town"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Achthundert Leute, eine Blaskapelle und ein sehr roter Trainer.",
+      "Eight hundred people, a brass band and a coach with a very red face."
+     ],
+     "do": {
+      "team": 6,
+      "crowd": 0.1,
+      "fame": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ihm ein Bier bringen",
+    "Bring him a beer"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ihr trinkt zusammen und redet bis in die Nacht über Fußball. Respekt.",
+      "You drink together and talk football into the night. Respect."
+     ],
+     "do": {
+      "fame": 2,
+      "team": 3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "bet_lost",
+ "tiers": [
+  0,
+  5
+ ],
+ "needs": [
+  "LostLast"
+ ],
+ "follows": true,
+ "title": [
+  "Wettschulden sind Ehrenschulden",
+  "A bet is a bet"
+ ],
+ "body": [
+  "Das Trikot von {rival} liegt auf deinem Schreibtisch, frisch gebügelt, mit Grüßen. Draußen wartet die Zeitung.",
+  "The {rival} shirt lies on your desk, freshly ironed, with regards. The paper is waiting outside."
+ ],
+ "options": [
+  {
+   "say": [
+    "Mit Würde tragen",
+    "Wear it with dignity"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Du bestellst im Trikot ein Brötchen und gibst Autogramme. Die Leute mögen dich dafür.",
+      "You buy a bread roll in the shirt and sign autographs. People like you for it."
+     ],
+     "do": {
+      "crowd": 0.05,
+      "fame": 1,
+      "team": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Hinten raus",
+    "Out the back door"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Auf dem Foto sieht man nur deine Beine über dem Zaun. Es hängt jetzt überall.",
+      "The photo only shows your legs going over the fence. It is everywhere now."
+     ],
+     "do": {
+      "fame": -2,
+      "trust": -3,
+      "team": -3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "youth_trial",
+ "tiers": [
+  0,
+  5
+ ],
+ "sum": 0.8,
+ "usual": 1,
+ "title": [
+  "Talenttag",
+  "Talent day"
+ ],
+ "body": [
+  "Die Jugendabteilung plant einen Talenttag. Groß aufgezogen kostet er {sum}.",
+  "The youth department is planning a talent day. A big one costs {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Groß einladen",
+    "Go big"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Dreihundert Kinder kommen. Eins davon lässt alle Trainer verstummen.",
+      "Three hundred children turn up. One of them leaves the coaches speechless."
+     ],
+     "do": {
+      "money": -1,
+      "youth": 1,
+      "crowd": 0.02
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Dreihundert Kinder, dreihundert Würstchen, kein Messi.",
+      "Three hundred children, three hundred sausages, no Messi."
+     ],
+     "do": {
+      "money": -1,
+      "crowd": 0.04
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Klein halten",
+    "Keep it small"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Zwölf Kinder, davon kann eins mehr als alle anderen.",
+      "Twelve children, one of whom can do more than all the others."
+     ],
+     "do": {
+      "money": -0.2,
+      "youth": 1
+     }
+    },
+    {
+     "odds": 3,
+     "text": [
+      "Zwölf Kinder und ein schöner Vormittag.",
+      "Twelve children and a lovely morning."
+     ],
+     "do": {
+      "money": -0.2,
+      "crowd": 0.01
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Dieses Jahr nicht",
+    "Not this year"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Jugendleiterin legt ihren Ordner zurück in den Schrank.",
+      "The head of youth puts her folder back in the cupboard."
+     ],
+     "do": {
+      "trust": -2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "healer",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "injured",
+ "sum": 0.6,
+ "usual": 2,
+ "title": [
+  "Der Wunderheiler",
+  "The miracle healer"
+ ],
+ "body": [
+  "{name} hat von einem Mann gehört, der Verletzungen mit warmem Heu und Gesang heilt.",
+  "{name} has heard of a man who heals injuries with warm hay and singing."
+ ],
+ "options": [
+  {
+   "say": [
+    "Warum nicht",
+    "Why not"
+   ],
+   "ends": [
+    {
+     "odds": 2,
+     "text": [
+      "Niemand versteht es, am wenigsten der Arzt. {name} ist früher zurück.",
+      "Nobody understands it, least of all the doctor. {name} will be back early."
+     ],
+     "do": {
+      "weeks": -2,
+      "morale": 10
+     }
+    },
+    {
+     "odds": 3,
+     "text": [
+      "{name} hat jetzt zusätzlich Heuschnupfen.",
+      "{name} now has hay fever as well."
+     ],
+     "do": {
+      "weeks": 1,
+      "morale": -3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Zum Spezialisten",
+    "See a specialist"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Spezialist verlangt {sum} und weiß, was er tut.",
+      "The specialist charges {sum} and knows what he is doing."
+     ],
+     "do": {
+      "money": -1,
+      "weeks": -2,
+      "morale": 5
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Unser Arzt reicht",
+    "Trust our doctor"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Mannschaftsarzt freut sich über das Vertrauen. Heilung braucht Zeit.",
+      "The team doctor appreciates the trust. Healing takes time."
+     ],
+     "do": {
+      "trust": 1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "flu",
+ "tiers": [
+  0,
+  5
+ ],
+ "days": [
+  13,
+  22
+ ],
+ "sum": 0.4,
+ "title": [
+  "Alles hustet",
+  "Everybody is coughing"
+ ],
+ "body": [
+  "In der Kabine geht die Grippe um. Vier Spieler sind blass, zwei schon grün.",
+  "The flu is going round the changing room. Four players are pale, two are already green."
+ ],
+ "options": [
+  {
+   "say": [
+    "Training absagen",
+    "Cancel training"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Drei Tage Tee und Zwieback. Ihr trainiert weniger, aber alle sind wieder auf den Beinen.",
+      "Three days of tea and toast. You train less, but everybody is back on their feet."
+     ],
+     "do": {
+      "fitness": -2,
+      "team": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Alle impfen lassen",
+    "Get everyone vaccinated"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{sum} für den Arzt, ein paar Tränen bei der Abwehr.",
+      "{sum} for the doctor and a few tears among the defenders."
+     ],
+     "do": {
+      "money": -1,
+      "fitness": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Weitermachen",
+    "Carry on"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ihr habt Glück. Die Grippe zieht weiter.",
+      "You are lucky. The flu moves on."
+     ],
+     "do": {
+      "team": 1
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Am Freitag hustet auch der Busfahrer.",
+      "By Friday even the bus driver is coughing."
+     ],
+     "do": {
+      "fitness": -9,
+      "team": -2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "heat",
+ "tiers": [
+  0,
+  5
+ ],
+ "days": [
+  0,
+  5
+ ],
+ "title": [
+  "Training bei 35 Grad",
+  "Training at 35 degrees"
+ ],
+ "body": [
+  "Die Hitze steht über dem Platz. Der Mannschaftsrat schlägt vor, um sechs Uhr morgens zu trainieren.",
+  "The heat hangs over the pitch. The players suggest training at six in the morning."
+ ],
+ "options": [
+  {
+   "say": [
+    "Um sechs Uhr",
+    "Six o'clock it is"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Alle gähnen, der Rasen ist feucht, und um acht gibt es Frühstück.",
+      "Everybody yawns, the grass is damp and breakfast is at eight."
+     ],
+     "do": {
+      "fitness": 3,
+      "team": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab ins Freibad",
+    "Off to the pool"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Wasserball, Pommes, ein Bauchklatscher vom Torwart. Die Stimmung ist bestens.",
+      "Water polo, chips and a belly flop from the keeper. Spirits are high."
+     ],
+     "do": {
+      "team": 5,
+      "fitness": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Wie immer",
+    "As usual"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Nach vierzig Minuten liegen alle im Schatten. Auch du.",
+      "After forty minutes everybody is lying in the shade. You too."
+     ],
+     "do": {
+      "fitness": -5,
+      "team": -2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "fever",
+ "tiers": [
+  0,
+  5
+ ],
+ "days": [
+  20,
+  32
+ ],
+ "needs": [
+  "Promotion"
+ ],
+ "usual": 1,
+ "title": [
+  "Aufstiegsfieber",
+  "Promotion fever"
+ ],
+ "body": [
+  "Überall hängen Fahnen, der Bäcker verkauft Aufstiegsbrötchen. Die Mannschaft redet von nichts anderem.",
+  "There are flags everywhere and the baker sells promotion rolls. The team talks of nothing else."
+ ],
+ "options": [
+  {
+   "say": [
+    "Feuer weiter anfachen",
+    "Fan the flames"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Alle glauben daran. Man kann es beim Einlaufen hören.",
+      "Everybody believes. You can hear it when the teams walk out."
+     ],
+     "do": {
+      "team": 7,
+      "crowd": 0.1
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Vor lauter Vorfreude schläft niemand mehr richtig.",
+      "Nobody sleeps properly for sheer excitement."
+     ],
+     "do": {
+      "team": 2,
+      "crowd": 0.1,
+      "fitness": -4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ruhe bewahren",
+    "Keep calm"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Du sprichst nur vom nächsten Spiel. Irgendwann glauben sie dir.",
+      "You only talk about the next match. Eventually they believe you."
+     ],
+     "do": {
+      "team": 3,
+      "fitness": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Das Wort verbieten",
+    "Ban the word"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Wer „Aufstieg“ sagt, zahlt einen Euro. Die Kasse reicht bald für ein Grillfest.",
+      "Saying “promotion” costs a euro. Soon there is enough for a barbecue."
+     ],
+     "do": {
+      "team": 5
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "last_straw",
+ "tiers": [
+  0,
+  5
+ ],
+ "days": [
+  14,
+  33
+ ],
+ "needs": [
+  "Struggle"
+ ],
+ "sum": 0.8,
+ "usual": 1,
+ "title": [
+  "Abstiegsangst",
+  "Fear of the drop"
+ ],
+ "body": [
+  "Ihr steckt unten fest. Ein Mentaltrainer verspricht, die Köpfe frei zu bekommen. Er verlangt {sum}.",
+  "You are stuck at the bottom. A mental coach promises to clear everybody's head. He charges {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Versuchen",
+    "Give it a try"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Sie laufen barfuß über den Rasen und brüllen den Ball an. Danach fühlen sich alle stärker.",
+      "They walk barefoot across the grass and shout at the ball. Afterwards everybody feels stronger."
+     ],
+     "do": {
+      "money": -1,
+      "team": 11
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Er redet drei Stunden über Wasserfälle. Die Hälfte muss aufs Klo.",
+      "He talks about waterfalls for three hours. Half the team needs the loo."
+     ],
+     "do": {
+      "money": -1,
+      "team": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab in den Wald",
+    "Into the woods"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Zelte, Lagerfeuer, kein Empfang. Am dritten Tag singen sie.",
+      "Tents, a campfire, no signal. On day three they start singing."
+     ],
+     "do": {
+      "team": 7,
+      "fitness": -4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Weiterarbeiten",
+    "Keep working"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Keine Wunder, nur Arbeit. Der Vorstand nickt ernst.",
+      "No miracles, just work. The board nods gravely."
+     ],
+     "do": {
+      "trust": 2,
+      "fitness": 1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "jubilee",
+ "tiers": [
+  0,
+  5
+ ],
+ "sum": 3,
+ "once": true,
+ "usual": 2,
+ "title": [
+  "Der Verein wird hundert",
+  "The club turns one hundred"
+ ],
+ "body": [
+  "In diesem Jahr feiert {club} den hundertsten Geburtstag. Ein großes Fest kostet {sum}.",
+  "{club} celebrates its hundredth birthday this year. A big party costs {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Groß feiern",
+    "Celebrate in style"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Drei Tage Musik, ein Spiel der alten Helden und ein Feuerwerk. So etwas gibt es nur einmal.",
+      "Three days of music, a match of the old heroes and fireworks. This happens only once."
+     ],
+     "do": {
+      "money": -1,
+      "crowd": 0.16,
+      "team": 6,
+      "fame": 2,
+      "trust": 4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jubiläumstrikot",
+    "Anniversary shirt"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Das Trikot sieht aus wie vor hundert Jahren und kratzt auch so. Trotzdem ist es ausverkauft.",
+      "The shirt looks a hundred years old and itches accordingly. It sells out all the same."
+     ],
+     "do": {
+      "money": 0.8,
+      "crowd": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kaffee und Kuchen",
+    "Coffee and cake"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der älteste Fan ist 97 und erzählt von früher. Es bleibt kein Auge trocken.",
+      "The oldest fan is 97 and talks about the old days. There is not a dry eye in the house."
+     ],
+     "do": {
+      "team": 3,
+      "crowd": 0.02
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "sauna",
+ "tiers": [
+  1,
+  5
+ ],
+ "cast": "veteran",
+ "other": "any",
+ "usual": 1,
+ "title": [
+  "Yoga für alle?",
+  "Yoga for everybody?"
+ ],
+ "body": [
+  "{name} schwört seit Jahren auf Yoga und möchte die ganze Mannschaft überzeugen.",
+  "{name} has sworn by yoga for years and wants to convert the entire team."
+ ],
+ "options": [
+  {
+   "say": [
+    "Alle auf die Matte",
+    "Everybody on the mat"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Nach zwei Wochen berührt sogar der Innenverteidiger seine Zehen.",
+      "After two weeks even the centre-back can touch his toes."
+     ],
+     "do": {
+      "fitness": 6,
+      "team": 2,
+      "morale": 5
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Der herabschauende Hund war zu viel für {other}.",
+      "The downward dog was too much for {other}."
+     ],
+     "do": {
+      "fitness": 2,
+      "team": 3,
+      "other_weeks": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nur wer mag",
+    "Only volunteers"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Fünf machen mit, vier davon schlafen ein.",
+      "Five join in, four of them fall asleep."
+     ],
+     "do": {
+      "fitness": 2,
+      "morale": 3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Wir spielen Fußball",
+    "We play football"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} rollt die Matte wieder ein.",
+      "{name} rolls up the mat again."
+     ],
+     "do": {
+      "morale": -6
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "camp",
+ "tiers": [
+  1,
+  5
+ ],
+ "days": [
+  14,
+  17
+ ],
+ "sum": 2.2,
+ "usual": 1,
+ "title": [
+  "Trainingslager",
+  "Training camp"
+ ],
+ "body": [
+  "Die Winterpause steht bevor. Eine Woche in der Sonne kostet {sum}.",
+  "The winter break is coming up. A week in the sun costs {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Ab in die Sonne",
+    "Off to the sun"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Zwei Einheiten am Tag, Meerblick und ein verlorenes Kopfballduell gegen eine Möwe.",
+      "Two sessions a day, a sea view and a lost header against a seagull."
+     ],
+     "do": {
+      "money": -1,
+      "fitness": 8,
+      "team": 5,
+      "young": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jugendherberge",
+    "Youth hostel"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Hagebuttentee und Stockbetten. Ihr seid fit und kennt jetzt jedes Schnarchen.",
+      "Rosehip tea and bunk beds. You are fit and now know everybody's snoring."
+     ],
+     "do": {
+      "money": -0.25,
+      "fitness": 6,
+      "team": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Zu Hause bleiben",
+    "Stay at home"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Waldläufe im Nieselregen. Der Kassenwart ist begeistert.",
+      "Forest runs in the drizzle. The treasurer is delighted."
+     ],
+     "do": {
+      "fitness": 3,
+      "team": -2,
+      "trust": 1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "hospital",
+ "tiers": [
+  2,
+  5
+ ],
+ "cast": "any",
+ "sum": 0.4,
+ "usual": 1,
+ "title": [
+  "Besuch im Kinderkrankenhaus",
+  "A visit to the children's hospital"
+ ],
+ "body": [
+  "Das Kinderkrankenhaus fragt, ob {name} zu Besuch kommen kann. Die Kinder haben ein Bild gemalt.",
+  "The children's hospital asks whether {name} could visit. The children have drawn a picture."
+ ],
+ "options": [
+  {
+   "say": [
+    "Alle gehen hin",
+    "Everybody goes"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ihr bleibt vier Stunden statt einer. Auf der Rückfahrt spricht lange niemand.",
+      "You stay four hours instead of one. On the way back nobody speaks for a long time."
+     ],
+     "do": {
+      "team": 6,
+      "crowd": 0.05,
+      "fame": 2,
+      "fitness": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "{name} geht allein",
+    "{name} goes alone"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} verliert neunmal am Kicker und verspricht wiederzukommen.",
+      "{name} loses at table football nine times and promises to come back."
+     ],
+     "do": {
+      "morale": 9,
+      "fame": 1,
+      "crowd": 0.02
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Geld spenden",
+    "Donate money"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Das Krankenhaus bedankt sich. Die Kinder hätten lieber {name} gesehen.",
+      "The hospital says thank you. The children would rather have seen {name}."
+     ],
+     "do": {
+      "money": -1,
+      "fame": 1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "away_fans",
+ "tiers": [
+  2,
+  5
+ ],
+ "sum": 0.4,
+ "usual": 1,
+ "title": [
+  "Die Fans wollen mit",
+  "The fans want to come along"
+ ],
+ "body": [
+  "Die Fanclubs bitten um Busse zum nächsten Auswärtsspiel. Das kostet {sum}.",
+  "The supporters' clubs ask for buses to the next away match. That costs {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Busse bezahlen",
+    "Pay for buses"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Zwölf Busse, zwölf Trommeln. Auswärts klingt ab jetzt wie zu Hause.",
+      "Twelve buses, twelve drums. Away now sounds like home."
+     ],
+     "do": {
+      "money": -1,
+      "crowd": 0.07,
+      "team": 4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Die Hälfte übernehmen",
+    "Pay half"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Fans legen zusammen und danken mit einem neuen Lied.",
+      "The fans chip in and say thanks with a new song."
+     ],
+     "do": {
+      "money": -0.5,
+      "crowd": 0.04,
+      "team": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kein Geld dafür",
+    "No money for that"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Sie fahren trotzdem. Das Lied über dich ist nicht freundlich.",
+      "They go anyway. The song about you is not friendly."
+     ],
+     "do": {
+      "crowd": -0.04
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "flares",
+ "tiers": [
+  2,
+  5
+ ],
+ "sum": 0.5,
+ "title": [
+  "Rauch in der Kurve",
+  "Smoke in the stand"
+ ],
+ "body": [
+  "Nach dem letzten Spiel verlangt der Verband {sum} Strafe wegen Leuchtfackeln im Fanblock.",
+  "After the last match the association demands a fine of {sum} for flares in the stand."
+ ],
+ "options": [
+  {
+   "say": [
+    "Mit den Fans reden",
+    "Talk to the fans"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Die Fanclubs sammeln die Hälfte selbst und versprechen Ruhe.",
+      "The supporters raise half the money themselves and promise to behave."
+     ],
+     "do": {
+      "money": -0.5,
+      "crowd": 0.03,
+      "trust": 1
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Ihr redet lange. Beim nächsten Spiel raucht es trotzdem.",
+      "You talk for a long time. At the next match there is smoke again."
+     ],
+     "do": {
+      "money": -1.4,
+      "trust": -2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Zahlen und schweigen",
+    "Pay and say nothing"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Sache ist erledigt. Bis zum nächsten Mal.",
+      "The matter is settled. Until next time."
+     ],
+     "do": {
+      "money": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Block sperren",
+    "Close the stand"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Es ist ruhig im Stadion. Viel zu ruhig.",
+      "The ground is quiet. Far too quiet."
+     ],
+     "do": {
+      "money": -1,
+      "crowd": -0.1,
+      "team": -3,
+      "trust": 4
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "rumour",
+ "tiers": [
+  3,
+  5
+ ],
+ "cast": "star",
+ "title": [
+  "Gerüchte um {name}",
+  "Rumours about {name}"
+ ],
+ "body": [
+  "Der Berater von {name} erzählt der Presse, sein Spieler brauche „eine größere Bühne“.",
+  "{name}'s agent tells the press that the player needs “a bigger stage”."
+ ],
+ "options": [
+  {
+   "say": [
+    "Mit {name} reden",
+    "Talk to {name}"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "{name} wusste nichts davon und wechselt den Berater.",
+      "{name} knew nothing about it and changes agents."
+     ],
+     "do": {
+      "morale": 9
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "{name} schaut auf den Boden. Da ist wohl etwas dran.",
+      "{name} looks at the floor. There may be something in it."
+     ],
+     "do": {
+      "morale": -7
+     },
+     "next": [
+      {
+       "story": "rumour_grows",
+       "weeks": [
+        4,
+        12
+       ],
+       "odds": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Klare Worte",
+    "Speak out"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "„Wer gehen will, soll es mir sagen.“ Die Fans klatschen, {name} nicht.",
+      "“If you want to leave, tell me.” The fans applaud, {name} does not."
+     ],
+     "do": {
+      "trust": 3,
+      "morale": -9,
+      "crowd": 0.02
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ignorieren",
+    "Ignore it"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Nach drei Tagen redet niemand mehr darüber.",
+      "Three days later nobody mentions it any more."
+     ]
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Aus dem Gerücht wird eine Schlagzeile.",
+      "The rumour becomes a headline."
+     ],
+     "do": {
+      "morale": -3
+     },
+     "next": [
+      {
+       "story": "rumour_grows",
+       "weeks": [
+        3,
+        8
+       ],
+       "odds": 0.9
+      }
+     ]
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "rumour_grows",
+ "tiers": [
+  3,
+  5
+ ],
+ "cast": "any",
+ "follows": true,
+ "title": [
+  "{name} will mehr",
+  "{name} wants more"
+ ],
+ "body": [
+  "Jetzt liegt es auf dem Tisch: {name} verlangt ein deutlich höheres Gehalt oder will im Sommer weg.",
+  "Now it is out in the open: {name} wants a much higher wage or a move in the summer."
+ ],
+ "options": [
+  {
+   "say": [
+    "Gehalt erhöhen",
+    "Raise the wage"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} unterschreibt und küsst das Wappen. Der Kassenwart nicht.",
+      "{name} signs and kisses the badge. The treasurer does not."
+     ],
+     "do": {
+      "wage": 0.3,
+      "morale": 18
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Vertrag ist Vertrag",
+    "A contract is a contract"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} trainiert, spielt und schweigt.",
+      "{name} trains, plays and says nothing."
+     ],
+     "do": {
+      "morale": -18,
+      "trust": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kapitän für ein Spiel",
+    "Captain for a day"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Mit der Binde am Arm vergisst {name} den Berater.",
+      "With the armband on, {name} forgets about the agent."
+     ],
+     "do": {
+      "morale": 14,
+      "team": 1
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "{name} durchschaut den Trick und lacht dich aus.",
+      "{name} sees through the trick and laughs at you."
+     ],
+     "do": {
+      "morale": -10,
+      "team": -2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "post",
+ "tiers": [
+  2,
+  5
+ ],
+ "cast": "any",
+ "sum": 0.15,
+ "usual": 1,
+ "title": [
+  "Ein Post zu viel",
+  "One post too many"
+ ],
+ "body": [
+  "{name} hat im Netz geschrieben, bei {rival} könne man nicht einmal richtig Brötchen schmieren. Das Netz kocht.",
+  "{name} posted that {rival} cannot even butter a bread roll properly. The internet is furious."
+ ],
+ "options": [
+  {
+   "say": [
+    "Brötchen schmieren",
+    "Butter some rolls"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} schmiert vor laufender Kamera hundert Brötchen für {rival}. Plötzlich mögen euch alle.",
+      "{name} butters a hundred rolls for {rival} on camera. Suddenly everybody likes you."
+     ],
+     "do": {
+      "crowd": 0.05,
+      "fame": 2,
+      "morale": 3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Geldstrafe",
+    "A fine"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} zahlt {sum} und löscht den Beitrag. Gelesen haben ihn alle.",
+      "{name} pays {sum} and deletes the post. Everybody has read it."
+     ],
+     "do": {
+      "money": 1,
+      "morale": -8
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Stimmt doch",
+    "It is true, though"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die eigenen Fans drucken T-Shirts. Der Vorstand verschluckt sich am Kaffee.",
+      "Your fans print T-shirts. The board chokes on its coffee."
+     ],
+     "do": {
+      "crowd": 0.07,
+      "trust": -5,
+      "team": 3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "interview",
+ "tiers": [
+  2,
+  5
+ ],
+ "needs": [
+  "Losing"
+ ],
+ "usual": 1,
+ "title": [
+  "Die Frage musste kommen",
+  "The question had to come"
+ ],
+ "body": [
+  "Nach den Niederlagen fragt eine Reporterin vor laufender Kamera, ob du am Samstag noch Trainer bist.",
+  "After the defeats a reporter asks on camera whether you will still be in charge on Saturday."
+ ],
+ "options": [
+  {
+   "say": [
+    "Mit Humor",
+    "With humour"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "„Meine Frau hat auch schon gefragt.“ Der Ausschnitt läuft eine Woche lang.",
+      "“Somebody at home asked me the same thing.” The clip runs for a week."
+     ],
+     "do": {
+      "team": 4,
+      "fame": 1
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Keiner lacht. Besonders nicht im Vorstand.",
+      "Nobody laughs. Least of all the board."
+     ],
+     "do": {
+      "trust": -5
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ich bin schuld",
+    "It is my fault"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Du nimmst alles auf dich. Die Mannschaft sieht das Interview gemeinsam im Bus.",
+      "You take all the blame. The team watches the interview together on the bus."
+     ],
+     "do": {
+      "team": 7,
+      "trust": -3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Die Spieler sind schuld",
+    "Blame the players"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Vorstand hört das gern. In der Kabine ist es danach sehr still.",
+      "The board likes to hear it. The changing room goes very quiet."
+     ],
+     "do": {
+      "team": -9,
+      "trust": 4
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "drone",
+ "tiers": [
+  3,
+  5
+ ],
+ "title": [
+  "Die Drohne",
+  "The drone"
+ ],
+ "body": [
+  "Über dem Geheimtraining schwebt eine Drohne. Auf ihr klebt ein Sticker vom nächsten Gegner.",
+  "A drone hovers over your secret training session. It bears a sticker of the next opponent."
+ ],
+ "options": [
+  {
+   "say": [
+    "Falsche Taktik zeigen",
+    "Show false tactics"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Ihr übt eine Stunde lang einen Abstoß mit Anlauf zu neunt. Der Gegner stellt sein ganzes Training um.",
+      "You spend an hour on a nine-man goal kick. The opponents redesign their whole week around it."
+     ],
+     "do": {
+      "secret": 0.8,
+      "team": 4
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Leider übt ihr es so gut, dass zwei Spieler es für die echte Taktik halten.",
+      "Unfortunately you do it so well that two players think it is the real plan."
+     ],
+     "do": {
+      "secret": 0.5,
+      "team": -2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Abschießen",
+    "Shoot it down"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der vierte Schuss sitzt. So präzise war der Torwart noch nie.",
+      "The fourth shot hits. Your keeper has never been so accurate."
+     ],
+     "do": {
+      "team": 7,
+      "secret": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Beim Verband melden",
+    "Report it"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Verband eröffnet ein Verfahren und findet am Ende eine Hochzeitsfotografin.",
+      "The association opens an inquiry and eventually finds a wedding photographer."
+     ],
+     "do": {
+      "trust": 1,
+      "secret": 0.1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "nutrition",
+ "tiers": [
+  2,
+  5
+ ],
+ "sum": 0.6,
+ "usual": 1,
+ "title": [
+  "Abschied von der Currywurst",
+  "Farewell to the currywurst"
+ ],
+ "body": [
+  "Eine Ernährungsberaterin will den Speiseplan umstellen. Ein Jahr mit ihr kostet {sum}.",
+  "A nutritionist wants to change the menu. A year with her costs {sum}."
+ ],
+ "options": [
+  {
+   "say": [
+    "Einstellen",
+    "Hire her"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Linsen, Lachs und lange Gesichter. Nach drei Wochen laufen alle mehr als früher.",
+      "Lentils, salmon and long faces. Three weeks later everybody runs further."
+     ],
+     "do": {
+      "money": -1,
+      "fitness": 8,
+      "team": -2,
+      "young": 0.2
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Die Mannschaft bestellt heimlich Pizza in die Tiefgarage.",
+      "The team secretly orders pizza to the underground car park."
+     ],
+     "do": {
+      "money": -1,
+      "fitness": 3,
+      "team": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nur ein Vortrag",
+    "Just a talk"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Alle nicken. Der Torwart isst dabei ein Schnitzel.",
+      "Everybody nods. The keeper eats a schnitzel throughout."
+     ],
+     "do": {
+      "money": -0.1,
+      "fitness": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Die Wurst bleibt",
+    "The sausage stays"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Mannschaft singt dein Lied. Der Arzt singt nicht mit.",
+      "The team sings your song. The doctor does not join in."
+     ],
+     "do": {
+      "team": 5,
+      "fitness": -3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "analyst",
+ "tiers": [
+  2,
+  5
+ ],
+ "sum": 0.4,
+ "usual": 1,
+ "title": [
+  "Die Studentin mit dem Laptop",
+  "The student with the laptop"
+ ],
+ "body": [
+  "Eine Mathematikstudentin hat alle eure Spiele ausgewertet und sagt, ihr seid zu leicht auszurechnen. Sie hätte Ideen.",
+  "A maths student has analysed all your matches and says you are too easy to read. She has ideas."
+ ],
+ "options": [
+  {
+   "say": [
+    "Ihr einen Platz geben",
+    "Give her a desk"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Ihre Tabellen hängen bald in der Kabine. Gegner suchen vergeblich nach eurem Plan.",
+      "Her charts soon hang in the changing room. Opponents search for your plan in vain."
+     ],
+     "do": {
+      "money": -1,
+      "secret": 0.9,
+      "young": 0.3
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Ihre Formel empfiehlt, mit zwölf Mann zu spielen.",
+      "Her formula recommends playing with twelve men."
+     ],
+     "do": {
+      "money": -1,
+      "secret": 0.3,
+      "team": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Zuhören reicht",
+    "Just listen"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Eine Stunde, zwanzig Folien, drei gute Gedanken.",
+      "One hour, twenty slides, three good thoughts."
+     ],
+     "do": {
+      "secret": 0.35
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Fußball ist Gefühl",
+    "Football is a feeling"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Sie geht zu {rival}. Dort hört man ihr zu.",
+      "She goes to {rival}. They listen to her there."
+     ],
+     "do": {
+      "trust": -1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "language",
+ "tiers": [
+  2,
+  5
+ ],
+ "cast": "foreign",
+ "other": "any",
+ "sum": 0.2,
+ "title": [
+  "Verloren in der Übersetzung",
+  "Lost in translation"
+ ],
+ "body": [
+  "{name} versteht in der Kabine fast nichts und hat gestern statt des Hütchens den Zeugwart umdribbelt.",
+  "{name} understands almost nothing in the changing room and yesterday dribbled round the kit man instead of a cone."
+ ],
+ "options": [
+  {
+   "say": [
+    "Sprachkurs",
+    "Language course"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Vier Abende in der Woche. {name} kennt jetzt alle Artikel und drei Flüche.",
+      "Four evenings a week. {name} now knows all the articles and three swear words."
+     ],
+     "do": {
+      "money": -1,
+      "morale": 12
+     },
+     "next": [
+      {
+       "story": "speech",
+       "weeks": [
+        10,
+        26
+       ],
+       "odds": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "{other} hilft",
+    "{other} helps out"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{other} übersetzt frei, aber mit Gefühl. Die beiden sind jetzt unzertrennlich.",
+      "{other} translates freely but with feeling. The two are now inseparable."
+     ],
+     "do": {
+      "morale": 10,
+      "other": 5,
+      "team": 1
+     },
+     "next": [
+      {
+       "story": "speech",
+       "weeks": [
+        14,
+        30
+       ],
+       "odds": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Fußball versteht jeder",
+    "Football is universal"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Das stimmt. In der Kabine sitzt {name} trotzdem allein.",
+      "True. {name} still sits alone in the changing room."
+     ],
+     "do": {
+      "morale": -9
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "speech",
+ "tiers": [
+  1,
+  5
+ ],
+ "cast": "any",
+ "follows": true,
+ "title": [
+  "{name} steht auf",
+  "{name} stands up"
+ ],
+ "body": [
+  "Vor dem Training bittet {name} um Ruhe und liest von einem Zettel die erste Rede in der neuen Sprache ab.",
+  "Before training {name} asks for silence and reads out a first speech in the new language."
+ ],
+ "options": [
+  {
+   "say": [
+    "Applaus",
+    "Applause"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Satzbau ist abenteuerlich, der Inhalt großartig. Alle stehen auf.",
+      "The grammar is adventurous, the message is wonderful. Everybody gets to their feet."
+     ],
+     "do": {
+      "team": 7,
+      "morale": 14
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Und jetzt singen",
+    "Now sing"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} singt ein Volkslied aus der Heimat. Am Ende singen alle mit.",
+      "{name} sings a folk song from home. By the end everybody is singing along."
+     ],
+     "do": {
+      "team": 8,
+      "morale": 10,
+      "fitness": -1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "car",
+ "tiers": [
+  3,
+  5
+ ],
+ "cast": "youngster",
+ "title": [
+  "Das gelbe Auto",
+  "The yellow car"
+ ],
+ "body": [
+  "{name} ist gerade volljährig und parkt ein gelbes Sportauto auf deinem Platz. Der Motor heult noch nach.",
+  "{name} has just come of age and parks a yellow sports car in your space. The engine is still howling."
+ ],
+ "options": [
+  {
+   "say": [
+    "In Ruhe reden",
+    "Have a chat"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Am nächsten Tag kommt {name} mit dem Fahrrad. Das Auto fährt jetzt die Oma.",
+      "The next day {name} arrives by bike. Grandma drives the car now."
+     ],
+     "do": {
+      "gain": "Diligent",
+      "lose": "Casual",
+      "growth": 0.4
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "{name} hört zu, nickt und fährt mit quietschenden Reifen davon.",
+      "{name} listens, nods and drives off with screeching tyres."
+     ],
+     "do": {
+      "morale": -4
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Fahrräder für alle",
+    "Bikes for everybody"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Zum Training nur noch mit dem Rad. Die Waden danken, die Nachbarn auch.",
+      "Training is by bike only from now on. The calves say thanks, and so do the neighbours."
+     ],
+     "do": {
+      "fitness": 4,
+      "team": 2,
+      "morale": -3
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Eine Runde mitfahren",
+    "Ask for a ride"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Dir ist danach schlecht, aber {name} würde für dich durchs Feuer gehen.",
+      "You feel sick afterwards, but {name} would now walk through fire for you."
+     ],
+     "do": {
+      "morale": 15,
+      "trust": -1
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "stadium_name",
+ "tiers": [
+  3,
+  5
+ ],
+ "sum": 7,
+ "usual": 1,
+ "title": [
+  "Ein neuer Name für das Stadion",
+  "A new name for the ground"
+ ],
+ "body": [
+  "Ein Hersteller von Tiefkühlpizza zahlt {sum}, wenn das Stadion seinen Namen trägt.",
+  "A maker of frozen pizza will pay {sum} if the ground carries its name."
+ ],
+ "options": [
+  {
+   "say": [
+    "Unterschreiben",
+    "Sign"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Pizza-Arena hat jetzt ein Dach aus Salami. Zumindest auf dem Logo.",
+      "The Pizza Arena now has a salami roof. On the logo, at least."
+     ],
+     "do": {
+      "money": 1,
+      "crowd": -0.05
+     },
+     "next": [
+      {
+       "story": "name_protest",
+       "weeks": [
+        2,
+        8
+       ],
+       "odds": 0.85
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Fans abstimmen lassen",
+    "Let the fans vote"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Mit 52 Prozent sagen die Fans ja, wenn die Eintrittspreise gleich bleiben.",
+      "52 per cent of the fans say yes, as long as ticket prices stay the same."
+     ],
+     "do": {
+      "money": 1,
+      "crowd": 0.02
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "87 Prozent sagen nein. Ein Fan schickt dir eine Pizza Hawaii.",
+      "87 per cent say no. One fan sends you a Hawaiian."
+     ],
+     "do": {
+      "crowd": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Der Name bleibt",
+    "The name stays"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Fans singen den alten Namen neunzig Minuten lang.",
+      "The fans sing the old name for ninety minutes."
+     ],
+     "do": {
+      "crowd": 0.08,
+      "team": 3,
+      "trust": -3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "name_protest",
+ "tiers": [
+  3,
+  5
+ ],
+ "sum": 1.5,
+ "follows": true,
+ "title": [
+  "Pizzakartons auf dem Rasen",
+  "Pizza boxes on the pitch"
+ ],
+ "body": [
+  "Nach dem Anpfiff fliegen dreitausend leere Pizzakartons auf den Platz. Die Fans wollen ihren Namen zurück.",
+  "After kick-off three thousand empty pizza boxes rain onto the pitch. The fans want their name back."
+ ],
+ "options": [
+  {
+   "say": [
+    "Mit den Fans reden",
+    "Talk to the fans"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Die Kurve behält den alten Namen, das Stadion den neuen. Damit können alle leben.",
+      "The stand keeps the old name, the ground the new one. Everybody can live with that."
+     ],
+     "do": {
+      "crowd": 0.05
+     }
+    },
+    {
+     "odds": 2,
+     "text": [
+      "Ihr einigt euch auf nichts, aber immerhin auf ein nächstes Gespräch.",
+      "You agree on nothing except another meeting."
+     ],
+     "do": {
+      "crowd": -0.03,
+      "team": -2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Günstigere Karten",
+    "Cheaper tickets"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Für {sum} gibt es Freikarten und für eine Weile Frieden.",
+      "{sum} worth of free tickets buys you peace for a while."
+     ],
+     "do": {
+      "money": -1,
+      "crowd": 0.08
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aussitzen",
+    "Sit it out"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Jeden Samstag fliegen Kartons. Immerhin sammelt jemand sie ein.",
+      "Boxes fly every Saturday. At least somebody collects them."
+     ],
+     "do": {
+      "crowd": -0.1,
+      "team": -4
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "film",
+ "tiers": [
+  3,
+  5
+ ],
+ "sum": 3.5,
+ "usual": 1,
+ "title": [
+  "Kameras in der Kabine",
+  "Cameras in the changing room"
+ ],
+ "body": [
+  "Ein Filmteam möchte euch durch die Saison begleiten und zahlt {sum}. Es will überall dabei sein. Wirklich überall.",
+  "A film crew wants to follow you through the season and pays {sum}. It wants to be everywhere. Really everywhere."
+ ],
+ "options": [
+  {
+   "say": [
+    "Alles zeigen",
+    "Show everything"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die erste Folge handelt vor allem von eurem Zeugwart. Er ist ein Naturtalent.",
+      "The first episode is mostly about your kit man. He is a natural."
+     ],
+     "do": {
+      "money": 1,
+      "crowd": 0.05,
+      "fame": 2
+     },
+     "next": [
+      {
+       "story": "film_leak",
+       "weeks": [
+        4,
+        14
+       ],
+       "odds": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nur bis zur Kabinentür",
+    "Up to the door"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Weniger Geld, mehr Ruhe. Die Mannschaft ist erleichtert.",
+      "Less money, more peace. The team is relieved."
+     ],
+     "do": {
+      "money": 0.4,
+      "team": 2,
+      "fame": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Keine Kameras",
+    "No cameras"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Regisseur geht weinend zu {rival}.",
+      "The director leaves for {rival} in tears."
+     ],
+     "do": {
+      "team": 4
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "film_leak",
+ "tiers": [
+  2,
+  5
+ ],
+ "cast": "star",
+ "sum": 1.5,
+ "follows": true,
+ "title": [
+  "Folge vier",
+  "Episode four"
+ ],
+ "body": [
+  "In der neuen Folge nennt {name} den Vorstand „eine Reisegruppe ohne Busfahrer“. Der Vorstand hat sie gemeinsam geschaut.",
+  "In the new episode {name} calls the board “a coach party without a driver”. The board watched it together."
+ ],
+ "options": [
+  {
+   "say": [
+    "{name} verteidigen",
+    "Defend {name}"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} hat jetzt ein Poster von dir im Spind. Der Vorstand nicht.",
+      "{name} now has a poster of you in the locker. The board does not."
+     ],
+     "do": {
+      "morale": 15,
+      "team": 5,
+      "trust": -6
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Entschuldigung verlangen",
+    "Demand an apology"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} schenkt dem Vorstand eine Busfahrermütze. Nach kurzem Zögern lachen alle.",
+      "{name} gives the board a bus driver's cap. After a moment everybody laughs."
+     ],
+     "do": {
+      "trust": 3,
+      "morale": -2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Vertrag kündigen",
+    "Cancel the contract"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Kameras sind weg, {sum} auch.",
+      "The cameras are gone, and so is {sum}."
+     ],
+     "do": {
+      "money": -1,
+      "trust": 2,
+      "team": 2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "fan_song",
+ "tiers": [
+  1,
+  5
+ ],
+ "cast": "scorer",
+ "usual": 1,
+ "title": [
+  "Ein Lied für {name}",
+  "A song for {name}"
+ ],
+ "body": [
+  "Die Fans haben ein Lied über {name} gedichtet. Ein Radiosender will es mit der Mannschaft aufnehmen.",
+  "The fans have written a song about {name}. A radio station wants to record it with the team."
+ ],
+ "options": [
+  {
+   "say": [
+    "Alle ins Studio",
+    "Everybody to the studio"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "Es klingt furchtbar und steht drei Wochen in den Charts.",
+      "It sounds dreadful and stays in the charts for three weeks."
+     ],
+     "do": {
+      "crowd": 0.08,
+      "team": 5,
+      "morale": 8
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "{name} hört das Lied jetzt überall und trifft vor lauter Verlegenheit das Tor nicht mehr.",
+      "{name} hears the song everywhere and is too embarrassed to shoot straight."
+     ],
+     "do": {
+      "crowd": 0.06,
+      "morale": -7
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nur die Fans singen",
+    "Leave it to the fans"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Im Stadion klingt es ohnehin am besten.",
+      "It sounds best in the ground anyway."
+     ],
+     "do": {
+      "crowd": 0.04,
+      "morale": 6
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bitte nicht",
+    "Please don't"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Der Dichter ist gekränkt und reimt nun auf deinen Namen.",
+      "The songwriter is offended and now rhymes about you."
+     ],
+     "do": {
+      "crowd": -0.02,
+      "morale": -2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "old_youth",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "former",
+ "sum": 0.03,
+ "title": [
+  "{name} ist wieder da",
+  "{name} is back"
+ ],
+ "body": [
+  "{name} steht am Zaun wie früher und schaut der Jugend zu. „Habt ihr etwas für mich zu tun?“",
+  "{name} stands at the fence like in the old days, watching the youngsters. “Have you got anything for me to do?”"
+ ],
+ "options": [
+  {
+   "say": [
+    "Jugendtrainer werden",
+    "Coach the kids"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} trainiert ab sofort die Jugend. Die Kinder wissen nicht, wer das ist. Ihre Eltern schon.",
+      "{name} now coaches the youth teams. The children do not know who that is. Their parents do."
+     ],
+     "do": {
+      "hire": "Youth",
+      "crowd": 0.03
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Talente suchen",
+    "Scout for talent"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} fährt jetzt jedes Wochenende über die Dörfer und kennt bald jeden.",
+      "{name} now tours the villages every weekend and soon knows everybody."
+     ],
+     "do": {
+      "hire": "Scout"
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nur auf einen Kaffee",
+    "Just a coffee"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Ihr redet über alte Zeiten, dann winkt {name} und geht.",
+      "You talk about the old days, then {name} waves and leaves."
+     ],
+     "do": {
+      "team": 2
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "old_coach",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "former",
+ "sum": 0.04,
+ "title": [
+  "Ein vertrautes Gesicht",
+  "A familiar face"
+ ],
+ "body": [
+  "{name} hat den Trainerschein gemacht und würde am liebsten hier anfangen, als dein Co-Trainer auf dem Platz.",
+  "{name} has a coaching licence and would love to start here, as your assistant on the training ground."
+ ],
+ "options": [
+  {
+   "say": [
+    "Willkommen zurück",
+    "Welcome back"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} trägt wieder eure Farben. Beim ersten Training hören alle ganz genau zu.",
+      "{name} wears your colours again. At the first session everybody listens very closely."
+     ],
+     "do": {
+      "hire": "Coach",
+      "team": 5
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jugendtrainer werden",
+    "Coach the kids first"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} fängt bei den Kleinsten an und bleibt nach dem Training immer am längsten.",
+      "{name} starts with the youngest and is always the last to leave."
+     ],
+     "do": {
+      "hire": "Youth",
+      "team": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kein Platz",
+    "No room"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "{name} nickt tapfer. Irgendwann sitzt jemand mit so viel Herzblut auf einer anderen Bank.",
+      "{name} nods bravely. One day somebody with that much heart will sit on another bench."
+     ],
+     "do": {
+      "team": -3
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "farewell",
+ "tiers": [
+  0,
+  5
+ ],
+ "cast": "former",
+ "sum": 1.5,
+ "title": [
+  "Ein Abschied für {name}",
+  "A farewell for {name}"
+ ],
+ "body": [
+  "Die Fans wünschen sich ein Abschiedsspiel für {name}. Es kostet {sum}, der Eintritt fließt zum Teil zurück.",
+  "The fans want a farewell match for {name}. It costs {sum}, some of which comes back in tickets."
+ ],
+ "options": [
+  {
+   "say": [
+    "Das volle Programm",
+    "The full works"
+   ],
+   "ends": [
+    {
+     "odds": 3,
+     "text": [
+      "In der letzten Minute trifft {name} per Elfmeter. Sogar der Torwart weint.",
+      "In the last minute {name} scores from the spot. Even the keeper is crying."
+     ],
+     "do": {
+      "money": 0.4,
+      "crowd": 0.1,
+      "team": 6,
+      "fame": 1
+     }
+    },
+    {
+     "odds": 1,
+     "text": [
+      "Es regnet in Strömen, und keiner geht nach Hause. Teuer, aber unvergesslich.",
+      "It pours with rain and nobody goes home. Expensive, but unforgettable."
+     ],
+     "do": {
+      "money": -0.8,
+      "crowd": 0.08,
+      "team": 6,
+      "fame": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Blumen vor dem Anpfiff",
+    "Flowers before kick-off"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Eine Minute Applaus, ein gerahmtes Trikot, ein Kloß im Hals.",
+      "A minute's applause, a framed shirt, a lump in the throat."
+     ],
+     "do": {
+      "team": 3,
+      "crowd": 0.02
+     }
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "statue",
+ "tiers": [
+  2,
+  5
+ ],
+ "cast": "former",
+ "sum": 1.2,
+ "usual": 1,
+ "title": [
+  "{name} in Bronze",
+  "{name} in bronze"
+ ],
+ "body": [
+  "Die Fans sammeln für ein Denkmal von {name} vor dem Stadion. Es fehlen noch {sum}.",
+  "The fans are collecting for a statue of {name} outside the ground. They are {sum} short."
+ ],
+ "options": [
+  {
+   "say": [
+    "Den Rest bezahlen",
+    "Pay the rest"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Bronze sieht {name} nicht besonders ähnlich. Alle lieben sie trotzdem.",
+      "The bronze does not look much like {name}. Everybody loves it all the same."
+     ],
+     "do": {
+      "money": -1,
+      "crowd": 0.1,
+      "fame": 2,
+      "trust": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Eine Tribüne benennen",
+    "Name a stand instead"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Tribüne trägt jetzt den Namen von {name}. Das war günstiger und fast noch schöner.",
+      "The stand now carries {name}'s name. It was cheaper and almost nicer."
+     ],
+     "do": {
+      "crowd": 0.06,
+      "team": 2
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kein Denkmal",
+    "No statue"
+   ],
+   "ends": [
+    {
+     "odds": 1,
+     "text": [
+      "Die Fans stellen eine Figur aus Schnee auf. Bis März steht sie da.",
+      "The fans build one out of snow. It stands until March."
+     ],
+     "do": {
+      "crowd": -0.03
+     }
+    }
+   ]
+  }
+ ]
+}
+]

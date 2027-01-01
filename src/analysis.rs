@@ -111,6 +111,7 @@ impl Action {
 }
 #[derive(Clone, Default, Serialize, Deserialize)]
 pub struct Performance {
+    pub id: u32,
     pub seconds: u32,
     pub sprints: u16,
     pub load: f32,
@@ -124,12 +125,12 @@ pub struct Performance {
 }
 
 /// Sample only the managed club, once before each completed training block.
-/// The same player indices remain stable until a change of employer.
+/// Players are identified by number, because squads change.
 #[derive(Clone, Serialize, Deserialize)]
 pub struct Progress {
     pub year: usize,
     pub game: usize,
-    pub players: Vec<[f32; 12]>,
+    pub players: Vec<(u32, [f32; 12])>,
 }
 impl Progress {
     pub fn sample(p: &crate::model::Player) -> [f32; 12] {

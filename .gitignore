@@ -17,5 +17,5 @@
 .beads-credential-key
 *.gate.lock*
 
-# Generated locally from art/ground.py
-/art/Heidepark.blend
+# Beads / Dolt files (added by bd init)
+.beads/proxieddb/

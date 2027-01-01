@@ -1,13 +1,13 @@
 [package]
 name = "platzelf"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 
 [dependencies]
 bevy = { version = "0.17.3", default-features = false, features = [
   "std", "async_executor", "bevy_winit", "bevy_audio", "wav", "bevy_window", "bevy_render",
   "bevy_image", "bevy_color", "bevy_asset", "bevy_core_pipeline", "bevy_log",
-  "multi_threaded", "png", "x11"
+  "multi_threaded", "png", "jpeg", "x11"
 ] }
 bevy_egui = { version = "0.38", default-features = false, features = ["render", "default_fonts"] }
 serde = { version = "1", features = ["derive"] }

@@ -1,5 +1,8 @@
 //! Preferences are shared by all careers and stored separately from match saves.
-use crate::AppState;
+use crate::{
+    AppState,
+    text::{Lang, dec},
+};
 use bevy::{
     prelude::*,
     window::{Monitor, MonitorSelection, PrimaryMonitor, WindowMode},
@@ -16,6 +19,10 @@ pub enum Page {
     About,
     Season,
     Exit,
+    NewGame,
+    /// A look back at the career, and the way to end it.
+    Farewell,
+    Hall,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -25,7 +32,11 @@ pub struct Preferences {
     pub crowd: bool,
     pub inches: u8,
     pub fullscreen: bool,
-    pub career: Option<usize>,
+    pub slot: usize,
+    /// Explanations during the first season.
+    pub hints: bool,
+    /// None follows macOS.
+    pub language: Option<Lang>,
 }
 impl Default for Preferences {
     fn default() -> Self {
@@ -35,7 +46,9 @@ impl Default for Preferences {
             crowd: true,
             inches: 14,
             fullscreen: false,
-            career: None,
+            slot: 0,
+            hints: true,
+            language: None,
         }
     }
 }
@@ -47,7 +60,7 @@ impl Preferences {
             .unwrap_or_default();
         p.volume = p.volume.min(100);
         p.inches = p.inches.clamp(14, 38);
-        p.career = p.career.filter(|&i| i < 108);
+        p.slot = p.slot.min(crate::SLOTS - 1);
         p
     }
     pub fn save(self, base: &Path) -> std::io::Result<()> {
@@ -56,6 +69,9 @@ impl Preferences {
         fs::create_dir_all(file.parent().unwrap())?;
         fs::write(&tmp, serde_json::to_vec_pretty(&self)?)?;
         fs::rename(tmp, file)
+    }
+    pub fn language(self) -> Lang {
+        self.language.unwrap_or_else(Lang::system)
     }
     pub fn gain(self) -> f32 {
         if self.sound {
@@ -90,7 +106,7 @@ impl AppState {
     pub fn remember(&mut self) {
         self.desktop.notice = match self.desktop.prefs.save(&self.base) {
             Ok(()) => String::new(),
-            Err(e) => format!("Einstellungen nicht gespeichert · {e}"),
+            Err(e) => tr!("error.settings", e = e),
         }
     }
 }
@@ -142,11 +158,11 @@ pub fn apply(
         *applied = Some((pref.inches, pref.fullscreen));
     }
     if matches!(a.desktop.page, Page::About | Page::Settings) {
-        a.desktop.resolution = format!(
-            "{} × {} px  ·  {:.1}×",
-            window.physical_width(),
-            window.physical_height(),
-            window.scale_factor()
+        a.desktop.resolution = tr!(
+            "menu.resolution",
+            w = window.physical_width(),
+            h = window.physical_height(),
+            scale = dec(window.scale_factor(), 1)
         );
     }
 }

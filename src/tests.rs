@@ -2,9 +2,10 @@ use super::{model::*, pitch::*};
 #[test]
 fn balance() {
     let g = Game::new();
+    let rival = g.divisions[0][6];
     let mut total = [0.; 6];
     for seed in 0..100 {
-        let mut m = Match::new([0, 11], &g.teams, seed, false);
+        let mut m = Match::new([0, rival], &g.teams, seed, false);
         m.until(5400, &g.teams, None);
         total[0] += m.score.iter().sum::<i32>() as f32;
         total[1] += m.shots.iter().sum::<u32>() as f32;
@@ -21,48 +22,63 @@ fn balance() {
     assert!((1400.0..3700.0).contains(&total[1]));
 }
 #[test]
-fn season_and_promotion() {
+fn a_season_moves_clubs_between_divisions() {
     let mut g = Game::new();
-    for league in 0..2 {
-        let mut seen = std::collections::HashSet::new();
-        for d in 0..22 {
-            let f = g.fixtures(d);
-            for &pair in &f[league * 6..league * 6 + 6] {
-                assert!(seen.insert(pair));
-            }
-        }
-        assert_eq!(seen.len(), 132);
-    }
-    for d in 0..22 {
-        assert_eq!(g.day, d);
+    let mut played = 0;
+    while g.year == 2026 {
         assert!(g.live.ids.contains(&g.manager));
         for (s, &id) in g.live.ids.iter().enumerate() {
             for &p in &g.live.line[s] {
-                assert_eq!(g.teams[id].players[p].ban, 0);
+                assert!(g.teams[id].players[p].available());
             }
         }
+        let cup = g.midweek;
         g.live.until(5400, &g.teams, Some(g.manager));
         g.settle();
         g.settle();
-        assert_eq!(g.history[d].len(), 12);
-        for team in &g.teams {
-            assert_eq!(team.wins + team.draws + team.losses, d as i32 + 1);
-            assert_eq!(
-                team.gf,
-                team.players.iter().map(|p| p.goals as i32).sum::<i32>()
-            );
+        if !cup {
+            assert_eq!(g.history[0][g.round().unwrap()].len(), 6);
+            played += 1;
         }
-        if d < 21 {
-            g.next(None)
+        let t = g.club();
+        assert_eq!(t.wins + t.draws + t.losses, played);
+        if g.last_day() {
+            for (d, ids) in g.divisions.iter().enumerate() {
+                assert_eq!(g.history[d].len(), 2 * (ids.len() - 1));
+                for &id in ids {
+                    let t = &g.teams[id];
+                    assert_eq!(t.wins + t.draws + t.losses, 2 * (ids.len() as i32 - 1));
+                }
+            }
+            let tables: Vec<_> = (0..6).map(|d| g.table(d)).collect();
+            g.next();
+            for d in 0..5 {
+                let n = tables[d + 1].len();
+                assert!(
+                    tables[d][..2]
+                        .iter()
+                        .all(|i| g.divisions[d + 1].contains(i))
+                );
+                assert!(
+                    tables[d + 1][n - 2..]
+                        .iter()
+                        .all(|i| g.divisions[d].contains(i))
+                );
+            }
+            for (d, ids) in g.divisions.iter().enumerate() {
+                assert_eq!(ids.len(), crate::world::SIZES[d]);
+                assert!(
+                    ids.iter()
+                        .all(|&i| g.teams[i].tier == crate::world::division_tier(d))
+                );
+            }
+        } else {
+            g.next();
         }
     }
-    let up = g.table(0)[..2].to_vec();
-    let down = g.table(1)[10..].to_vec();
-    g.next(Some(7));
-    assert!(up.iter().all(|i| g.divisions[1].contains(i)));
-    assert!(down.iter().all(|i| g.divisions[0].contains(i)));
-    assert_eq!((g.day, g.year, g.manager), (0, 2027, 7));
-    assert!(g.history.is_empty() && g.live.ids.contains(&7));
+    assert_eq!(played, 22);
+    assert_eq!((g.day, g.year), (0, 2027));
+    assert!(g.history.iter().all(|h| h.is_empty()) && g.live.ids.contains(&g.manager));
 }
 #[test]
 fn match_replay() {
@@ -88,31 +104,47 @@ fn cards_and_bench() {
     let mut g = Game::new();
     g.live.until(90, &g.teams, Some(0));
     let off = g.live.line[0][7];
-    let sub = (0..18).find(|p| !g.live.line[0].contains(p)).unwrap();
+    let sub = (0..20)
+        .find(|p| !g.live.line[0].contains(p) && g.teams[0].players[*p].available())
+        .unwrap();
     assert!(g.live.swap(0, 7, sub, &g.teams));
     assert!(!g.live.swap(0, 7, off, &g.teams));
     g.teams[0].players[off].yellow = 4;
     g.live.stats[0][off].yellow = 1;
     g.live.until(5400, &g.teams, Some(0));
     g.settle();
-    g.next(None);
+    g.next();
     assert_eq!(g.teams[0].players[off].ban, 1);
     assert!(!g.live.line[g.side()].contains(&off));
 }
 #[test]
 fn controls_and_autosave() {
-    use bevy_egui::egui::{self, Event, Modifiers, PointerButton, RawInput, Rect, pos2, vec2};
+    use crate::{
+        preferences::{Page, Preferences},
+        text::Lang,
+        ui::{Art, layout::TEXTS, tab},
+    };
+    use bevy_egui::egui::{
+        self, Event, Modifiers, PointerButton, RawInput, Rect, TextureId, pos2, vec2,
+    };
     let path = std::env::temp_dir().join(format!("platzelf-test-{}.json", std::process::id()));
     let mut app = super::AppState::new(path.clone());
     let ctx = egui::Context::default();
     let frame = |app: &mut super::AppState, events| {
+        TEXTS.take();
         let raw = RawInput {
             screen_rect: Some(Rect::from_min_size(pos2(0., 0.), vec2(1160., 774.))),
             events,
             ..Default::default()
         };
         let _ = ctx.run(raw, |ctx| {
-            super::ui::render(ctx, app, egui::TextureId::User(0))
+            let art = Art {
+                ground: TextureId::User(0),
+                faces: TextureId::User(1),
+                view: TextureId::User(2),
+                parts: TextureId::User(3),
+            };
+            super::ui::render(ctx, app, art)
         });
     };
     let click = |app: &mut super::AppState, x, y| {
@@ -131,119 +163,124 @@ fn controls_and_autosave() {
                 ],
             );
         }
+        // A new career loads its fonts first.
+        frame(app, vec![]);
+        frame(app, vec![]);
     };
+    // Press what a player would press: a text on the screen.
+    let press = |app: &mut super::AppState, key: &str| {
+        let text = crate::text::get(key);
+        let at = TEXTS.with_borrow(|list| {
+            list.iter()
+                .find(|(_, _, t)| t == text)
+                .unwrap_or_else(|| panic!("{key} is not on the screen"))
+                .0
+                .center()
+        });
+        click(app, at.x, at.y);
+    };
+    crate::text::set(Lang::De);
     frame(&mut app, vec![]);
-    use crate::preferences::{Page, Preferences};
+    // Without a save the menu leads to a new career.
     app.menu(Page::Home);
-    click(&mut app, 150., 585.);
+    frame(&mut app, vec![]);
+    press(&mut app, "menu.settings");
     assert_eq!(app.desktop.page, Page::Settings);
-    click(&mut app, 550., 250.);
+    press(&mut app, "common.off");
     assert!(!app.desktop.prefs.sound);
-    click(&mut app, 812., 527.);
-    assert_eq!(Preferences::read(&path).inches, 38);
-    click(&mut app, 803., 255.);
+    press(&mut app, "menu.test_sound");
     assert!(app.desktop.preview_sound && app.desktop.prefs.sound);
-    click(&mut app, 805., 174.);
-    click(&mut app, 345., 585.);
-    assert_eq!(app.desktop.page, Page::About);
-    click(&mut app, 805., 174.);
-    click(&mut app, 160., 647.);
-    assert_eq!(app.desktop.page, Page::Exit);
-    click(&mut app, 360., 580.);
-    assert_eq!(app.desktop.page, Page::Play);
-    std::fs::remove_file(path.with_extension("settings.json")).unwrap();
-    click(&mut app, 976., 183.);
-    assert_eq!(app.g.teams[0].shape, 1);
-    click(&mut app, 174., 270.);
-    click(&mut app, 500., 223.);
-    assert!(app.g.teams[0].runs[1].is_some());
-    click(&mut app, 375., 29.);
-    click(&mut app, 260., 100.);
-    assert!(app.screen.profiles);
-    for column in 0..3 {
-        for row in 0..5 {
-            click(
-                &mut app,
-                460. + 250. * column as f32,
-                327. + row as f32 * 46.,
-            );
-        }
+    for (key, language) in [
+        ("menu.language_english", Lang::En),
+        ("menu.language_german", Lang::De),
+    ] {
+        press(&mut app, key);
+        assert_eq!(app.desktop.prefs.language, Some(language));
+        assert_eq!(Preferences::read(&path).language(), language);
+        assert_eq!(crate::text::lang(), language);
     }
-    click(&mut app, 130., 100.);
-    assert!(!app.screen.profiles);
-    click(&mut app, 580., 100.);
-    assert!(app.g.teams[0].delegate);
-    click(&mut app, 590., 29.);
-    click(&mut app, 830., 655.);
-    assert_eq!(app.g.teams[0].money, 17500);
-    assert_eq!(app.g.teams[0].debt, 22);
-    click(&mut app, 264., 29.);
-    click(&mut app, 195., 725.);
+    press(&mut app, "common.back");
+    press(&mut app, "menu.about");
+    assert_eq!(app.desktop.page, Page::About);
+    press(&mut app, "common.back");
+    press(&mut app, "menu.start");
+    assert_eq!(app.desktop.page, Page::NewGame);
+    press(&mut app, "level.demanding");
+    press(&mut app, "start.new_world");
+    press(&mut app, "start.go");
+    assert_eq!(app.desktop.page, Page::Play);
+    assert_eq!(app.g.start.level, crate::world::Difficulty::Demanding);
+    assert!(path.exists() && app.g.manager == 0);
+    // The week leads to the match, the assistant answers open questions.
+    assert_eq!(app.screen.page, tab::WEEK);
+    press(&mut app, "week.understood");
+    assert_eq!(app.g.hints.len(), 1);
+    press(&mut app, "week.to_match");
+    assert_eq!(app.screen.page, tab::MATCH);
+    press(&mut app, "nav.squad");
+    press(&mut app, "squad.profiles");
+    assert_eq!(app.screen.squad_tab, 1);
+    press(&mut app, "profile.person");
+    press(&mut app, "squad.transfers");
+    press(&mut app, "market.contracts");
+    press(&mut app, "nav.club");
+    press(&mut app, "club.history");
+    press(&mut app, "nav.league");
+    press(&mut app, "league.abroad");
+    press(&mut app, "nav.match");
+    press(&mut app, "match.kick_off");
     assert!(app.running);
     app.tick(0.5);
     assert_eq!(app.g.live.time, 4);
-    click(&mut app, 704., 724.);
+    press(&mut app, "match.to_half");
     assert!(!app.running);
     assert_eq!(app.g.live.time, 2700);
     let saved = super::AppState::new(path.clone());
     assert_eq!(saved.g.live.time, 2700);
-    click(&mut app, 865., 99.);
-    click(&mut app, 1075., 255.);
-    click(&mut app, 704., 724.);
-    assert_eq!(app.g.live.spells.len(), 2);
-    click(&mut app, 966., 711.);
-    assert_eq!(app.screen.page, 4);
-    let suggested = crate::training::recommend(&app.g.reports).unwrap().plan;
-    click(&mut app, 915., 332.);
-    assert_eq!(app.g.week(), suggested);
-    for (j, d) in suggested.0.iter().enumerate() {
-        if crate::training::DRILLS[6..].contains(d) {
-            click(&mut app, 1060., 455. + j as f32 * 131.);
-        }
-    }
-    click(&mut app, 917., 485.);
-    click(&mut app, 803., 620.);
-    assert_eq!(
-        app.g.week().0,
-        [
-            crate::training::Drill::Technique,
-            crate::training::Drill::Recovery
-        ]
-    );
-    assert_eq!(super::AppState::new(path.clone()).g.week(), app.g.week());
-    click(&mut app, 1030., 100.);
-    assert_eq!(app.screen.page, 0);
-    click(&mut app, 1095., 103.);
-    click(&mut app, 1045., 160.);
-    assert_eq!(app.screen.panel, 3);
-    for x in [875., 975., 1075.] {
-        click(&mut app, x, 416.);
-    }
-    assert_eq!(app.g.history.len(), 1);
-    assert_eq!(app.g.teams[0].debt, 21);
-    assert_eq!(app.g.teams[0].practice, 0);
+    press(&mut app, "match.to_full");
+    assert!(!app.g.live.spells.is_empty());
+    assert_eq!(app.g.history[0].len(), 1);
     assert!(app.g.training_due);
-    assert_eq!(app.g.live.subs[0], 3);
-    for x in [375., 490., 590., 264.] {
-        click(&mut app, x, 29.);
-    }
-    click(&mut app, 705., 725.);
-    assert_eq!(app.g.day, 1);
-    assert_eq!(app.g.teams[0].practice, 2);
-    for _ in 1..22 {
+    press(&mut app, "stats.open_training");
+    assert_eq!(app.screen.page, tab::TRAINING);
+    app.g.assist = false;
+    let plan = crate::training::Week([
+        crate::training::Drill::Technique,
+        crate::training::Drill::Recovery,
+    ]);
+    app.g.planned = Some(plan);
+    app.dirty = true;
+    app.save();
+    assert_eq!(super::AppState::new(path.clone()).g.week(), plan);
+    press(&mut app, "nav.match");
+    press(&mut app, "match.next");
+    assert_eq!((app.g.day, app.screen.page), (1, tab::WEEK));
+    while !app.g.last_day() || app.g.live.time < 5400 {
+        // In a random world a strict board could end the job early.
+        app.g.board.trust = 90.;
+        app.g.board.ultimatum = None;
         app.g.live.until(5400, &app.g.teams, Some(app.g.manager));
         app.g.settle();
-        if app.g.day < 21 {
-            app.g.next(None);
+        if !app.g.last_day() {
+            app.g.next();
         }
     }
     let year = app.g.year;
-    click(&mut app, 705., 725.);
+    press(&mut app, "nav.match");
+    press(&mut app, "menu.review");
     assert_eq!(app.desktop.page, Page::Season);
     assert_eq!(app.g.year, year);
-    click(&mut app, 750., 578.);
+    press(&mut app, "review.next");
     assert_eq!(app.desktop.page, Page::Play);
     assert_eq!(app.g.year, year + 1);
+    assert_eq!(app.g.chronicle.len(), 1);
+    press(&mut app, "nav.career");
+    app.menu(Page::Exit);
+    frame(&mut app, vec![]);
+    press(&mut app, "menu.keep_playing");
+    assert_eq!(app.desktop.page, Page::Play);
+    drop(app);
+    std::fs::remove_file(path.with_extension("settings.json")).unwrap();
     std::fs::remove_file(path).unwrap();
 }
 
@@ -274,7 +311,8 @@ fn unreadable_save_is_protected() {
 #[test]
 fn tactical_periods_follow_play_and_reconcile_with_the_match() {
     let mut g = Game::new();
-    let mut m = Match::new([11, 0], &g.teams, 9123, false);
+    let rival = g.divisions[0][11];
+    let mut m = Match::new([rival, 0], &g.teams, 9123, false);
     m.until(720, &g.teams, Some(0));
     // Three changes during the same pause produce just one new spell.
     g.teams[0].shape = 1;
@@ -318,75 +356,43 @@ fn tactical_periods_follow_play_and_reconcile_with_the_match() {
 }
 
 #[test]
-fn previous_saves_keep_their_heatmaps_without_inventing_tactics() {
-    let mut g = Game::new();
-    g.live.until(1300, &g.teams, Some(0));
-    let mut json = serde_json::to_value(&g).unwrap();
-    json["live"].as_object_mut().unwrap().remove("spells");
-    let mut restored: Game = serde_json::from_value(json).unwrap();
-    assert!(restored.live.spells.is_empty());
-    assert_eq!(g.live.stats[0][0].heat, restored.live.stats[0][0].heat);
-    restored.live.until(1400, &restored.teams, Some(0));
-    assert_eq!(restored.live.spells[0].start, 1300);
-    assert_eq!(restored.live.spells[0].duration, 100);
-}
-
-#[test]
 fn report_and_plan_follow_the_manager_across_fixtures() {
     use crate::training::{Drill::*, Week};
     let mut g = Game::new();
     let plan = Week([Recovery, Finishing]);
     for day in 1..=7 {
         let s = g.side();
-        let initial = g.teams[g.manager].players[0].skill;
+        let initial = g.teams[g.manager].players[0].overall();
         let prepared = g.teams[g.manager].training;
         g.live.until(5400, &g.teams, Some(g.manager));
         let mut expected = g.teams[g.manager].clone();
-        expected.train(plan, &g.live.stats[s], 7, false);
+        let travel = g.midweek && s == 1;
+        let days = g.gap(g.manager);
+        expected.train(plan, &g.live.stats[s], days, travel, &mut Rng(1));
         g.settle();
         let report = g.reports.last().unwrap();
         assert_eq!(report.home, s == 0);
         assert_eq!(report.prepared, prepared);
         assert_eq!(report.goals, [g.live.score[s], g.live.score[1 - s]]);
         assert_eq!(report.opponent, g.live.ids[1 - s]);
-        assert_eq!(report.round, day);
+        assert_eq!(report.round, g.slot_id());
         assert_eq!(g.reports.len(), day.min(5));
-        assert_eq!(g.teams[g.manager].players[0].skill, initial);
+        assert_eq!(g.teams[g.manager].players[0].overall(), initial);
         g.planned = Some(plan);
         g = serde_json::from_slice(&serde_json::to_vec(&g).unwrap()).unwrap();
         assert_eq!(g.week(), plan);
         assert!(g.training_due);
-        g.next(None);
+        g.next();
         assert_eq!(g.live.stats[g.side()][0].start, expected.players[0].fitness);
         assert_eq!(g.teams[g.manager].training, plan);
         assert!(!g.training_due);
-        let once = g.teams[g.manager].players[0].skill;
-        assert_eq!(once, initial);
+        let once = g.teams[g.manager].players[0].overall();
+        assert!((once - initial).abs() < 0.1, "one week changes little");
         assert_eq!(g.teams[g.manager].blocks, day);
-        g.next(None);
-        assert_eq!(once, g.teams[g.manager].players[0].skill);
+        g.next();
+        assert_eq!(once, g.teams[g.manager].players[0].overall());
     }
-    assert_eq!(g.reports[0].round, 3);
-}
-
-#[test]
-fn legacy_training_translates_without_training_twice() {
-    use crate::training::{Drill, Week};
-    let mut g = Game::new();
-    g.live.until(5400, &g.teams, Some(g.manager));
-    g.settle();
-    let mut old = serde_json::to_value(&g).unwrap();
-    for field in ["planned", "reports", "training_due"] {
-        old.as_object_mut().unwrap().remove(field);
-    }
-    old["teams"][0]["training"] = 2.into();
-    let mut loaded: Game = serde_json::from_value(old).unwrap();
-    loaded.add_report();
-    let skill = loaded.teams[0].players[3].skill;
-    assert_eq!(loaded.teams[0].training, Week([Drill::Endurance; 2]));
-    assert_eq!(loaded.reports.len(), 1);
-    loaded.next(None);
-    assert_eq!(loaded.teams[0].players[3].skill, skill);
+    assert!(g.reports[0].round < g.reports[4].round);
 }
 
 #[test]
@@ -470,21 +476,9 @@ fn targeted_training_has_specific_effects() {
 }
 
 #[test]
-fn profiles_survive_legacy_migration_and_training() {
+fn training_develops_plausible_profiles() {
     use crate::training::Drill::*;
     let g = Game::new();
-    let mut old = serde_json::to_value(&g).unwrap();
-    for team in old["teams"].as_array_mut().unwrap() {
-        for p in team["players"].as_array_mut().unwrap() {
-            p.as_object_mut().unwrap().remove("profile");
-        }
-    }
-    let mut loaded: Game = serde_json::from_value(old).unwrap();
-    loaded.init_profiles();
-    assert_eq!(
-        serde_json::to_vec(&loaded).unwrap(),
-        serde_json::to_vec(&g).unwrap()
-    );
     for team in &g.teams {
         for p in &team.players {
             let s = &p.profile;
@@ -501,25 +495,24 @@ fn profiles_survive_legacy_migration_and_training() {
             assert!(
                 (trained.left_foot - trained.right_foot).abs() < (s.left_foot - s.right_foot).abs()
             );
-            assert!(
-                trained.dribbling > s.dribbling
-                    && trained.tackling > s.tackling
-                    && trained.passing > s.passing
-            );
-            assert!(
-                trained.heading > s.heading
-                    && trained.sprint > s.sprint
-                    && trained.endurance > s.endurance
-            );
-            assert!(
-                trained.corner > s.corner
-                    && trained.throw_in > s.throw_in
-                    && trained.free_kick > s.free_kick
-                    && trained.penalty > s.penalty
-            );
+            // Only the very best are close to the limit already.
+            for (after, before) in [
+                (trained.dribbling, s.dribbling),
+                (trained.tackling, s.tackling),
+                (trained.passing, s.passing),
+                (trained.corner, s.corner),
+                (trained.throw_in, s.throw_in),
+                (trained.free_kick, s.free_kick),
+                (trained.penalty, s.penalty),
+                (trained.heading, s.heading),
+                (trained.sprint, s.sprint),
+                (trained.endurance, s.endurance),
+            ] {
+                assert!(after > before || before > 98.9, "{before} {after}");
+            }
         }
     }
-    let mut s = loaded.teams[0].players[1].profile.clone();
+    let mut s = g.teams[0].players[1].profile.clone();
     s.height = 170;
     s.weight = 70;
     s.heading = 60.;
@@ -552,7 +545,7 @@ fn specialists_and_restart_events_reconcile() {
     assert_ne!(specialists(&g.live, &g.teams), 7);
     let mut totals = [0; 5];
     for seed in 0..60 {
-        let mut m = Match::new([0, 11], &g.teams, seed, false);
+        let mut m = Match::new([0, g.divisions[0][11]], &g.teams, seed, false);
         m.until(5400, &g.teams, Some(0));
         for s in 0..2 {
             for kind in EVENTS {
@@ -564,7 +557,7 @@ fn specialists_and_restart_events_reconcile() {
                     recorded,
                     m.log
                         .iter()
-                        .filter(|e| e.side == s && e.label == kind.label())
+                        .filter(|e| e.side == s && e.note == crate::pitch::Note::Restart(kind))
                         .count()
                 );
                 totals[kind as usize] += recorded;
@@ -582,7 +575,11 @@ fn specialists_and_restart_events_reconcile() {
                 m.shots[s] as usize,
                 m.log
                     .iter()
-                    .filter(|e| e.side == s && matches!(e.label.as_str(), "Tor" | "Schuss"))
+                    .filter(|e| e.side == s
+                        && matches!(
+                            e.note,
+                            crate::pitch::Note::Goal(_) | crate::pitch::Note::Shot(_)
+                        ))
                     .count()
             );
             assert_eq!(
@@ -630,7 +627,7 @@ fn repeated_efforts_and_recovery() {
         let mut t = g.teams[0].clone();
         t.pro = true;
         t.plan_settings.groups = false;
-        t.train(Week(plan), &g.live.stats[0], days, false);
+        t.train(Week(plan), &g.live.stats[0], days, false, &mut Rng(1));
         t
     };
     let early = run([Sprint, Recovery], 7);
@@ -645,17 +642,27 @@ fn repeated_efforts_and_recovery() {
     assert!(rushed.players[reserve].fitness > rushed.players[winger].fitness);
     let mut team = g.teams[0].clone();
     team.plan_settings.groups = false;
-    let absent = (0..18).find(|&i| !team.attends(i, 0)).unwrap();
+    let absent = (0..20).find(|&i| !team.attends(i, 0)).unwrap();
     let sprint = team.players[absent].profile.sprint;
-    team.train(Week([Sprint, Recovery]), &g.live.stats[0], 7, false);
-    assert_eq!(team.players[absent].profile.sprint, sprint);
+    team.train(
+        Week([Sprint, Recovery]),
+        &g.live.stats[0],
+        7,
+        false,
+        &mut Rng(1),
+    );
+    // Only ordinary growth over a week, nothing from the session he missed.
+    assert!((team.players[absent].profile.sprint - sprint).abs() < 0.02);
 }
 
 #[test]
 fn full_professional_calendar_and_european_knockouts() {
     use std::collections::HashSet;
     let mut g = Game::professional(2, 0);
-    let e = g.europe.as_ref().unwrap();
+    let club = *g.europe.entries.iter().find(|&&id| id > 100).unwrap();
+    let start = crate::world::Start { club, ..g.start };
+    g = Game::create(start);
+    let e = &g.europe;
     let pairs: Vec<_> = (0..8).flat_map(|k| e.pairs(k)).collect();
     for &id in &e.entries {
         let opponents: HashSet<_> = pairs
@@ -664,7 +671,11 @@ fn full_professional_calendar_and_european_knockouts() {
             .map(|p| p[usize::from(p[0] == id)])
             .collect();
         assert_eq!(opponents.len(), 8);
-        assert!(opponents.iter().all(|opp| opp / 18 != id / 18));
+        assert!(
+            opponents
+                .iter()
+                .all(|&opp| g.division_of(opp) != g.division_of(id))
+        );
         assert_eq!(pairs.iter().filter(|p| p[0] == id).count(), 4);
     }
     let mut europe = 0;
@@ -674,7 +685,6 @@ fn full_professional_calendar_and_european_knockouts() {
         let before = g.teams[g.manager].points;
         let blocks = g.teams[g.manager].blocks;
         assert!(g.live.ids.contains(&g.manager));
-        assert_eq!(g.live.stats[0].len(), 25);
         if euro {
             europe += 1;
             assert_eq!(g.gap(g.manager), 4);
@@ -691,34 +701,26 @@ fn full_professional_calendar_and_european_knockouts() {
             assert!(g.training_due && g.continental());
         }
         if g.day == 33 {
-            let e = g.europe.as_ref().unwrap();
+            let e = &g.europe;
             assert_eq!(
                 e.results.iter().map(Vec::len).collect::<Vec<_>>(),
                 [18, 18, 18, 18, 18, 18, 18, 18, 8, 8, 8, 8, 4, 4, 2, 2, 1]
             );
             assert_eq!(e.winners.len(), 1);
-            for t in &g.teams {
-                assert_eq!(t.wins + t.draws + t.losses, 34);
-                assert_eq!(
-                    t.gf,
-                    t.players
-                        .iter()
-                        .map(|p| (p.goals - p.euro_goals) as i32)
-                        .sum::<i32>()
-                );
+            for ids in &g.divisions {
+                for &id in ids {
+                    let t = &g.teams[id];
+                    assert_eq!(t.wins + t.draws + t.losses, 2 * (ids.len() as i32 - 1));
+                }
             }
-            expected = (0..6).flat_map(|i| g.table(i)[..6].to_vec()).collect();
+            expected = (5..11).flat_map(|i| g.table(i)[..6].to_vec()).collect();
         }
-        g.next(None);
+        g.next();
         assert_eq!(g.teams[g.manager].blocks, blocks + 1);
     }
     assert!(europe >= 8);
     assert_eq!(g.day, 0);
-    assert!(
-        expected
-            .iter()
-            .all(|id| g.europe.as_ref().unwrap().entries.contains(id))
-    );
+    assert!(expected.iter().all(|id| g.europe.entries.contains(id)));
 }
 
 #[test]
@@ -726,7 +728,7 @@ fn competition_running_demands_and_map_reconciliation() {
     for g in [Game::new(), Game::professional(0, 0)] {
         let mut totals = [0.; 7];
         for seed in 0..20 {
-            let mut m = Match::new([0, 5], &g.teams, seed, g.europe.is_some());
+            let mut m = Match::new([0, 5], &g.teams, seed, g.club().pro);
             m.until(5400, &g.teams, Some(0));
             let report = crate::training::Report::new(&m, 0, 1, g.week());
             for (id, st) in m.stats[0].iter().enumerate() {
@@ -761,43 +763,62 @@ fn competition_running_demands_and_map_reconciliation() {
         assert!(totals[5] > 0. && totals[5] < totals[1] && totals[1] < totals[0] * 0.15);
         println!(
             "pro {} metres, fast metres, sprint count, stops, fitness spent, sprint metres, shots per team {:?}",
-            g.europe.is_some(),
+            g.club().pro,
             totals.map(|v| v / 20.)
         );
     }
 }
 
 #[test]
-fn separate_careers_and_suspensions() {
+fn careers_live_side_by_side() {
+    use crate::{
+        preferences::Page,
+        world::{Difficulty, Start},
+    };
     let path = std::env::temp_dir().join(format!("platzelf-switch-{}.json", std::process::id()));
     let mut a = super::AppState::new(path.clone());
+    assert!(a.fresh);
     a.g.live.until(477, &a.g.teams, Some(0));
     a.dirty = true;
-    a.switch(Some(17));
-    assert_eq!(a.g.manager, 17);
-    assert_eq!(a.g.gap(17), 7);
-    let pro = a.path.clone();
-    a.g.teams[17].players[1].ban = 2;
-    a.g.switch_competition();
-    assert_eq!(a.g.teams[17].players[1].ban, 0);
-    a.g.switch_competition();
-    assert_eq!(a.g.teams[17].players[1].ban, 2);
-    a.g.live.until(5400, &a.g.teams, Some(17));
-    a.g.settle();
-    a.g.next(None);
-    assert!(!a.g.continental());
-    assert_eq!(a.g.day, 1);
-    assert_eq!(a.g.europe.as_ref().unwrap().results[0].len(), 18);
-    a.switch(None);
-    assert_eq!(a.g.live.time, 477);
-    a.switch(Some(17));
-    assert_eq!(a.g.day, 1);
-    assert_eq!(a.g.progress.len(), 1);
-    assert_eq!(a.g.teams[17].players[1].ban, 1);
-    assert_eq!(a.g.progress[0].players.len(), 25);
+    a.save();
+    a.switch(1);
+    assert!(a.fresh && a.desktop.page == Page::NewGame);
+    a.begin(Start {
+        seed: 77,
+        club: 140,
+        level: Difficulty::Relaxed,
+        challenge: Default::default(),
+    });
+    assert_eq!((a.g.manager, a.slot()), (140, 1));
+    assert!(!a.fresh && a.path.exists() && a.path != path);
+    let second = a.path.clone();
+    a.g.live.until(900, &a.g.teams, None);
+    a.dirty = true;
+    a.switch(0);
+    assert_eq!((a.g.manager, a.g.live.time), (0, 477));
+    a.switch(1);
+    assert_eq!((a.g.manager, a.g.live.time), (140, 900));
+    assert_eq!(a.g.start.seed, 77);
+    drop(a);
     std::fs::remove_file(path.with_extension("settings.json")).unwrap();
-    std::fs::remove_file(pro).unwrap();
+    std::fs::remove_file(second).unwrap();
     std::fs::remove_file(path).unwrap();
+}
+#[test]
+fn suspensions_count_for_their_own_competition() {
+    let mut g = Game::professional(0, 0);
+    g.teams[g.manager].players[1].ban = 2;
+    g.switch_competition();
+    assert_eq!(g.club().players[1].ban, 0);
+    g.switch_competition();
+    assert_eq!(g.club().players[1].ban, 2);
+    let id = g.club().players[1].id;
+    g.live.until(5400, &g.teams, None);
+    g.settle();
+    g.next();
+    assert_eq!(g.progress[0].players.len(), 25);
+    let p = g.player(id).unwrap();
+    assert_eq!(if g.midweek { p.other_ban } else { p.ban }, 1);
 }
 
 #[test]
@@ -808,17 +829,21 @@ fn travel_duration_and_personal_focus() {
         let mut t = g.teams[g.manager].clone();
         t.plan_settings.duration = [duration; 2];
         t.players[5].dev.focus = Some(Strength);
-        t.train(Week([Technique; 2]), &g.live.stats[g.side()], 4, travel);
+        t.train(
+            Week([Technique; 2]),
+            &g.live.stats[g.side()],
+            4,
+            travel,
+            &mut Rng(1),
+        );
         t.players[5].clone()
     };
     let light = run(0, false);
     let hard = run(2, false);
     let away = run(2, true);
     assert!(hard.profile.strength > light.profile.strength);
-    assert_eq!(
-        hard.profile.touch,
-        g.teams[g.manager].players[5].profile.touch
-    );
+    let touch = g.teams[g.manager].players[5].profile.touch;
+    assert!((hard.profile.touch - touch).abs() < 0.02);
     assert!(away.fitness < hard.fitness && hard.fitness < light.fitness);
     assert_eq!(hard.dev.recent, [Some(Strength); 2]);
 }

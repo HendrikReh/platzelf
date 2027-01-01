@@ -45,7 +45,7 @@ pub struct Load {
     pub peak_set: f32,
 }
 impl Session {
-    pub fn estimate(&self, role: &str, profile: &Profile) -> Load {
+    pub fn estimate(&self, role: crate::model::Role, profile: &Profile) -> Load {
         use Drill::*;
         if self.drill == Recovery {
             return Load::default();

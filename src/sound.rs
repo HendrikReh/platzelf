@@ -90,7 +90,13 @@ pub fn play(
             sink.set_volume(v);
         }
     }
-    let now = (a.g.manager, a.g.round_id(), live.time, live.score, playing);
+    let now = (
+        a.g.manager,
+        a.g.year * 100 + a.g.slot_id(),
+        live.time,
+        live.score,
+        playing,
+    );
     let old = previous.replace(now);
     let cue = if preview {
         Some(Cue::Whistle)

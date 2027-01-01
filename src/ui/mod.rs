@@ -1,13 +1,32 @@
-use crate::{AppState, model::*, pitch::*};
+use crate::{
+    AppState,
+    model::*,
+    pitch::*,
+    text::{all, dec, money, percent, season, signed, whole},
+};
 use bevy_egui::egui::{self, Color32 as C, *};
+mod board;
 mod career;
+mod chronicle;
+mod crest;
+mod grounds;
 mod heatmap;
+#[cfg(test)]
+pub mod layout;
+mod market;
 mod matchday;
 mod menu;
 use crate::preferences::Page;
+mod legacy;
 mod office;
+mod portrait;
+mod preview;
 mod profile;
+mod rivals;
+mod start;
 mod training;
+mod week;
+use portrait::Outfit;
 const BG: C = C::from_rgb(13, 18, 24);
 const CARD: C = C::from_rgb(23, 30, 39);
 const BAR: C = C::from_rgb(33, 43, 55);
@@ -24,10 +43,31 @@ const MID: Align2 = Align2::CENTER_CENTER;
 const RIGHT: Align2 = Align2::RIGHT_CENTER;
 type Box2 = [f32; 4];
 
+/// Pages of the main navigation.
+pub mod tab {
+    pub const WEEK: usize = 0;
+    pub const MATCH: usize = 1;
+    pub const SQUAD: usize = 2;
+    pub const LEAGUE: usize = 3;
+    pub const CLUB: usize = 4;
+    pub const TRAINING: usize = 5;
+    pub const CAREER: usize = 6;
+}
+/// Rendered images: the stadium from above and the portrait parts.
+#[derive(Clone, Copy)]
+pub struct Art {
+    pub ground: TextureId,
+    pub faces: TextureId,
+    /// The club grounds from an angle and the buildings on them.
+    pub view: TextureId,
+    pub parts: TextureId,
+}
+
 pub struct Screen {
     pub page: usize,
-    nation: usize,
     european: bool,
+    cup: bool,
+    cup_round: usize,
     euro_round: usize,
     reserve_page: usize,
     metric: usize,
@@ -39,7 +79,8 @@ pub struct Screen {
     state: usize,
     detail: usize,
     bench: usize,
-    pub profiles: bool,
+    /// Squad page: line-up, profiles or transfers.
+    pub squad_tab: usize,
     attribute: usize,
     stat_tab: usize,
     selected_round: Option<usize>,
@@ -62,39 +103,29 @@ pub struct Screen {
     sort: usize,
     reverse: bool,
     log_offset: usize,
-    job: Option<usize>,
+    /// Which part of the football world the league page shows.
+    scope: usize,
+    club_tab: usize,
+    market_tab: usize,
+    /// Player on the negotiation desk, the offer and the last answer.
+    candidate: Option<u32>,
+    offer: crate::market::Terms,
+    answer: Option<(String, C)>,
+    release: Option<u32>,
+    draft: start::Draft,
+    peeks: Option<[Option<career::Peek>; crate::SLOTS]>,
+    overwrite: Option<usize>,
+    /// Chapter of the chronicle, its page and the season looked at.
+    book: usize,
+    book_page: usize,
+    chapter: Option<usize>,
+    /// The button to end the career has been pressed once.
+    parting: bool,
 }
 impl Screen {
-    pub fn preview(&mut self, mode: &str) {
-        match mode {
-            "career" => self.page = 5,
-            "europe" => {
-                self.page = 2;
-                self.european = true;
-                self.euro_round = 0;
-            }
-            "groups" | "trend" | "growth" => {
-                self.page = 4;
-                self.training_tab = match mode {
-                    "groups" => 1,
-                    "trend" => 2,
-                    _ => 3,
-                };
-                self.trainee = 5;
-            }
-            "performance" | "load" => {
-                self.page = 1;
-                self.profiles = true;
-                self.detail = if mode == "load" { 2 } else { 1 };
-                self.attribute = 15;
-            }
-            "events" => {
-                self.panel = 3;
-                self.heat = true;
-                self.layer = 3;
-            }
-            _ => {}
-        }
+    /// Is the page with the club grounds open?
+    pub fn on_grounds(&self) -> bool {
+        self.page == tab::CLUB && self.club_tab == 1
     }
     pub fn show_comparison(&mut self) {
         self.panel = 3;
@@ -104,9 +135,10 @@ impl Screen {
     pub fn new(g: &Game) -> Self {
         Self {
             page: 0,
-            nation: if g.europe.is_some() { g.league() } else { 0 },
             european: g.continental(),
-            euro_round: g.europe.as_ref().map_or(0, |e| e.results.len().min(16)),
+            cup: g.midweek && !g.continental(),
+            cup_round: g.cup.pairs.len().saturating_sub(1),
+            euro_round: g.europe.results.len().min(16),
             reserve_page: 0,
             metric: 0,
             training_tab: 0,
@@ -120,7 +152,7 @@ impl Screen {
             state: 0,
             detail: 0,
             bench: 0,
-            profiles: false,
+            squad_tab: 0,
             attribute: 0,
             stat_tab: 0,
             selected_round: None,
@@ -137,17 +169,33 @@ impl Screen {
             half: 0,
             phase: 0,
             div: g.league(),
-            round: g.day,
+            round: g.round().unwrap_or(0),
             tab: 0,
             roster: g.side(),
             sort: 0,
             reverse: false,
             log_offset: 0,
-            job: None,
+            scope: usize::from(g.league() > 5),
+            club_tab: 0,
+            market_tab: 0,
+            candidate: None,
+            offer: Default::default(),
+            answer: None,
+            release: None,
+            draft: start::Draft::new(),
+            peeks: None,
+            overwrite: None,
+            book: 0,
+            book_page: 0,
+            chapter: None,
+            parting: false,
         }
     }
 }
 struct Canvas<'a> {
+    faces: TextureId,
+    view: TextureId,
+    parts: TextureId,
     pro: bool,
     ctx: &'a Context,
     p: Painter,
@@ -158,6 +206,8 @@ struct Canvas<'a> {
     click: bool,
     down: bool,
     release: bool,
+    #[cfg(test)]
+    limit: std::cell::Cell<Option<Rect>>,
 }
 impl Canvas<'_> {
     fn pos(&self, x: f32, y: f32) -> Pos2 {
@@ -192,13 +242,29 @@ impl Canvas<'_> {
         } else {
             FontFamily::Proportional
         };
-        self.p.text(
+        let text = s.to_string();
+        #[cfg(test)]
+        let copy = text.clone();
+        let _area = self.p.text(
             self.pos(x, y),
             a,
-            s.to_string(),
+            text,
             FontId::new(size * self.k, family),
             c,
         );
+        #[cfg(test)]
+        layout::TEXTS.with_borrow_mut(|list| list.push((_area, self.limit.get(), copy)));
+    }
+    /// Width a text will take.
+    fn width(&self, s: &str, size: f32, bold: bool) -> f32 {
+        let family = if bold {
+            FontFamily::Name("bold".into())
+        } else {
+            FontFamily::Proportional
+        };
+        let font = FontId::new(size * self.k, family);
+        let galley = self.p.layout_no_wrap(s.to_string(), font, INK);
+        galley.size().x / self.k
     }
     fn label(&self, x: f32, y: f32, s: impl ToString) {
         self.txt(x, y, s, 12., SUB, LEFT, true)
@@ -228,6 +294,7 @@ impl Canvas<'_> {
             },
             7.,
         );
+        self.bound(Some(b));
         self.txt(
             x + w / 2.,
             y + h / 2.,
@@ -237,9 +304,46 @@ impl Canvas<'_> {
             MID,
             true,
         );
+        self.bound(None);
         over && self.click
     }
-    fn group(&self, b: Box2, items: &[&str], value: usize) -> Option<usize> {
+    /// Wrapped text from the top left corner. Returns its height.
+    fn para(&self, [x, y, w, _h]: Box2, s: impl ToString, size: f32, c: C, bold: bool) -> f32 {
+        let family = if bold {
+            FontFamily::Name("bold".into())
+        } else {
+            FontFamily::Proportional
+        };
+        let text = s.to_string();
+        #[cfg(test)]
+        let copy = text.clone();
+        let galley = self
+            .p
+            .layout(text, FontId::new(size * self.k, family), c, w * self.k);
+        let height = galley.size().y / self.k;
+        #[cfg(test)]
+        layout::TEXTS.with_borrow_mut(|list| {
+            let area = Rect::from_min_size(self.pos(x, y), galley.size());
+            list.push((area, Some(self.rect([x, y, w + 6., _h])), copy));
+        });
+        self.p.galley(self.pos(x, y), galley, c);
+        height
+    }
+    /// A labelled value on a small card.
+    fn tile(&self, b: Box2, label: impl ToString, value: impl ToString, c: C) {
+        let [x, y, _, h] = b;
+        self.fill(b, CARD, 9.);
+        self.bound(Some(b));
+        self.label(x + 13., y + h * 0.3, label);
+        self.txt(x + 13., y + h * 0.68, value, 18., c, LEFT, true);
+        self.bound(None);
+    }
+    /// Text drawn while a bound is set has to fit into this box. Checked by tests.
+    fn bound(&self, _b: Option<Box2>) {
+        #[cfg(test)]
+        self.limit.set(_b.map(|b| self.rect(b)));
+    }
+    fn group(&self, b: Box2, items: &[impl AsRef<str>], value: usize) -> Option<usize> {
         let [x, y, w, h] = b;
         self.fill(b, BG, 8.);
         let width = (w - 6.) / items.len() as f32;
@@ -250,15 +354,17 @@ impl Canvas<'_> {
             if value == i || hot {
                 self.fill(cell, if value == i { EDGE } else { BAR }, 6.)
             }
+            self.bound(Some(cell));
             self.txt(
                 cell[0] + width / 2.,
                 y + h / 2.,
-                t,
+                t.as_ref(),
                 13.,
                 if i == value { LIME } else { SUB },
                 MID,
                 true,
             );
+            self.bound(None);
             if hot && self.click {
                 pick = Some(i)
             }
@@ -274,6 +380,7 @@ impl Canvas<'_> {
             if self.click && over {
                 *value = i;
             }
+            self.bound(Some([x, y, step, h]));
             self.txt(
                 x + step / 2.,
                 y + h / 2.,
@@ -289,87 +396,14 @@ impl Canvas<'_> {
                 MID,
                 true,
             );
+            self.bound(None);
             if i == *value {
                 self.fill([x + 9., y + h - 2., step - 18., 2.], LIME, 1.);
             }
         }
     }
     fn club(&self, id: usize) -> &'static str {
-        if self.pro {
-            crate::europe::name(id)
-        } else {
-            CLUBS[id]
-        }
-    }
-    fn crest(&self, x: f32, y: f32, r: f32, id: usize, c: C) {
-        let shield = |size: f32, col| {
-            let pts = [
-                (-0.88, -0.86),
-                (0., -1.),
-                (0.88, -0.86),
-                (0.80, 0.22),
-                (0.59, 0.58),
-                (0., 1.),
-                (-0.59, 0.58),
-                (-0.80, 0.22),
-            ];
-            self.poly(&pts.map(|(a, b)| (x + a * size, y + b * size)), col)
-        };
-        if id.is_multiple_of(2) {
-            shield(r, c);
-            shield(r * 0.88, BG);
-            for j in -1..=1 {
-                let dx = x + j as f32 * r * 0.36;
-                self.fill(
-                    [
-                        dx - r * 0.105,
-                        y + 0.02 * r,
-                        0.21 * r,
-                        if j == 0 { 0.62 * r } else { 0.4 * r },
-                    ],
-                    c,
-                    0.,
-                );
-            }
-            self.txt(
-                x,
-                y - r * 0.36,
-                self.club(id).split_whitespace().next().unwrap(),
-                r * 0.51,
-                c,
-                MID,
-                true,
-            );
-        } else {
-            self.dot(x, y, r, c);
-            self.dot(x, y, r * 0.88, BG);
-            self.dot(x, y, r * 0.77, c);
-            self.poly(
-                &[
-                    (x - r * 0.72, y + r * 0.22),
-                    (x, y - r * 0.62),
-                    (x + r * 0.72, y + r * 0.22),
-                ],
-                BG,
-            );
-            self.poly(
-                &[
-                    (x - r * 0.56, y + r * 0.4),
-                    (x, y - r * 0.19),
-                    (x + r * 0.56, y + r * 0.4),
-                ],
-                c,
-            );
-            self.txt(
-                x,
-                y + r * 0.33,
-                self.club(id).split_whitespace().next().unwrap(),
-                r * 0.42,
-                BG,
-                MID,
-                true,
-            );
-        }
+        crate::europe::name(id)
     }
 }
 fn fonts(ctx: &Context) {
@@ -384,7 +418,8 @@ fn fonts(ctx: &Context) {
         .insert(FontFamily::Name("bold".into()), family);
     ctx.set_fonts(defs);
 }
-pub fn render(ctx: &Context, a: &mut AppState, texture: TextureId) {
+pub fn render(ctx: &Context, a: &mut AppState, art: Art) {
+    let texture = art.ground;
     if !a.screen.fonts {
         fonts(ctx);
         a.screen.fonts = true;
@@ -403,7 +438,10 @@ pub fn render(ctx: &Context, a: &mut AppState, texture: TextureId) {
         )
     });
     let c = Canvas {
-        pro: a.g.europe.is_some(),
+        faces: art.faces,
+        view: art.view,
+        parts: art.parts,
+        pro: a.g.club().pro,
         ctx,
         p: ctx.layer_painter(LayerId::background()),
         w: size.x / k,
@@ -413,13 +451,17 @@ pub fn render(ctx: &Context, a: &mut AppState, texture: TextureId) {
         click,
         down,
         release,
+        #[cfg(test)]
+        limit: Default::default(),
     };
     let (w, h) = (c.w, c.h);
     c.fill([0., 0., w, h], BG, 0.);
     if ctx.input(|i| i.key_pressed(Key::Escape)) {
         a.screen.drag = None;
+        a.screen.draft.stop();
         a.menu(match a.desktop.page {
             Page::Play => Page::Home,
+            Page::Home if a.fresh => Page::Home,
             Page::Home | Page::Season => Page::Play,
             _ => Page::Home,
         });
@@ -436,7 +478,7 @@ pub fn render(ctx: &Context, a: &mut AppState, texture: TextureId) {
             LIME,
         );
     }
-    c.txt(69., 31., "PLATZELF", 21., INK, LEFT, true);
+    c.txt(69., 31., tr!("app.logo"), 21., INK, LEFT, true);
     if c.hit([10., 4., 191., 53.]) {
         a.menu(Page::Home);
         return;
@@ -446,9 +488,15 @@ pub fn render(ctx: &Context, a: &mut AppState, texture: TextureId) {
     }
     let old = a.screen.page;
     c.tabs(
-        [214., 0., 663., 61.],
+        [209., 0., 672., 61.],
         &[
-            "Spieltag", "Kader", "Liga", "Verein", "Training", "Karriere",
+            tr!("nav.week"),
+            tr!("nav.match"),
+            tr!("nav.squad"),
+            tr!("nav.league"),
+            tr!("nav.club"),
+            tr!("nav.training"),
+            tr!("nav.career"),
         ],
         &mut a.screen.page,
     );
@@ -456,26 +504,30 @@ pub fn render(ctx: &Context, a: &mut AppState, texture: TextureId) {
         a.running = false;
         a.screen.selected = None;
         a.screen.drag = None;
+        a.screen.peeks = None;
+        a.screen.overwrite = None;
+        a.screen.release = None;
     }
     let id = a.g.manager;
-    c.crest(w - 241., 31., 16., id, KIT[a.g.side()]);
+    c.crest(w - 241., 31., 16., id);
     c.txt(w - 214., 30., c.club(id), 15., INK, LEFT, true);
     c.line(w - 96., 21., w - 96., 41., EDGE, 1.);
-    c.txt(
-        w - 22.,
-        31.,
-        format!("{}/{}", a.g.year, (a.g.year + 1) % 100),
-        14.,
-        SUB,
-        RIGHT,
-        true,
-    );
+    c.txt(w - 22., 31., season(a.g.year), 14., SUB, RIGHT, true);
+    // Without a club there is only one thing to decide.
+    if a.g.dismissed.is_some() && a.screen.page != tab::CAREER {
+        a.screen.page = tab::WEEK;
+    }
+    if a.g.ended.is_some() && a.screen.page == tab::MATCH {
+        a.screen.page = tab::WEEK;
+    }
     match a.screen.page {
-        0 => matchday::show(&c, a, texture, space),
-        1 => office::squad(&c, a),
-        2 => office::league(&c, a),
-        3 => office::club(&c, a),
-        4 => training::show(&c, a),
+        tab::WEEK if a.g.ended.is_some() => legacy::finale(&c, a),
+        tab::WEEK => week::show(&c, a),
+        tab::MATCH => matchday::show(&c, a, texture, space),
+        tab::SQUAD => office::squad(&c, a),
+        tab::LEAGUE => office::league(&c, a),
+        tab::CLUB => office::club(&c, a),
+        tab::TRAINING => training::show(&c, a),
         _ => career::show(&c, a),
     }
     if release {
