@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Platzelf · Help and controls</title>
-  <meta name="description" content="Build Platzelf, play your first week, change tactics, sign players, run the club and locate your saved careers on Mac.">
+  <meta name="description" content="Install Platzelf, play your first week, change tactics, sign players, run the club and locate your saved careers on Mac.">
   <link rel="canonical" href="https://hendrikreh.github.io/platzelf/help.html">
   <link rel="icon" href="web/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="web/style.css">
@@ -21,10 +21,10 @@
     <h1>From the first week to the hall of fame</h1>
     <p>This guide covers version 0.2.0 and uses the English labels. The game starts in German on a German Mac. You can switch under <strong>Settings → Language</strong>. Select any screenshot to enlarge it.</p>
     <nav aria-label="Guide sections">
-      <a href="#first">Start</a><a href="#week">Week</a><a href="#matchday">Matchday</a><a href="#tactics">Tactics</a><a href="#players">Players</a><a href="#transfers">Transfers</a><a href="#training">Training</a><a href="#club">Club</a><a href="#career">Career</a><a href="#legacy">Legacy</a><a href="#saves">Saves</a><a href="#settings">Settings</a><a href="#build">Build help</a>
+      <a href="#first">Start</a><a href="#week">Week</a><a href="#matchday">Matchday</a><a href="#tactics">Tactics</a><a href="#players">Players</a><a href="#transfers">Transfers</a><a href="#training">Training</a><a href="#club">Club</a><a href="#career">Career</a><a href="#legacy">Legacy</a><a href="#saves">Saves</a><a href="#settings">Settings</a><a href="#install">Install help</a>
     </nav>
     <h2 id="first">How do I start?</h2>
-    <p>Follow the <a href="./#install">Mac build instructions</a> and choose <strong>Start game</strong>. Pick a division and a club. SV Eichenau in the Kreisliga is the suggested start. You can also begin in the 1. Liga or in one of five other countries.</p>
+    <p><a href="./#install">Download the app</a>, open it and choose <strong>Start game</strong>. Pick a division and a club. SV Eichenau in the Kreisliga is the suggested start. You can also begin in the 1. Liga or in one of five other countries.</p>
     <figure>
       <a class="shot" href="new.png"><img src="web/new.webp" width="1320" height="846" loading="lazy" alt="The new career page with divisions, clubs, difficulty, challenge and world code."></a>
       <figcaption>The world code decides which clubs are strong and which players exist. Share it, and others can start in the same world.</figcaption>
@@ -147,6 +147,8 @@
       <a class="shot" href="settings.png"><img src="web/settings.webp" width="1320" height="846" loading="lazy" alt="Settings with sound and crowd enabled, volume at 50%, the 14-inch window preset and the language options."></a>
       <figcaption>The upper row of plus and minus buttons changes volume. The lower row adjusts <strong>Screen size</strong> from 14 to 38 inches.</figcaption>
     </figure>
+    <h2 id="install">macOS won’t open Platzelf. What can I do?</h2>
+    <p>Apple has not notarized the app, so macOS blocks the first launch. Try to open Platzelf once and close the message. Then open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and choose <strong>Open Anyway</strong>. Only do this with a copy from the <a href="https://github.com/HendrikReh/platzelf/releases">project’s release page</a>.</p>
     <h2 id="build">The build failed. What should I check?</h2>
     <p>Check that <code>cargo --version</code> works, that you’re in the folder containing <code>bundle.sh</code> and that Apple’s command line tools are installed. Run <code>xcode-select --install</code> if they are missing. The first build needs internet access to download Rust dependencies.</p>
     <p>For more detail, see the <a href="https://github.com/HendrikReh/platzelf#readme">project guide</a>. You can <a href="https://github.com/HendrikReh/platzelf/issues">report a problem on GitHub</a> with your Mac model, macOS version and steps to reproduce it. Remove personal paths and private information before posting.</p>

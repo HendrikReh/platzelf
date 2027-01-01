@@ -80,6 +80,9 @@ main>.wrap:not(.text) {margin-block:clamp(80px,9vw,140px)}
 .pair {grid-template-columns:repeat(2,minmax(0,1fr))}
 .install {background:var(--panel); padding:clamp(60px,8vw,110px) 0}
 .columns {align-items:start; margin-top:42px; grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.install .columns+h2 {margin-top:clamp(64px,8vw,100px); font-size:clamp(1.9rem,3vw,2.4rem)}
+.install .columns p a {color:var(--green)}
+ol p {margin-top:10px}
 ul {color:var(--muted); padding-left:1.3em}
 li::marker {color:var(--green)}
 ol {margin:0; padding:0; list-style:none; counter-reset:step}

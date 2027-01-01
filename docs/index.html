@@ -44,7 +44,7 @@
           <h1 id="headline">A goal down.<br><em>Your move.</em></h1>
           <p>Platzelf is an offline football manager for Apple Silicon Macs. Start with a village club in the Kreisliga, watch every match from above and find out how far you can take it.</p>
           <div class="actions">
-            <a class="button" href="#install">Build for Mac <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#install">Get it for Mac <span aria-hidden="true">↓</span></a>
             <button type="button" id="toggle" hidden>Play replay</button>
           </div>
           <p class="note">Single player &nbsp;·&nbsp; German and English &nbsp;·&nbsp; Built with Rust and Bevy</p>
@@ -172,8 +172,22 @@
     <section class="install" id="install">
       <div class="wrap">
         <p class="eyebrow">Install</p>
-        <h2>Build Platzelf on your Mac</h2>
-        <p class="lead">The game is available as source code. Run these commands in the same Terminal window to build a locally signed app.</p>
+        <h2>Get Platzelf for your Mac</h2>
+        <p class="lead">Version 0.2.0 runs on Macs with Apple silicon, from the M1 on. Apple has not notarized the app, so macOS asks you to allow it once.</p>
+        <div class="columns">
+          <div>
+            <h3>Download the app</h3>
+            <div class="actions"><a class="button" href="https://github.com/HendrikReh/platzelf/releases/download/v0.2.0/Platzelf-v0.2.0-macOS-arm64.zip">Download for Mac <span aria-hidden="true">↓</span></a></div>
+            <p>ZIP file, 37 MB. The <a href="https://github.com/HendrikReh/platzelf/releases/tag/v0.2.0">release notes</a> list what’s new and give the checksum.</p>
+          </div>
+          <ol>
+            <li><h3>Unpack it</h3><p>Open the ZIP file and move <strong>Platzelf</strong> to your Applications folder.</p></li>
+            <li><h3>Open it once</h3><p>macOS blocks the app and shows a message. Close the message.</p></li>
+            <li><h3>Allow it</h3><p>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and choose <strong>Open Anyway</strong>. You only do this once.</p></li>
+          </ol>
+        </div>
+        <h2 id="build">Or build it yourself</h2>
+        <p class="lead">Run these commands in the same Terminal window to build a locally signed app.</p>
         <div class="columns">
           <div>
             <h3>What you need</h3>

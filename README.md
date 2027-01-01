@@ -2,11 +2,21 @@
 
 An offline football manager for Apple Silicon Macs, built with Rust, Bevy and Blender. Take a village club from the Kreisliga to the Champions League, or start anywhere in six German divisions and five other countries. Every match is simulated and can be watched. Players grow up, age and retire, rivals follow you for decades, and your career ends when you decide. The game is single-player and comes in English and German.
 
-[Website and match replay](https://hendrikreh.github.io/platzelf/) · [Illustrated user guide](https://hendrikreh.github.io/platzelf/help.html) · [Build on macOS](#build-and-verification) · [Career](#career) · [Matchday](#matchday) · [Club](#club) · [Players](#players) · [Training](#from-match-to-training) · [Heatmaps](#reading-the-heatmap) · [Model calibration](docs/calibration.md)
+[Website and match replay](https://hendrikreh.github.io/platzelf/) · [Illustrated user guide](https://hendrikreh.github.io/platzelf/help.html) · [Download](#download) · [Build on macOS](#build-and-verification) · [Career](#career) · [Matchday](#matchday) · [Club](#club) · [Players](#players) · [Training](#from-match-to-training) · [Heatmaps](#reading-the-heatmap) · [Model calibration](docs/calibration.md)
 
 [![SV Rheinhagen in a 3-5-2 before a league match, with tactics and substitutes on the right](docs/web/match.webp)](docs/match.png)
 
 *Select any screenshot to open the full-size image.*
+
+## Download
+
+**[Download Platzelf 0.2.0 for Mac](https://github.com/HendrikReh/platzelf/releases/download/v0.2.0/Platzelf-v0.2.0-macOS-arm64.zip)** (ZIP, 37 MB). It runs on Macs with Apple silicon, from the M1 on. The [release notes](https://github.com/HendrikReh/platzelf/releases/tag/v0.2.0) contain the checksum.
+
+Apple has not notarized the app, so macOS blocks the first launch.
+
+1. Extract the ZIP file and move **Platzelf** to Applications.
+2. Open it once and close the message from macOS.
+3. Open **System Settings → Privacy & Security**, scroll down and choose **Open Anyway**.
 
 ## Career
 
@@ -32,7 +42,7 @@ In test careers run by a simple automatic manager, the climb from the Kreisliga 
 
 ## Matchday
 
-[Build the app](#build-and-verification) and open **dist/Platzelf.app**. The bundle script signs the app locally.
+[Download the app](#download) or [build it yourself](#build-and-verification).
 
 - Lime always means home and blue means away. The badge at the top right shows your club. Press **Kick off** or Space to start, pause or resume. Playback goes from 1× to 128×. **To half-time** and **To full time** skip ahead.
 - **Tactics** shows the formation while paused. Drag one of your players onto another to swap positions, or drag a reserve onto a starter to make a substitution. Two clicks also work. After kick-off you have five changes. Use **Squad** to delegate changes or have the starting eleven picked for you.
@@ -156,7 +166,7 @@ Version 0.2.0 cannot open careers from version 0.1.0 (`karriere.json`). Those fi
 
 ## Build and verification
 
-Install Rust, Cargo and Apple’s command-line tools on an Apple Silicon Mac. All stadiums, grounds and portraits are included as images. Blender is only needed to change them.
+Install Rust, Cargo and Apple’s command-line tools on an Apple Silicon Mac. The bundle script signs the app locally. All stadiums, grounds and portraits are included as images. Blender is only needed to change them.
 
 ```sh
 git clone https://github.com/HendrikReh/platzelf.git
