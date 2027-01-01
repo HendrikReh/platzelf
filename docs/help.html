@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Platzelf · Help and controls</title>
-  <meta name="description" content="Build Platzelf, find your way around the German controls, change tactics, plan training and locate your saved careers on Mac.">
+  <meta name="description" content="Build Platzelf, play your first week, change tactics, sign players, run the club and locate your saved careers on Mac.">
   <link rel="canonical" href="https://hendrikreh.github.io/platzelf/help.html">
   <link rel="icon" href="web/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="web/style.css">
@@ -18,76 +18,134 @@
   </header>
   <main class="wrap text" id="main">
     <p class="eyebrow">Help and controls</p>
-    <h1>From kick-off to the next training session</h1>
-    <p>Follow the German menu labels below to play your first week. Select any screenshot to enlarge it.</p>
+    <h1>From the first week to the hall of fame</h1>
+    <p>This guide covers version 0.2.0 and uses the English labels. The game starts in German on a German Mac. You can switch under <strong>Settings → Language</strong>. Select any screenshot to enlarge it.</p>
     <nav aria-label="Guide sections">
-      <a href="#first">Kick-off</a><a href="#players">Players</a><a href="#tactics">Tactics</a><a href="#training">Training</a><a href="#season">Season</a><a href="#saves">Saves</a><a href="#settings">Settings</a><a href="#build">Build help</a>
+      <a href="#first">Start</a><a href="#week">Week</a><a href="#matchday">Matchday</a><a href="#tactics">Tactics</a><a href="#players">Players</a><a href="#transfers">Transfers</a><a href="#training">Training</a><a href="#club">Club</a><a href="#career">Career</a><a href="#legacy">Legacy</a><a href="#saves">Saves</a><a href="#settings">Settings</a><a href="#build">Build help</a>
     </nav>
     <h2 id="first">How do I start?</h2>
-    <p>Follow the <a href="./#install">Mac build instructions</a>. Choose <strong lang="de">Spiel starten</strong> to manage SV Eichenau. For a professional club, choose <strong lang="de">Karriere auswählen</strong>, select a country and click a club. The green stripe marks teams that start in the Champions League.</p>
-    <p>Open <strong lang="de">Spieltag</strong> to check your line-up. The home team wears lime and the away team wears blue. Your club’s name appears in the top right.</p>
+    <p>Follow the <a href="./#install">Mac build instructions</a> and choose <strong>Start game</strong>. Pick a division and a club. SV Eichenau in the Kreisliga is the suggested start. You can also begin in the 1. Liga or in one of five other countries.</p>
     <figure>
-      <a class="shot" href="spieltag.png"><img src="web/spieltag.webp" width="1320" height="845" loading="lazy" alt="SV Eichenau in a 4-4-2 against FSV Rotheide, with the tactics panel open before kick-off."></a>
-      <figcaption>Use <strong lang="de">Anpfiff</strong> below the pitch to start play. The speed buttons are beside it.</figcaption>
+      <a class="shot" href="new.png"><img src="web/new.webp" width="1320" height="846" loading="lazy" alt="The new career page with divisions, clubs, difficulty, challenge and world code."></a>
+      <figcaption>The world code decides which clubs are strong and which players exist. Share it, and others can start in the same world.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Difficulty</strong> changes money, the patience of the board and how well rivals recruit. Matches are equally hard on every level.</li>
+      <li><strong>Challenge</strong> adds an optional goal with its own rules. <strong>None</strong> is the normal game.</li>
+    </ul>
+    <h2 id="week">What do I do each week?</h2>
+    <p>Everything begins on the <strong>Week</strong> page. Answer the cards, then choose <strong>To the match</strong>. At most three cards appear at once. Your assistant settles whatever you leave open.</p>
+    <figure>
+      <a class="shot" href="week.png"><img src="web/week.webp" width="1320" height="846" loading="lazy" alt="The week page with three cards, club figures, the next opponent and the latest news."></a>
+      <figcaption>Green and orange notes show what an answer has changed. During the first season, your assistant explains new topics at the bottom. <strong>Stop showing</strong> turns this off.</figcaption>
+    </figure>
+    <h2 id="matchday">How do I play a match?</h2>
+    <p>Open <strong>Matchday</strong> to check your line-up. The home team wears lime and the away team wears blue. Your club’s name appears in the top right.</p>
+    <figure>
+      <a class="shot" href="match.png"><img src="web/match.webp" width="1320" height="846" loading="lazy" alt="SV Rheinhagen in a 3-5-2 against SC Emsmoor before kick-off, with the tactics panel open."></a>
+      <figcaption>Use <strong>Kick off</strong> below the pitch to start play. The speed buttons are beside it.</figcaption>
     </figure>
     <table>
       <thead><tr><th>Control</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><th scope="row">Space</th><td>Start, pause or resume a match.</td></tr>
-        <tr><th scope="row" lang="de">Anpfiff</th><td>Kick off. Select a speed from 1× to 128×.</td></tr>
-        <tr><th scope="row" lang="de">Bis Halbzeit / Bis Abpfiff</th><td>Advance to half-time or the final whistle.</td></tr>
-        <tr><th scope="row" lang="de">Taktik</th><td>Choose a formation, attacking approach and pressing intensity.</td></tr>
-        <tr><th scope="row" lang="de">Kader</th><td>Compare players and open their profiles.</td></tr>
-        <tr><th scope="row" lang="de">Liga</th><td>See results, standings and scorers.</td></tr>
-        <tr><th scope="row" lang="de">Verein</th><td>Check finances, ticket prices and club facilities.</td></tr>
-        <tr><th scope="row">Esc</th><td>Return to the main menu from play. The game pauses and saves.</td></tr>
+        <tr><th scope="row">Kick off</th><td>Start the match. Select a speed from 1× to 128×.</td></tr>
+        <tr><th scope="row">To half-time / To full time</th><td>Advance to half-time or the final whistle.</td></tr>
+        <tr><th scope="row">Tactics</th><td>Choose a formation, style and pressing intensity.</td></tr>
+        <tr><th scope="row">Stats / Events</th><td>Compare both teams and see goals, cards and substitutions.</td></tr>
+        <tr><th scope="row">Heatmap</th><td>See where players moved, lost the ball or shot from.</td></tr>
+        <tr><th scope="row">Esc</th><td>Return to the main menu. The game pauses and saves.</td></tr>
       </tbody>
     </table>
+    <h3>How do I make a substitution?</h3>
+    <p>Pause and open <strong>Tactics</strong>. Drag a substitute onto a starter, or click the two players in turn. You have five substitutions after kick-off.</p>
+    <h3>How do I send a player down the wing?</h3>
+    <p>Pause the match, switch off the heatmap and open <strong>Tactics</strong>. Click one of your outfield players and then open grass. The orange line marks the target. Each of the three runs is tied to a position, so a substitute inherits it.</p>
+    <h2 id="tactics">How do I find the right tactics?</h2>
+    <p>Every choice has a counter. Attacking beats balanced, balanced beats defensive and defensive beats attacking. The words <strong>favourable</strong> and <strong>unfavourable</strong> beside each setting show who has the better of it. Opponents also study you. If you always play the same way, they adapt.</p>
+    <p>To check a change, let play continue for a while. Then open <strong>Heatmap → Compare tactics</strong> and select <strong>Difference</strong>. Orange shows more time in a zone after the change, blue less.</p>
+    <figure>
+      <a class="shot" href="comparison.png"><img src="web/comparison.webp" width="1320" height="846" loading="lazy" alt="Difference heatmap showing more time on both wings after Eichenau changed from 4-4-2 to 4-3-3."></a>
+      <figcaption>Eichenau’s outfield players spent 26.8% of the second half in the final third, up from 16.2%. Their expected goals still fell. Compare several figures before you draw conclusions, including the score and any red cards.</figcaption>
+    </figure>
     <h2 id="players">How do I compare players?</h2>
-    <p>Open <strong lang="de">Kader → Spielerprofile → Basis</strong>. Select an attribute to rank the squad, then choose a name on the left. The white mark on each bar shows the squad average.</p>
+    <p>Open <strong>Squad → Player profiles → Basics</strong>. Select an attribute to rank the squad, then choose a name on the left. The white mark on each bar shows the squad average. <strong>Person</strong> shows age, character, contract and the career so far.</p>
     <figure>
-      <a class="shot" href="spielerprofil.png"><img src="web/spielerprofil.webp" width="1320" height="846" loading="lazy" alt="Ole Hoff’s profile with the squad sorted by dribbling and the technical, physical and set-piece ratings visible."></a>
-      <figcaption>Hoff scores 84 with his left foot and 36 with his right. Select <strong lang="de">Rechter Fuß</strong> to rank the squad by right-foot skill.</figcaption>
+      <a class="shot" href="profile.png"><img src="web/profile.webp" width="1320" height="846" loading="lazy" alt="Malik Horn’s profile with the squad sorted by dribbling and the technical, physical and set-piece ratings visible."></a>
+      <figcaption>Horn leads the squad with a dribbling rating of 75 and is stronger with the right foot.</figcaption>
     </figure>
-    <h2>How do I make a substitution?</h2>
-    <p>Pause and open <strong lang="de">Taktik</strong>. Drag a substitute onto a starter, or click the two players in turn. You have five substitutions after kick-off. In a professional career, use the bench page selector to see the rest of the squad.</p>
-    <h2>How do I send a player down the wing?</h2>
-    <p>Pause the match, switch off the heatmap and open <strong lang="de">Taktik</strong>. Click one of your outfield players and then open space. The orange line marks the target. Each of the three runs is tied to a position, so a substitute inherits it.</p>
-    <h2 id="tactics">What changed after half-time?</h2>
-    <p>Change your formation, approach or pressing intensity, then let play continue. Open <strong lang="de">Heatmap → Taktikvergleich</strong> and select <strong lang="de">Differenz</strong>. Orange shows more time in a zone after the change, blue less. Compare longer stretches of play and check the score and any red cards before drawing conclusions.</p>
+    <p>Players improve fastest until about 23 and are at their best in their late twenties. Most retire between 33 and 37, goalkeepers a little later. How good someone can become is an estimate. Match time and training make it more precise.</p>
+    <p>Playing and winning lift the mood. A player who sits on the bench for long gets unhappy and may want to leave. Tired players get injured more easily, so rotate in busy weeks.</p>
+    <h2 id="transfers">How do I sign players?</h2>
+    <p>Open <strong>Squad → Transfers</strong> while the transfer window is open, in the summer and in the winter. Every candidate has a main motive. Adjust wage, contract and role, then choose <strong>Make an offer</strong>. If the offer is close, the player makes a proposal of their own.</p>
     <figure>
-      <a class="shot" href="taktikvergleich.png"><img src="web/taktikvergleich.webp" width="1320" height="845" loading="lazy" alt="Difference heatmap showing more time on both wings after Eichenau changed from 4-4-2 to 4-3-3."></a>
-      <figcaption>Read <strong lang="de">Im Angriffsdrittel</strong> on the right. Eichenau’s outfield players spent 26.1% of the second half in the attacking third, up from 14.6% in the first.</figcaption>
+      <a class="shot" href="market.png"><img src="web/market.webp" width="1320" height="846" loading="lazy" alt="A list of transfer candidates with a negotiation open on the right."></a>
+      <figcaption>The list shows what matters most to each candidate. The line at the bottom tells you what is left of the budget afterwards.</figcaption>
     </figure>
+    <p>Extend expiring contracts under <strong>Own contracts</strong>. Players without a new deal may leave for free in the summer.</p>
     <h2 id="training">How do I plan training?</h2>
-    <p>After the final whistle, select <strong lang="de">Statistik → Analyse &amp; Training</strong>. Choose a metric above the chart and select a fixture to compare it with recent results. Check <strong lang="de">Trainerempfehlung</strong> for the evidence behind each suggested drill.</p>
+    <p>Your assistant plans the training until you choose <strong>Plan it myself</strong> on the week page. Open <strong>Training → Analysis</strong> to compare your last five matches. <strong>Coach’s advice</strong> gives the evidence behind each suggested drill.</p>
     <figure>
-      <a class="shot" href="training.png"><img src="web/training.webp" width="1320" height="846" loading="lazy" alt="Expected goals for five matches with the 1–2 defeat against Auetal selected and two drills in the weekly plan."></a>
-      <figcaption>Across four comparable games, only 35 of 246 receptions under pressure led to a pass more than five metres forward. The coach suggests <strong lang="de">Umschalten</strong> to practise transitions.</figcaption>
+      <a class="shot" href="training.png"><img src="web/training.webp" width="1320" height="846" loading="lazy" alt="Expected goals for five matches with the 0–2 defeat against Elben selected and two drills in the weekly plan."></a>
+      <figcaption>Only 22 of 217 receptions under pressure led to a forward pass. The coach suggests <strong>Transitions</strong>.</figcaption>
     </figure>
-    <p>Select <strong lang="de">Beide Einheiten übernehmen</strong> to accept both drills or choose them yourself. <strong lang="de">Im Wochenplan</strong> means they are already scheduled. Open <strong lang="de">Gruppen</strong> to set duration, intensity and playing area.</p>
+    <p>Select <strong>Use both sessions</strong> to accept the advice or choose drills yourself. Open <strong>Groups</strong> to set duration, intensity and pitch size.</p>
     <figure>
       <a class="shot" href="groups.png"><img src="web/groups.webp" width="1320" height="846" loading="lazy" alt="Two 60-minute sessions at normal intensity, with the individual focus controls below."></a>
-      <figcaption>Choose <strong lang="de">Nach Belastung</strong> to adapt sessions to workload. A personal focus replaces both drills for that player until you select <strong>Auto</strong>.</figcaption>
+      <figcaption>Choose <strong>By workload</strong> to adapt sessions to tired players. A personal focus replaces both drills for that player until you select <strong>Auto</strong>.</figcaption>
     </figure>
-    <p>Choose <strong lang="de">Nächster Spieltag</strong> to apply training. Use <strong lang="de">Training → Verlauf</strong> to review each player’s minutes. The arrows beside the name switch players.</p>
+    <p>Training happens when you move on to the next match. Use <strong>Training → Form</strong> to review each player’s minutes and <strong>Development</strong> to follow twelve attributes.</p>
     <figure>
-      <a class="shot" href="trend.png"><img src="web/trend.webp" width="1320" height="846" loading="lazy" alt="Lukas Winter’s fitness and minutes over five fixtures with a table of sprints and actions under pressure."></a>
-      <figcaption>Lime shows fitness at kick-off. Blue shows minutes played. Winter played 60 minutes against Erlen and 90 against Hohenrain, so check playing time before comparing his sprint totals.</figcaption>
+      <a class="shot" href="trend.png"><img src="web/trend.webp" width="1320" height="846" loading="lazy" alt="Simon Kroll’s fitness and minutes over five fixtures with a table of sprints and actions under pressure."></a>
+      <figcaption>Lime shows fitness at kick-off. Blue shows minutes played. The arrows beside the name switch players.</figcaption>
     </figure>
-    <h2 id="season">How do I finish the season?</h2>
-    <p>Open <strong lang="de">Saisonbilanz</strong> after the final fixture to see your position, points, wins, draws, defeats and goals.</p>
+    <h2 id="club">How do I run the club?</h2>
+    <p>Before the season, you agree a target with the board. A bold target brings a bigger wage budget, but patience runs out sooner. <strong>Club → Board</strong> shows how much the board trusts you. You always get a warning with a points target before you are sacked.</p>
     <figure>
-      <a class="shot" href="season.png"><img src="web/season.webp" width="1320" height="846" loading="lazy" alt="SV Eichenau’s season summary showing 11th place with 22 points after 22 rounds."></a>
-      <figcaption>Choose <strong lang="de">Zum Spielbericht</strong> to revisit the final match or <strong lang="de">Neue Saison starten</strong> to begin the next season.</figcaption>
+      <a class="shot" href="board.png"><img src="web/board.webp" width="1320" height="846" loading="lazy" alt="The board page with the season target, trust, cash and reputation."></a>
+      <figcaption>Results above expectations raise your reputation. It decides which clubs would hire you.</figcaption>
+    </figure>
+    <p><strong>Club → Finances</strong> shows what an ordinary week brings in and costs. There you can also set the ticket price and take out a loan. If the club stays in debt, a transfer ban and a points deduction follow.</p>
+    <figure>
+      <a class="shot" href="campus.png"><img src="web/campus.webp" width="1320" height="846" loading="lazy" alt="The club grounds with stadium, academy, training ground, medical centre and scouting office."></a>
+      <figcaption>Under <strong>Club → Grounds</strong> you can build one thing at a time. Each level shows its effect, its price and its running costs.</figcaption>
+    </figure>
+    <p><strong>Club → Rivals</strong> follows four coaches, their styles and your record against them. They change clubs during their careers and may try to sign your players.</p>
+    <h2 id="career">How does a career work?</h2>
+    <p>Two clubs move up and two move down between neighbouring divisions. The top six of the 1. Liga and of five foreign leagues qualify for the next Champions League. All 90 German clubs take part in the German Cup, and the smaller club plays at home. A cup draw goes straight to penalties.</p>
+    <figure>
+      <a class="shot" href="cup.png"><img src="web/cup.webp" width="1320" height="846" loading="lazy" alt="The German Cup page with the pairings of a round and the club’s way through the competition."></a>
+      <figcaption>Follow the cup under <strong>League → Cups</strong>. Every round brings prize money.</figcaption>
+    </figure>
+    <figure>
+      <a class="shot" href="season.png"><img src="web/season.webp" width="1320" height="846" loading="lazy" alt="SV Eichenau’s season review showing 10th place with 22 points and a missed target."></a>
+      <figcaption><strong>Season review</strong> opens after the last match. <strong>Start new season</strong> brings retirements, new youngsters and the summer window.</figcaption>
+    </figure>
+    <p>If you lose your job, other clubs make an offer and the career goes on. Success has a price as well. Bigger clubs want your players, wage demands rise, and a rival may find a wealthy backer when you keep winning the league.</p>
+    <h2 id="legacy">What happens to past seasons?</h2>
+    <p>Open <strong>Club → History</strong>. Select a season to see all champions of that year. <strong>Records</strong> and <strong>Great matches</strong> fill up as you play. <strong>Former players</strong> tells you where your old team is today.</p>
+    <figure>
+      <a class="shot" href="greats.png"><img src="web/greats.webp" width="1320" height="846" loading="lazy" alt="A list of great matches with finals, late winners, high scores and a comeback."></a>
+      <figcaption>SV Rheinhagen won the 2047/48 cup final 4–0 and lost the one in 2049/50 on penalties.</figcaption>
+    </figure>
+    <figure>
+      <a class="shot" href="people.png"><img src="web/people.webp" width="1320" height="846" loading="lazy" alt="Former players with portraits, matches, goals and their current whereabouts."></a>
+      <figcaption>Vasco Oliveira played 272 matches for SV Rheinhagen and now works there as a youth coach.</figcaption>
+    </figure>
+    <h3>How do I end a career?</h3>
+    <p>Open <strong>Career → Look back and retire</strong>. The review shows what your legacy score is made of. <strong>Retire for good</strong> asks once more, then adds you to the hall of fame. You can still look at the finished career, but you can’t play on.</p>
+    <figure>
+      <a class="shot" href="farewell.png"><img src="web/farewell.webp" width="1320" height="846" loading="lazy" alt="The career review with titles, clubs, companions and a legacy of 799 points."></a>
+      <figcaption>Titles and cups count most. Promotions, homegrown players and completed challenges add to the score. Every sacking costs points.</figcaption>
     </figure>
     <h2 id="saves">Where is my career?</h2>
-    <p>Use <strong lang="de">Fortsetzen</strong> for the most recent career. To switch, select the original starting club under <strong lang="de">Karriere</strong>. To make a backup, close the app and use Finder’s Go to Folder command with <code>~/Library/Application Support/Platzelf/</code>. Copy the whole folder somewhere safe.</p>
-    <h2 id="settings">How do I change sound or display size?</h2>
-    <p>Press Esc, then select <strong lang="de">Einstellungen</strong>. Use <strong lang="de">Ton testen</strong> for a whistle. The crowd plays while the match runs. Select <strong lang="de">Fenster</strong> for a window sized to your screen or <strong lang="de">Vollbild</strong> for full screen. The plus and minus controls cover 14 to 38 inches in one-inch steps.</p>
+    <p>Use <strong>Continue</strong> for the most recent career. <strong>Career</strong> offers three save slots. The game saves automatically. To make a backup, close the app and use Finder’s Go to Folder command with <code>~/Library/Application Support/Platzelf/</code>. Copy the whole folder somewhere safe.</p>
+    <p>Version 0.2.0 can’t open careers from version 0.1.0. The old files stay in the folder untouched.</p>
+    <h2 id="settings">How do I change language, sound or display size?</h2>
+    <p>Press Esc, then select <strong>Settings</strong>. <strong>Same as macOS</strong> follows your Mac. Names of clubs and leagues stay German in both languages. Use <strong>Test sound</strong> for a whistle. Select <strong>Window</strong> for a window sized to your screen or <strong>Full screen</strong>.</p>
     <figure>
-      <a class="shot" href="settings.png"><img src="web/settings.webp" width="1320" height="846" loading="lazy" alt="Settings with sound and crowd enabled, volume at 50% and the 14-inch window preset selected."></a>
-      <figcaption>The upper row of plus and minus buttons changes volume. The lower row adjusts <strong lang="de">Bildschirmdiagonale</strong> in inches.</figcaption>
+      <a class="shot" href="settings.png"><img src="web/settings.webp" width="1320" height="846" loading="lazy" alt="Settings with sound and crowd enabled, volume at 50%, the 14-inch window preset and the language options."></a>
+      <figcaption>The upper row of plus and minus buttons changes volume. The lower row adjusts <strong>Screen size</strong> from 14 to 38 inches.</figcaption>
     </figure>
     <h2 id="build">The build failed. What should I check?</h2>
     <p>Check that <code>cargo --version</code> works, that you’re in the folder containing <code>bundle.sh</code> and that Apple’s command line tools are installed. Run <code>xcode-select --install</code> if they are missing. The first build needs internet access to download Rust dependencies.</p>

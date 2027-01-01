@@ -1,5 +1,6 @@
 //! One-second movement model. Effort is a gameplay estimate, in arbitrary units.
 use crate::{
+    model::Role::{self, *},
     pitch::{Point, Stat},
     profile::Profile,
 };
@@ -10,9 +11,7 @@ pub struct Motion {
     pub speed: f32,
     pub burst: f32,
     pub sprints: u16,
-    #[serde(default)]
     pub sprint_m: f32,
-    #[serde(default)]
     pub above24: f32,
     pub fast_m: f32,
     pub starts: u16,
@@ -95,8 +94,8 @@ const CONTINENTAL: [[f32; 3]; 5] = [
     [1.91, 65., 11.],
     [1.61, 52., 8.],
 ];
-pub fn movement_plan(role: &str, pro: bool, upper: bool, europe: bool) -> [f32; 3] {
-    if role == "TW" {
+pub fn movement_plan(role: Role, pro: bool, upper: bool, europe: bool) -> [f32; 3] {
+    if role == Keeper {
         return [1.68, 0., 0.];
     }
     let i = position(role);
@@ -110,13 +109,12 @@ pub fn movement_plan(role: &str, pro: bool, upper: bool, europe: bool) -> [f32; 
         [1.08, 21., if i == 1 || i == 3 { 6. } else { 3. }]
     }
 }
-pub fn position(role: &str) -> usize {
+pub fn position(role: Role) -> usize {
     match role {
-        "IV" => 0,
-        "LV" | "RV" => 1,
-        "ZM" => 2,
-        "ST" => 4,
-        "TW" => 0,
+        CentreBack | Keeper => 0,
+        LeftBack | RightBack => 1,
+        CentreMid => 2,
+        Striker => 4,
         _ => 3,
     }
 }

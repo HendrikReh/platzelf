@@ -1,104 +1,157 @@
+//! The three career slots, and the European competition.
 use super::*;
-use crate::europe::{COUNTRIES, name, stage};
+use crate::europe::{name, stage};
+use serde::Deserialize;
+
+/// The few facts of another save file that its card shows.
+#[derive(Clone, Deserialize)]
+pub struct Peek {
+    manager: usize,
+    year: usize,
+    start: crate::world::Start,
+    divisions: Vec<Vec<usize>>,
+    chronicle: Vec<crate::world::Chapter>,
+    ended: Option<i32>,
+}
+fn peek(a: &AppState, slot: usize) -> Option<Peek> {
+    if slot == a.slot() {
+        let g = &a.g;
+        return (!a.fresh).then(|| Peek {
+            manager: g.manager,
+            year: g.year,
+            start: g.start,
+            divisions: g.divisions.clone(),
+            chronicle: g.chronicle.clone(),
+            ended: g.ended,
+        });
+    }
+    let bytes = std::fs::read(a.slot_path(slot)).ok()?;
+    serde_json::from_slice(&bytes).ok()
+}
 pub fn show(c: &Canvas, a: &mut AppState) {
-    c.txt(24., 104., "Karrieren", 26., INK, LEFT, true);
-    c.txt(
-        c.w - 22.,
-        104.,
-        "Eigener Spielstand je Startverein   ·   automatisches Speichern",
-        14.,
-        SUB,
-        RIGHT,
-        false,
-    );
-    c.fill([20., 143., 322., c.h - 165.], CARD, 12.);
-    c.label(42., 177., "AMATEURFUSSBALL");
-    c.txt(42., 218., "Region Heide", 24., INK, LEFT, true);
-    c.txt(
-        42.,
-        251.,
-        "Kreis- und Bezirksliga · 22 Spiele",
-        15.,
-        SUB,
-        LEFT,
-        false,
-    );
-    if c.btn([42., 283., 278., 40.], "Amateurkarriere öffnen", !c.pro) {
-        a.switch(None);
-        return;
+    c.txt(24., 104., tr!("career.title"), 26., INK, LEFT, true);
+    c.txt(c.w - 22., 104., tr!("career.hint"), 14., SUB, RIGHT, false);
+    if a.screen.peeks.is_none() {
+        a.screen.peeks = Some(std::array::from_fn(|i| peek(a, i)));
     }
-    c.line(42., 354., 320., 354., EDGE, 1.);
-    c.label(42., 393., "PROFIFUSSBALL");
-    for (i, line) in [
-        "Sechs nationale erste Ligen",
-        "18 Vereine · 34 Spieltage",
-        "25 Spieler pro Kader",
-        "Champions League",
-        "36 Teams · acht Gegner",
-        "Top 8 direkt im Achtelfinale",
-        "Rang 9–24 in den Play-offs",
-        "Hin- und Rückspiel bis zum Finale",
-    ]
-    .iter()
-    .enumerate()
-    {
+    let peeks = a.screen.peeks.clone().unwrap_or_default();
+    let w = (c.w - 40. - 24.) / 3.;
+    let mut open = None;
+    let mut fresh = None;
+    for (i, info) in peeks.iter().enumerate() {
+        let x = 20. + i as f32 * (w + 12.);
+        let here = i == a.slot();
+        c.fill([x, 143., w, 420.], CARD, 12.);
+        if here {
+            c.fill([x, 143., w, 4.], LIME, 2.);
+        }
+        c.label(x + 22., 172., tr!("career.slot", n = i + 1));
+        let Some(p) = info else {
+            c.para(
+                [x + 22., 206., w - 44., 90.],
+                tr!("career.empty"),
+                15.,
+                SUB,
+                false,
+            );
+            if c.btn([x + 22., 502., w - 44., 42.], tr!("career.new"), true) {
+                fresh = Some(i);
+            }
+            continue;
+        };
+        c.crest(x + 62., 234., 36., p.manager);
+        c.txt(x + 114., 220., name(p.manager), 19., INK, LEFT, true);
+        let league = p
+            .divisions
+            .iter()
+            .position(|d| d.contains(&p.manager))
+            .unwrap_or(0);
         c.txt(
-            42.,
-            437. + i as f32 * 36.,
-            line,
-            15.,
-            if i == 3 { LIME } else { INK },
-            LEFT,
-            i == 3,
-        );
-    }
-    let w = c.w - 380.;
-    c.fill([360., 143., w, c.h - 165.], CARD, 12.);
-    if let Some(n) = c.group([378., 163., w - 36., 42.], &COUNTRIES, a.screen.nation) {
-        a.screen.nation = n;
-    }
-    c.txt(382., 241., "Erste Liga", 21., INK, LEFT, true);
-    c.txt(
-        c.w - 43.,
-        241.,
-        "Grün · für die erste Champions League qualifiziert",
-        14.,
-        LIME,
-        RIGHT,
-        false,
-    );
-    let col = (w - 50.) / 2.;
-    for i in 0..18 {
-        let id = a.screen.nation * 18 + i;
-        let x = 380. + (i % 2) as f32 * (col + 10.);
-        let y = 274. + (i / 2) as f32 * 51.;
-        let area = [x, y, col, 43.];
-        let saved = a.career_path(Some(id)).exists();
-        c.fill(area, if c.over(area) { EDGE } else { BAR }, 6.);
-        c.fill([x, y, 4., 43.], if i < 6 { LIME } else { EDGE }, 2.);
-        c.txt(x + 17., y + 22., name(id), 15., INK, LEFT, true);
-        c.txt(
-            x + col - 14.,
-            y + 22.,
-            if saved {
-                "Fortsetzen  ›"
-            } else {
-                "Starten  ›"
-            },
+            x + 114.,
+            247.,
+            crate::world::division_name(league),
             14.,
-            if saved { LIME } else { SUB },
-            RIGHT,
+            SUB,
+            LEFT,
             false,
         );
-        if c.hit(area) {
-            a.switch(Some(id));
-            return;
+        let titles = p
+            .chronicle
+            .iter()
+            .filter(|c| c.outcome == crate::world::Outcome::Champion)
+            .count();
+        for (k, (label, value)) in [
+            (tr!("career.season"), season(p.year)),
+            (tr!("career.seasons"), (p.chronicle.len() + 1).to_string()),
+            (tr!("career.titles"), titles.to_string()),
+            (
+                tr!("career.level"),
+                tr!(["level.relaxed", "level.normal", "level.demanding"][p.start.level as usize])
+                    .into(),
+            ),
+            (tr!("career.code"), crate::world::code(p.start.seed)),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let y = 304. + k as f32 * 33.;
+            c.txt(x + 22., y, label, 14., SUB, LEFT, false);
+            c.txt(x + w - 22., y, value, 15., INK, RIGHT, true);
         }
+        if here {
+            let state = match p.ended {
+                Some(score) => tr!("career.ended", n = score),
+                None => tr!("career.current").into(),
+            };
+            c.txt(x + w / 2., 480., state, 14., LIME, MID, true);
+        } else if c.btn([x + 22., 459., w - 44., 38.], tr!("career.open"), true) {
+            open = Some(i);
+        }
+        let sure = a.screen.overwrite == Some(i);
+        if c.btn(
+            [x + 22., 507., w - 44., 38.],
+            if sure {
+                tr!("career.overwrite")
+            } else {
+                tr!("career.replace")
+            },
+            false,
+        ) {
+            if sure {
+                fresh = Some(i);
+            } else {
+                a.screen.overwrite = Some(i);
+            }
+        }
+    }
+    c.fill([20., 579., c.w - 40., c.h - 599.], CARD, 12.);
+    c.txt(42., 610., tr!("career.about"), 17., INK, LEFT, true);
+    c.para(
+        [42., 634., c.w - 360., 100.],
+        tr!("career.about_text"),
+        14.,
+        SUB,
+        false,
+    );
+    use crate::preferences::Page;
+    let bx = c.w - 280.;
+    if c.btn([bx, 604., 236., 44.], tr!("farewell.hall"), false) {
+        a.menu(Page::Hall);
+    }
+    if !a.fresh && c.btn([bx, 660., 236., 44.], tr!("career.stop"), false) {
+        a.menu(Page::Farewell);
+    }
+    if let Some(slot) = open {
+        a.switch(slot);
+    } else if let Some(slot) = fresh {
+        a.switch(slot);
+        a.screen.overwrite = None;
+        a.menu(crate::preferences::Page::NewGame);
     }
 }
 pub fn europe(c: &Canvas, a: &mut AppState) {
     let g = &a.g;
-    let e = g.europe.as_ref().unwrap();
+    let e = &g.europe;
     let w = (c.w - 490.) / 2.;
     let rows = e.standings();
     for col in 0..2 {
@@ -106,10 +159,10 @@ pub fn europe(c: &Canvas, a: &mut AppState) {
         c.fill([x, 141., w, c.h - 164.], CARD, 10.);
         for (dx, label) in [
             (16., "#"),
-            (54., "LIGAPHASE"),
-            (w - 133., "SP"),
-            (w - 87., "+ / –"),
-            (w - 43., "PKT"),
+            (54., tr!("europe.table")),
+            (w - 133., tr!("europe.played")),
+            (w - 87., tr!("europe.difference")),
+            (w - 43., tr!("europe.points")),
         ] {
             c.label(x + dx, 172., label);
         }
@@ -145,9 +198,9 @@ pub fn europe(c: &Canvas, a: &mut AppState) {
             x + 18.,
             727.,
             if col == 0 {
-                "1–8    Direkt im Achtelfinale"
+                tr!("europe.direct")
             } else {
-                "9–24    Play-offs"
+                tr!("europe.playoffs")
             },
             14.,
             if col == 0 { LIME } else { BLUE },
@@ -198,20 +251,12 @@ pub fn europe(c: &Canvas, a: &mut AppState) {
         c.txt(
             x + 212.,
             678.,
-            format!("Sieger  ·  {}", name(e.winners[0])),
+            tr!("europe.winner", club = name(e.winners[0])),
             17.,
             LIME,
             MID,
             true,
         );
     }
-    c.txt(
-        x + 212.,
-        728.,
-        "* Sieger im Elfmeterschießen",
-        13.,
-        SUB,
-        MID,
-        false,
-    );
+    c.txt(x + 212., 728., tr!("europe.shootout"), 13., SUB, MID, false);
 }

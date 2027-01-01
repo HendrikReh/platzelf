@@ -3,10 +3,12 @@ set -eu
 cd "$(dirname "$0")"
 cargo build --locked --release
 app=dist/Platzelf.app
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/assets"
+rm -rf "$app/Contents/Resources/assets"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/assets/grounds"
 cp -f target/release/platzelf "$app/Contents/MacOS/Platzelf.new"
 mv -f "$app/Contents/MacOS/Platzelf.new" "$app/Contents/MacOS/Platzelf"
-cp -f assets/ground.png "$app/Contents/Resources/assets/"
+cp -Rf assets/stadium assets/portraits.png "$app/Contents/Resources/assets/"
+cp -f assets/grounds/*.jpg assets/grounds/*.png "$app/Contents/Resources/assets/grounds/"
 cp -f art/Platzelf.icns "$app/Contents/Resources/"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -18,7 +20,7 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>Platzelf.icns</string>
 <key>CFBundleVersion</key><string>1</string>
-<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleShortVersionString</key><string>0.2.0</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST

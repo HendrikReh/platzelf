@@ -1,7 +1,9 @@
 //! Weekly preparation is booked after a match and completed when the calendar advances.
 use crate::{
+    grounds::{Facility, Grounds},
     model::{Game, Team},
     pitch::{Match, Stat},
+    text::dec,
 };
 use serde::{Deserialize, Serialize};
 
@@ -28,36 +30,36 @@ pub const DRILLS: [Drill; 12] = [
 ];
 impl Drill {
     pub fn name(self) -> &'static str {
-        match self {
-            Recovery => "Erholung",
-            Technique => "Technik",
-            Endurance => "Ausdauer",
-            Finishing => "Abschluss",
-            Defence => "Abwehr",
-            Passing => "Passspiel",
-            Sprint => "Sprints",
-            Strength => "Kraft",
-            WeakFoot => "Schw. Fuß",
-            Transition => "Umschalten",
-            Keeper => "Torwart",
-            SetPieces => "Standards",
-        }
+        tr!([
+            "drill.recovery",
+            "drill.technique",
+            "drill.endurance",
+            "drill.finishing",
+            "drill.defence",
+            "drill.passing",
+            "drill.sprint",
+            "drill.strength",
+            "drill.weak_foot",
+            "drill.transition",
+            "drill.keeper",
+            "drill.set_pieces",
+        ][self as usize])
     }
     pub fn exercise(self) -> &'static str {
-        match self {
-            Recovery => "Lockeres Auslaufen · mehr Erholung",
-            Technique => "Ballannahme und Laufwege",
-            Endurance => "Intervallläufe · weniger Ermüdung im Spiel",
-            Finishing => "Abschluss aus dem Spiel und Kopfball",
-            Defence => "Vier gegen drei · Schüsse unter Druck setzen",
-            Passing => "4 gegen 4 + 2 · unter Druck lösen",
-            Sprint => "Antritt und wiederholte Sprints",
-            Strength => "Kraft und Sprünge · Luftduelle",
-            WeakFoot => "Ballmitnahme mit dem schwächeren Fuß",
-            Transition => "6 gegen 6 · Tiefenläufe und Flanken",
-            Keeper => "Paraden, hohe Bälle und Spieleröffnung",
-            SetPieces => "Ruhende Bälle und Einwürfe",
-        }
+        tr!([
+            "exercise.recovery",
+            "exercise.technique",
+            "exercise.endurance",
+            "exercise.finishing",
+            "exercise.defence",
+            "exercise.passing",
+            "exercise.sprint",
+            "exercise.strength",
+            "exercise.weak_foot",
+            "exercise.transition",
+            "exercise.keeper",
+            "exercise.set_pieces",
+        ][self as usize])
     }
     fn cost(self) -> f32 {
         match self {
@@ -71,7 +73,6 @@ impl Drill {
 }
 
 #[derive(Clone, Default, Serialize, Deserialize)]
-#[serde(default)]
 pub struct Development {
     pub residual: f32,
     pub sharpness: f32,
@@ -89,7 +90,6 @@ pub struct BlockLoad {
     pub peak_set: f32,
 }
 #[derive(Clone, Copy, Serialize, Deserialize)]
-#[serde(default)]
 pub struct Plan {
     pub duration: [usize; 2],
     pub intensity: [usize; 2],
@@ -114,25 +114,8 @@ pub fn dates(days: usize) -> [usize; 2] {
     }
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(try_from = "SavedWeek")]
 pub struct Week(pub [Drill; 2]);
 
-#[derive(Deserialize)]
-#[serde(untagged)]
-enum SavedWeek {
-    Old(usize),
-    Sessions([Drill; 2]),
-}
-impl TryFrom<SavedWeek> for Week {
-    type Error = &'static str;
-    fn try_from(value: SavedWeek) -> Result<Self, Self::Error> {
-        match value {
-            SavedWeek::Old(i) if i < 3 => Ok(Self([DRILLS[i]; 2])),
-            SavedWeek::Old(_) => Err("Unbekanntes Training"),
-            SavedWeek::Sessions(s) => Ok(Self(s)),
-        }
-    }
-}
 impl Week {
     pub fn title(self) -> String {
         format!("{}  +  {}", self.0[0].name(), self.0[1].name())
@@ -156,7 +139,11 @@ impl Team {
     pub fn attends(&self, id: usize, session: usize) -> bool {
         self.pro
             || (self.blocks * 7 + id * 5 + session * 11 + self.players[id].name.len()) % 23
-                >= if self.lights { 1 } else { 3 }
+                >= if self.grounds.level(Facility::Training) > 0 {
+                    1
+                } else {
+                    3
+                }
     }
     pub fn assignment(&self, id: usize, chosen: Drill, st: &Stat, days: usize) -> Drill {
         let player = &self.players[id];
@@ -169,7 +156,7 @@ impl Team {
         if st.fit < 61. || (days <= 4 && st.seconds > 3900 && chosen.cost() > 5.) {
             return Recovery;
         }
-        if player.role == "TW" {
+        if player.role == crate::model::Role::Keeper {
             return if chosen == Recovery && st.seconds >= 1200 {
                 Recovery
             } else {
@@ -181,17 +168,39 @@ impl Team {
         }
         chosen
     }
-    pub fn train(&mut self, plan: Week, stats: &[Stat], days: usize, travel: bool) {
+    pub fn train(
+        &mut self,
+        plan: Week,
+        stats: &[Stat],
+        days: usize,
+        travel: bool,
+        rng: &mut crate::model::Rng,
+    ) {
         self.training = plan;
         let settings = self.plan_settings;
         let dates = dates(days);
+        let coaching = Grounds::coaching(self.grounds.level(Facility::Training))
+            * if self.has(crate::stories::Post::Coach) {
+                1.08
+            } else {
+                1.
+            };
+        let care = Grounds::care(self.grounds.level(Facility::Medical));
         let mut rehearsed = false;
         for (i, stat) in stats.iter().enumerate() {
             let drills: [Option<Drill>; 2] = std::array::from_fn(|j| {
-                self.attends(i, j)
+                (self.attends(i, j) && self.players[i].injury.is_none())
                     .then(|| self.assignment(i, plan.0[j], stat, days))
             });
             let player = &mut self.players[i];
+            let minutes = stat.seconds as f32 / 60.;
+            let room = player.room();
+            let injured = player.injury.is_some();
+            let risk = player.strain_risk(minutes) * care;
+            player.live_week(minutes, days);
+            if !injured && rng.unit() < risk {
+                player.injury = Some(crate::life::Injury::draw(rng).treated(care));
+            }
             let dev = &mut player.dev;
             dev.recent = drills;
             dev.attended = 0;
@@ -225,7 +234,7 @@ impl Team {
                         space,
                         drill,
                     };
-                    let work = session.estimate(&player.role, &player.profile);
+                    let work = session.estimate(player.role, &player.profile);
                     let quality = (1. - (short + dev.residual) * 0.012).clamp(0.25, 1.);
                     let internal = (work.srpe * (2. - quality)).min(session.minutes * 10.);
                     let strain = 0.5 * drill.cost() * intensity * duration
@@ -236,13 +245,9 @@ impl Team {
                         * match drill {
                             Sprint => work.sprint_dose,
                             Endurance => duration * intensity,
-                            _ => {
-                                duration.sqrt()
-                                    * intensity.min(1.1)
-                                    * if self.coach { 1.18 } else { 1. }
-                            }
+                            _ => duration.sqrt() * intensity.min(1.1) * coaching,
                         };
-                    player.profile.develop(drill, dose, space, self.pro);
+                    player.profile.develop(drill, dose * room, space, self.pro);
                     block.srpe += internal;
                     block.meters += work.meters;
                     block.fast += work.fast;
@@ -270,13 +275,9 @@ impl Team {
 }
 #[derive(Clone, Serialize, Deserialize)]
 pub struct Report {
-    #[serde(default)]
     pub people: Vec<crate::analysis::Performance>,
-    #[serde(default)]
     pub tactic: usize,
-    #[serde(default)]
     pub days: usize,
-    #[serde(default)]
     pub europe: bool,
     pub round: usize,
     pub opponent: usize,
@@ -391,55 +392,48 @@ pub fn recommend(reports: &[Report]) -> Option<Advice> {
     let fatigue = recent.iter().map(|r| r.load).sum::<f32>() / n;
     let mut choices = vec![];
     if days <= 4 || last.tired >= 3 {
-        choices.push((
-            Recovery,
-            format!("{} Tage Pause · {} unter 65 % Fitness", days, last.tired),
-        ));
+        choices.push((Recovery, tr!("advice.rest", days = days, n = last.tired)));
     }
     if received >= 20 && lost * 100 > received * 32 {
         choices.push((
             Passing,
-            format!("{lost}/{received} Verluste unter Druck · enges Feld"),
+            tr!("advice.passing", lost = lost, received = received),
         ));
     }
     if conceded > 1.65 {
-        choices.push((Defence, format!("Ø {conceded:.2} xG gegen uns")));
+        choices.push((Defence, tr!("advice.defence", xg = dec(conceded, 2))));
     }
     if n >= 3. && shots >= 30 && xg - goals as f32 > 1.5 * xg.sqrt() {
         choices.push((
             Finishing,
-            format!("{goals} Tore aus {shots} Schüssen · {xg:.1} xG"),
+            tr!(
+                "advice.finishing",
+                goals = goals,
+                shots = shots,
+                xg = dec(xg, 1)
+            ),
         ));
     }
     if received >= 20 && exits * 100 < received * 18 {
         choices.push((
             Transition,
-            format!("{exits}/{received} vorwärts gelöst · großes Feld"),
+            tr!("advice.transition", exits = exits, received = received),
         ));
     }
     if xg / n < 1.2 {
-        choices.push((
-            Technique,
-            format!("Ø {:.2} eigene xG · Laufwege üben", xg / n),
-        ));
+        choices.push((Technique, tr!("advice.technique", xg = dec(xg / n, 2))));
     }
     if fatigue > 28. && days > 4 && last.tired < 3 {
-        choices.push((
-            Endurance,
-            format!("Ø {fatigue:.1} Fitnesspunkte Verlust / 90 Min."),
-        ));
+        choices.push((Endurance, tr!("advice.endurance", n = dec(fatigue, 1))));
     }
     for (i, d) in last.prepared.0.into_iter().enumerate() {
         if days <= 4 && d.cost() > 5. {
             continue;
         }
-        choices.push((
-            d,
-            format!("Einheit {} beibehalten · kein klarer Trend", i + 1),
-        ));
+        choices.push((d, tr!("advice.keep", n = i + 1)));
     }
-    choices.push((Technique, "Ballannahme und Laufwege festigen".into()));
-    choices.push((WeakFoot, "Beidfüßigkeit erhalten".into()));
+    choices.push((Technique, tr!("advice.touch").into()));
+    choices.push((WeakFoot, tr!("advice.weak_foot").into()));
     let mut iter = choices.into_iter();
     let (a, first) = iter.next().unwrap();
     let (b, second) = iter.find(|(d, _)| *d != a).unwrap();
@@ -451,21 +445,27 @@ pub fn recommend(reports: &[Report]) -> Option<Advice> {
 }
 impl Game {
     pub fn week(&self) -> Week {
-        self.planned.unwrap_or(self.teams[self.manager].training)
+        self.planned.unwrap_or_else(|| {
+            if self.assist {
+                self.proposal()
+            } else {
+                self.club().training
+            }
+        })
     }
     pub fn add_report(&mut self) {
         if self.live.time != 5400
             || self
                 .reports
                 .last()
-                .is_some_and(|r| r.round == self.round_id())
+                .is_some_and(|r| r.round == self.slot_id())
         {
             return;
         }
         let mut report = Report::new(
             &self.live,
             self.side(),
-            self.round_id(),
+            self.slot_id(),
             self.teams[self.manager].training,
         );
         report.days = self.gap(self.manager);
@@ -475,6 +475,7 @@ impl Game {
             .iter_mut()
             .zip(&self.teams[self.manager].players)
         {
+            rec.id = p.id;
             rec.skill = p.overall();
         }
         self.reports.push(report);

@@ -2,38 +2,38 @@ use super::*;
 use crate::{restarts::EVENTS, training::Drill};
 
 const KEYS: [&str; 32] = [
-    "Dribbling",
-    "Tackling",
-    "Passspiel",
-    "Linker Fuß",
-    "Rechter Fuß",
-    "Fitness",
-    "Sprint",
-    "Ausdauer",
-    "Größe",
-    "Gewicht",
-    "Kopfball",
-    "Freistoß",
-    "Elfmeter",
-    "Ecke",
-    "Einwurf",
-    "Erster Kontakt",
-    "Abschluss",
-    "Flanken",
-    "Entscheidung",
-    "Übersicht",
-    "Antritt",
-    "Agilität",
-    "Sprintwiederholung",
-    "Kraft",
-    "Sprungkraft",
-    "Antizipation",
-    "Stellungsspiel",
-    "Ruhe am Ball",
-    "Reflexe",
-    "Fangsicherheit",
-    "Strafraum",
-    "Eröffnung",
+    "attr.dribbling",
+    "attr.tackling",
+    "attr.passing",
+    "attr.left_foot",
+    "attr.right_foot",
+    "attr.fitness",
+    "attr.sprint",
+    "attr.endurance",
+    "attr.height",
+    "attr.weight",
+    "attr.heading",
+    "attr.free_kick",
+    "attr.penalty",
+    "attr.corner",
+    "attr.throw_in",
+    "attr.touch",
+    "attr.finishing",
+    "attr.crossing",
+    "attr.decision",
+    "attr.awareness",
+    "attr.acceleration",
+    "attr.agility",
+    "attr.repeat",
+    "attr.strength",
+    "attr.jump",
+    "attr.anticipation",
+    "attr.positioning",
+    "attr.composure",
+    "attr.reflex",
+    "attr.handling",
+    "attr.command",
+    "attr.distribution",
 ];
 
 fn values(p: &Player, fit: f32) -> [f32; 32] {
@@ -73,12 +73,13 @@ fn values(p: &Player, fit: f32) -> [f32; 32] {
         s.distribution,
     ]
 }
-fn unit(key: usize) -> &'static str {
+fn unit(key: usize, value: f32) -> String {
+    let n = value.round();
     match key {
-        5 => " %",
-        8 => " cm",
-        9 => " kg",
-        _ => "",
+        5 => percent(n),
+        8 => tr!("unit.cm", n = n),
+        9 => tr!("unit.kg", n = n),
+        _ => n.to_string(),
     }
 }
 fn drill(key: usize) -> Option<Drill> {
@@ -105,8 +106,13 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
     let t = &g.teams[m.ids[s]];
     let color = KIT[s];
     if let Some(i) = c.group(
-        [385., 83., 339., 42.],
-        &["Basis", "Leistung", "Belastung"],
+        [375., 83., 353., 42.],
+        &all([
+            "profile.basic",
+            "profile.performance",
+            "profile.load",
+            "profile.person",
+        ]),
         sc.detail,
     ) {
         sc.detail = i;
@@ -128,11 +134,11 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
         .filter(|(side, _)| *side == s)
         .map_or(list[0], |(_, p)| p);
     c.fill([20., 141., 318., c.h - 161.], CARD, 12.);
-    c.label(39., 166., "KADER");
+    c.label(39., 166., tr!("profile.squad"));
     c.txt(
         319.,
         166.,
-        format!("{}  ↓", KEYS[rank]),
+        format!("{}  ↓", tr!(KEYS[rank])),
         14.,
         color,
         RIGHT,
@@ -153,26 +159,18 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
         c.txt(
             48.,
             y,
-            i + 1,
+            pl.shirt,
             13.,
             if m.line[s].contains(&i) { color } else { SUB },
             MID,
             true,
         );
-        c.txt(
-            71.,
-            y,
-            format!("{} {}", pl.first, pl.name),
-            14.,
-            INK,
-            LEFT,
-            picked == i,
-        );
-        c.txt(218., y, &pl.role, 12., SUB, LEFT, true);
+        c.txt(71., y, pl.short_name(), 14., INK, LEFT, picked == i);
+        c.txt(218., y, pl.role.short(), 12., SUB, LEFT, true);
         c.txt(
             318.,
             y,
-            format!("{:.0}{}", field[i][rank], unit(rank)),
+            unit(rank, field[i][rank]),
             14.,
             if picked == i { color } else { INK },
             RIGHT,
@@ -185,55 +183,43 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
     let x = 356.;
     let w = c.w - x - 20.;
     c.fill([x, 141., w, 106.], CARD, 12.);
-    let sx = x + 51.;
-    c.poly(
-        &[
-            (sx - 19., 165.),
-            (sx + 19., 165.),
-            (sx + 19., 222.),
-            (sx - 19., 222.),
-        ],
-        color,
+    c.fill([x + 10., 151., 86., 86.], BAR, 9.);
+    let shirt = crest::colors(m.ids[s])[0];
+    c.face(
+        [x + 10., 151., 86., 86.],
+        player.face,
+        player.nation,
+        player.age,
+        Outfit::Player(shirt),
     );
-    for d in [-1., 1.] {
-        c.poly(
-            &[
-                (sx + d * 15., 165.),
-                (sx + d * 33., 177.),
-                (sx + d * 27., 192.),
-                (sx + d * 15., 188.),
-            ],
-            color,
-        );
-    }
-    c.dot(sx, 163., 8., CARD);
-    c.txt(sx, 195., picked + 1, 20., BG, MID, true);
     c.txt(
-        x + 102.,
+        x + 112.,
         178.,
-        format!("{} {}", player.first, player.name),
+        format!("#{}  {}", player.shirt, player.full_name()),
         24.,
         INK,
         LEFT,
         true,
     );
     let status = if stat.sent {
-        "Platzverweis".into()
+        tr!("profile.sent_off").into()
     } else if let Some(slot) = m.line[s].iter().position(|&i| i == picked) {
-        format!(
-            "{} · Stärke {:.0}",
-            ROLES[t.shape][slot],
-            player.rating_at(t.shape, slot, stat.fit)
+        tr!(
+            "profile.rating",
+            role = ROLES[t.shape][slot].short(),
+            n = player.rating_at(t.shape, slot, stat.fit).round()
         )
     } else if stat.seconds > 0 {
-        "Ausgewechselt".into()
+        tr!("profile.replaced").into()
+    } else if let Some(injury) = player.injury {
+        tr!("week.injured", what = injury.name(), n = injury.weeks)
     } else if player.ban > 0 {
-        "Gesperrt".into()
+        tr!("profile.banned").into()
     } else {
-        "Bank".into()
+        tr!("profile.bench").into()
     };
     c.txt(
-        x + 102.,
+        x + 112.,
         210.,
         format!("{}    /    {}", c.club(m.ids[s]), status),
         14.,
@@ -242,9 +228,23 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
         false,
     );
     for (i, (key, val)) in [
-        ("GRÖSSE", format!("{} cm", player.profile.height)),
-        ("GEWICHT", format!("{} kg", player.profile.weight)),
-        ("FUSS", if player.left { "Links" } else { "Rechts" }.into()),
+        (
+            tr!("profile.height"),
+            tr!("unit.cm", n = player.profile.height),
+        ),
+        (
+            tr!("profile.weight"),
+            tr!("unit.kg", n = player.profile.weight),
+        ),
+        (
+            tr!("profile.foot"),
+            if player.left {
+                tr!("profile.left")
+            } else {
+                tr!("profile.right")
+            }
+            .into(),
+        ),
     ]
     .iter()
     .enumerate()
@@ -253,71 +253,93 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
         c.label(left, 179., key);
         c.txt(left, 207., val, 18., INK, LEFT, true);
     }
+    if sc.detail == 3 {
+        person(c, g, m.ids[s], player, [x, 263., w, c.h - 283.]);
+        return;
+    }
     c.fill([x, 263., w, 339.], CARD, 12.);
     let width = (w - 32.) / 3.;
     if sc.detail == 2 {
         let mv = &stat.motion;
         let dev = &player.dev;
-        let meters = |m: f32| format!("{m:.0} m");
-        let sprint = |m: f32| format!("{:.2} s", player.profile.sprint_time(m, stat.fit));
+        let meters = |m: f32| tr!("unit.metres", n = m.round());
+        let sprint = |m: f32| {
+            tr!(
+                "unit.seconds",
+                n = dec(player.profile.sprint_time(m, stat.fit), 2)
+            )
+        };
         for (i, (key, val)) in [
             (
-                "Einsatz / ab 19,8 km/h",
-                format!("{} min · {:.0} m", stat.seconds / 60, mv.fast_m),
+                tr!("profile.played"),
+                tr!(
+                    "profile.played_value",
+                    n = stat.seconds / 60,
+                    m = meters(mv.fast_m)
+                ),
             ),
-            ("Laufdistanz", meters(stat.meters)),
-            ("Höchsttempo", format!("{:.1} km/h", mv.peak * 3.6)),
+            (tr!("profile.distance"), meters(stat.meters)),
             (
-                "Sprints ab 25,2 km/h",
-                format!("{} · {:.0} m", mv.sprints, mv.sprint_m),
+                tr!("profile.top_speed"),
+                tr!("unit.kmh", n = dec(mv.peak * 3.6, 1)),
             ),
             (
-                "Antritte / Bremsungen",
+                tr!("profile.sprints"),
+                format!("{} · {}", mv.sprints, meters(mv.sprint_m)),
+            ),
+            (
+                tr!("profile.bursts"),
                 format!("{} / {}", mv.starts, mv.stops),
             ),
-            ("Fitness", format!("{:.0} → {:.0} %", stat.start, stat.fit)),
-            ("Restmüdigkeit vor Anpfiff", format!("{:.1}", dev.residual)),
-            ("20 m · aktuell (Modell)", sprint(20.)),
             (
-                "30–15 IFT (Modell)",
-                format!("{:.1} km/h", player.profile.intermittent_speed()),
+                tr!("profile.fitness"),
+                format!("{:.0} → {}", stat.start, percent(stat.fit.round())),
             ),
-            ("Spielpraxis", format!("{:.0} %", dev.sharpness)),
-            ("Laufwege", format!("{:.0} %", dev.familiarity)),
-            ("Letztes Training", format!("{} von 2", dev.attended)),
+            (tr!("profile.residual"), dec(dev.residual, 1)),
+            (tr!("profile.sprint20"), sprint(20.)),
             (
-                "Trainingsdistanz",
+                tr!("profile.ift"),
+                tr!("unit.kmh", n = dec(player.profile.intermittent_speed(), 1)),
+            ),
+            (tr!("profile.sharpness"), percent(dev.sharpness.round())),
+            (tr!("profile.runs"), percent(dev.familiarity.round())),
+            (
+                tr!("profile.last_training"),
+                tr!("profile.attended", n = dev.attended),
+            ),
+            (
+                tr!("profile.training_distance"),
                 dev.block.map_or_else(|| "–".into(), |b| meters(b.meters)),
             ),
             (
                 if t.pro {
-                    "Training > 19 km/h"
+                    tr!("profile.fast_pro")
                 } else {
-                    "Training ab 19,8 km/h"
+                    tr!("profile.fast")
                 },
                 dev.block.map_or_else(|| "–".into(), |b| meters(b.fast)),
             ),
             (
-                "Training · sRPE",
+                tr!("profile.effort"),
                 dev.block
-                    .map_or_else(|| "–".into(), |b| format!("{:.0} AU", b.srpe)),
+                    .map_or_else(|| "–".into(), |b| tr!("unit.load", n = b.srpe.round())),
             ),
             if t.pro {
                 (
-                    "Sprintblock · 5 min",
+                    tr!("profile.sprint_block"),
                     dev.block
                         .filter(|b| b.peak_set > 0.)
                         .map_or_else(|| "–".into(), |b| meters(b.peak_set)),
                 )
             } else {
-                ("30 m · aktuell (Modell)", sprint(30.))
+                (tr!("profile.sprint30"), sprint(30.))
             },
             (
-                "Strafraumkontrolle",
+                tr!("profile.command"),
                 format!("{:.0}", player.profile.command),
             ),
             (
-                "Spieleröffnung",
+                tr!("profile.distribution"),
                 format!("{:.0}", player.profile.distribution),
             ),
         ]
@@ -332,9 +354,17 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
         }
     } else {
         let labels = if sc.detail == 0 {
-            ["TECHNIK", "KÖRPER", "KOPFBALL & STANDARDS"]
+            [
+                tr!("profile.head_technique"),
+                tr!("profile.head_body"),
+                tr!("profile.head_set"),
+            ]
         } else {
-            ["AM BALL", "ATHLETIK", "SPIELLESEN & TORWART"]
+            [
+                tr!("profile.head_ball"),
+                tr!("profile.head_athletic"),
+                tr!("profile.head_reading"),
+            ]
         };
         for (j, title) in labels.iter().enumerate() {
             let left = x + 16. + j as f32 * width;
@@ -352,11 +382,11 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
                 }
                 let v = field[picked][i];
                 let avg = field.iter().map(|p| p[i]).sum::<f32>() / field.len() as f32;
-                c.txt(left + 10., y + 4., KEYS[i], 14., INK, LEFT, false);
+                c.txt(left + 10., y + 4., tr!(KEYS[i]), 14., INK, LEFT, false);
                 c.txt(
                     left + width - 17.,
                     y + 4.,
-                    format!("{v:.0}{}", unit(i)),
+                    unit(i, v),
                     14.,
                     color,
                     RIGHT,
@@ -379,32 +409,32 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
             }
         }
         c.line(x + 28., 551., x + 28., 564., INK, 2.);
-        c.txt(
-            x + 39.,
-            558.,
-            "Kaderschnitt     ·     Attribut anklicken, um den Kader zu sortieren.",
-            13.,
-            SUB,
-            LEFT,
-            false,
-        );
-        let tip = drill(rank).map_or("Körpermaße bleiben konstant.".into(), |d| {
-            format!(
-                "Training für {}    ·    {}    /    {}",
-                KEYS[rank],
-                d.name(),
-                d.exercise()
+        c.txt(x + 39., 558., tr!("profile.average"), 13., SUB, LEFT, false);
+        let tip = drill(rank).map_or(tr!("profile.fixed").into(), |d| {
+            tr!(
+                "profile.tip",
+                what = tr!(KEYS[rank]),
+                drill = d.name(),
+                exercise = d.exercise()
             )
         });
         c.txt(x + 26., 582., tip, 13., color, LEFT, true);
     }
     let by = 618.;
     c.fill([x, by, w, c.h - by - 20.], CARD, 12.);
-    c.txt(x + 22., by + 26., "Standards", 17., INK, LEFT, true);
+    c.txt(
+        x + 22.,
+        by + 26.,
+        tr!("profile.specialists"),
+        17.,
+        INK,
+        LEFT,
+        true,
+    );
     c.txt(
         x + w - 22.,
         by + 26.,
-        "Automatische Auswahl aus der aktuellen Elf",
+        tr!("profile.specialists_hint"),
         13.,
         SUB,
         RIGHT,
@@ -419,7 +449,7 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
         c.txt(
             left,
             by + 90.,
-            format!("#{}  {}", id + 1, p.name),
+            format!("#{}  {}", p.shirt, p.name),
             16.,
             if id == picked { color } else { INK },
             LEFT,
@@ -428,11 +458,115 @@ pub fn show(c: &Canvas, sc: &mut Screen, g: &Game) {
         c.txt(
             left,
             by + 112.,
-            format!("Wert {:.0}", kind.rating(&p.profile)),
+            tr!("profile.value", n = kind.rating(&p.profile).round()),
             13.,
             SUB,
             LEFT,
             false,
         );
+    }
+}
+
+/// Age, character, outlook, contract and the career so far.
+fn person(c: &Canvas, g: &Game, club: usize, p: &Player, [x, y, w, h]: Box2) {
+    let left = w * 0.47;
+    c.fill([x, y, left, h], CARD, 12.);
+    let lx = x + 22.;
+    let rows = [
+        (tr!("profile.age"), p.age.to_string()),
+        (
+            tr!("profile.nation"),
+            tr!(crate::europe::COUNTRIES[p.nation]).to_string(),
+        ),
+        (tr!("market.col_outlook"), p.outlook()),
+        (
+            tr!("market.col_morale"),
+            super::week::mood(p.morale).to_string(),
+        ),
+        (
+            tr!("market.wage"),
+            tr!("unit.per_week", sum = money(p.wage.into())),
+        ),
+        (tr!("market.years"), p.until.to_string()),
+        (
+            tr!("profile.since"),
+            if p.homegrown && p.seasons.iter().all(|s| s.club == club) {
+                tr!("profile.homegrown").to_string()
+            } else {
+                p.seasons
+                    .iter()
+                    .rev()
+                    .take_while(|s| s.club == club)
+                    .last()
+                    .map_or(g.year, |s| s.year)
+                    .to_string()
+            },
+        ),
+    ];
+    for (i, (key, value)) in rows.into_iter().enumerate() {
+        let row = y + 30. + i as f32 * 33.;
+        c.txt(lx, row, key, 14., SUB, LEFT, false);
+        c.txt(x + left - 22., row, value, 15., INK, RIGHT, true);
+        c.line(lx, row + 16., x + left - 22., row + 16., EDGE, 1.);
+    }
+    let mut top = y + 30. + 7. * 33. + 12.;
+    c.label(lx, top, tr!("profile.character"));
+    top += 20.;
+    for t in &p.traits {
+        c.txt(lx, top + 8., t.name(), 16., LIME, LEFT, true);
+        top += 20.;
+        top += c.para([lx, top, left - 44., 40.], t.effect(), 14., SUB, false) + 12.;
+    }
+    let rx = x + left + 12.;
+    let rw = w - left - 12.;
+    c.fill([rx, y, rw, h], CARD, 12.);
+    c.txt(
+        rx + 22.,
+        y + 28.,
+        tr!("profile.career"),
+        17.,
+        INK,
+        LEFT,
+        true,
+    );
+    let cols = [
+        rx + 22.,
+        rx + 92.,
+        rx + rw - 136.,
+        rx + rw - 88.,
+        rx + rw - 22.,
+    ];
+    for (i, label) in [
+        tr!("history.season"),
+        tr!("league.club"),
+        tr!("league.played"),
+        tr!("league.goals"),
+        tr!("profile.grade"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let align = if i < 2 { LEFT } else { RIGHT };
+        c.txt(cols[i], y + 60., label, 12., SUB, align, true);
+    }
+    let now = (g.year, club, p.games, p.goals, p.overall());
+    let past = p
+        .seasons
+        .iter()
+        .rev()
+        .map(|s| (s.year, s.club, s.games, s.goals, s.rating));
+    let rows = ((h - 84.) / 27.) as usize;
+    for (i, (year, id, games, goals, rating)) in
+        std::iter::once(now).chain(past).take(rows).enumerate()
+    {
+        let row = y + 88. + i as f32 * 27.;
+        if i % 2 == 0 {
+            c.fill([rx + 10., row - 13., rw - 20., 26.], BAR, 4.);
+        }
+        c.txt(cols[0], row, season(year), 13., SUB, LEFT, false);
+        c.txt(cols[1], row, c.club(id), 13., INK, LEFT, i == 0);
+        c.txt(cols[2], row, games, 13., INK, RIGHT, false);
+        c.txt(cols[3], row, goals, 13., INK, RIGHT, false);
+        c.txt(cols[4], row, rating.round(), 13., LIME, RIGHT, true);
     }
 }

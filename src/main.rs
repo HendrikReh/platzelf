@@ -1,19 +1,37 @@
+#[macro_use]
+mod text;
+
 mod analysis;
+mod board;
 #[cfg(test)]
 mod calibration;
+mod chronicle;
+mod club;
+mod cup;
 mod europe;
+mod grounds;
+mod legacy;
+mod life;
+#[cfg(test)]
+mod longrun;
+mod market;
 mod model;
 mod movement;
 mod pitch;
 mod preferences;
+mod preview;
 mod profile;
 mod restarts;
+mod rivals;
 mod sound;
+mod stories;
 #[cfg(test)]
 mod tests;
 mod training;
 mod ui;
+mod week;
 mod workload;
+mod world;
 
 use bevy::{
     prelude::*,
@@ -34,83 +52,130 @@ struct AppState {
     fraction: f32,
     old: [[Point; 11]; 2],
     old_ball: Point,
-    ground: Handle<Image>,
+    faces: Handle<Image>,
+    /// Every picture on the screen has been loaded.
+    ready: bool,
     path: PathBuf,
     base: PathBuf,
     error: String,
     locked: bool,
+    /// No career has been started in this slot yet.
+    fresh: bool,
+    /// Finished careers of this player.
+    hall: Vec<legacy::Plaque>,
     dirty: bool,
     elapsed: f32,
 }
+/// Independent careers a player can keep side by side.
+const SLOTS: usize = 3;
 impl AppState {
     fn new(path: PathBuf) -> Self {
         let loaded = match fs::read(&path) {
-            Ok(bytes) => serde_json::from_slice::<Game>(&bytes).map_err(|e| e.to_string()),
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Game::new()),
+            Ok(bytes) => serde_json::from_slice::<Game>(&bytes)
+                .map(Some)
+                .map_err(|e| e.to_string()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
             Err(e) => Err(e.to_string()),
         };
-        let (mut g, error) = match loaded {
-            Ok(g) => (g, String::new()),
-            Err(e) => (Game::new(), format!("Spielstand geschützt · {}", e)),
+        let fresh = matches!(loaded, Ok(None));
+        let (g, error) = match loaded {
+            Ok(g) => (g.unwrap_or_else(Game::new), String::new()),
+            Err(e) => (Game::new(), tr!("error.save_protected", e = e)),
         };
-        // A pre-upgrade save may already have settled this round and applied training.
-        g.init_profiles();
-        g.add_report();
+        let mut state = Self::with(g, path);
+        state.fresh = fresh;
+        state.locked = !error.is_empty();
+        state.error = error;
+        state
+    }
+    fn with(g: Game, path: PathBuf) -> Self {
         Self {
             desktop: default(),
             screen: ui::Screen::new(&g),
             old: g.live.pos,
             old_ball: g.live.ball,
             g,
-            locked: !error.is_empty(),
-            error,
+            fresh: false,
+            hall: vec![],
+            locked: false,
+            error: String::new(),
             base: path.clone(),
             path,
             fraction: 0.,
             running: false,
-            ground: default(),
+            faces: default(),
+            ready: false,
             dirty: false,
             elapsed: 0.,
         }
     }
-    fn career_path(&self, choice: Option<usize>) -> PathBuf {
-        choice.map_or_else(
-            || self.base.clone(),
-            |i| self.base.with_extension(format!("pro-{i}.json")),
-        )
+    fn slot_path(&self, slot: usize) -> PathBuf {
+        if slot == 0 {
+            return self.base.clone();
+        }
+        let name = self.base.file_stem().unwrap_or_default().to_string_lossy();
+        self.base
+            .with_file_name(format!("{name}-{}.json", slot + 1))
     }
-    fn switch(&mut self, choice: Option<usize>) {
-        let path = self.career_path(choice);
-        if path == self.path {
-            self.screen.page = 0;
-            return;
-        }
-        self.save();
-        if self.dirty || self.locked {
-            return;
-        }
-        let mut next = Self::new(path);
-        if next.locked {
-            self.error = next.error.clone();
-            return;
-        }
-        if let Some(id) = choice
-            && next.g.europe.is_none()
-        {
-            if next.path.exists() {
-                self.error = "Unerwarteter Spielstand · Datei geschützt".into();
+    fn slot(&self) -> usize {
+        (0..SLOTS)
+            .find(|&i| self.slot_path(i) == self.path)
+            .unwrap_or(0)
+    }
+    /// Open another career. An empty slot leads to the page for a new one.
+    fn switch(&mut self, slot: usize) {
+        use preferences::Page;
+        if slot != self.slot() {
+            self.save();
+            if self.dirty && !self.locked {
                 return;
             }
-            next.g = Game::professional(id / 18, id % 18);
-            next.screen = ui::Screen::new(&next.g);
-            next.old = next.g.live.pos;
-            next.old_ball = next.g.live.ball;
-            next.dirty = true;
+            let next = Self::new(self.slot_path(slot));
+            if next.locked {
+                self.error = next.error.clone();
+                return;
+            }
+            self.adopt(next, slot);
         }
-        next.ground = self.ground.clone();
+        self.screen.page = ui::tab::WEEK;
+        self.desktop.page = if self.fresh {
+            Page::NewGame
+        } else {
+            Page::Play
+        };
+    }
+    /// Start a new career in the current slot.
+    fn begin(&mut self, start: world::Start) {
+        let slot = self.slot();
+        self.adopt(Self::with(Game::create(start), self.path.clone()), slot);
+        self.dirty = true;
+        self.desktop.page = preferences::Page::Play;
+        self.save();
+    }
+    /// End the career and add it to the hall of fame.
+    fn retire(&mut self) {
+        if self.g.ended.is_some() {
+            return;
+        }
+        self.running = false;
+        self.hall.push(self.g.retire());
+        self.hall.sort_by_key(|p| std::cmp::Reverse(p.score));
+        if !self.locked
+            && let Err(e) = legacy::write(&self.base, &self.hall)
+        {
+            self.error = tr!("error.save_failed", e = e);
+        }
+        self.dirty = true;
+        self.save();
+    }
+    fn adopt(&mut self, mut next: Self, slot: usize) {
+        next.hall = std::mem::take(&mut self.hall);
+        next.faces = self.faces.clone();
         next.base = self.base.clone();
         next.desktop = std::mem::take(&mut self.desktop);
-        next.desktop.prefs.career = choice;
+        next.desktop.prefs.slot = slot;
+        // The replaced career is saved already.
+        self.dirty = false;
         next.remember();
         *self = next;
     }
@@ -129,7 +194,7 @@ impl AppState {
                 self.error.clear();
                 self.dirty = false;
             }
-            Err(e) => self.error = format!("Speicherfehler · {}", e),
+            Err(e) => self.error = tr!("error.save_failed", e = e),
         }
         self.elapsed = 0.;
     }
@@ -151,9 +216,21 @@ impl AppState {
                     .iter()
                     .rev()
                     .take_while(|e| e.second == end)
-                    .any(|e| matches!(e.label.as_str(), "Rot" | "Gelb-Rot"));
-                if end == 2700 || end == 5400 || sending_off {
-                    if sending_off {
+                    .any(|e| e.note.dismissal());
+                // An injured player of ours needs a replacement.
+                let hurt = !self.g.club().delegate
+                    && self
+                        .g
+                        .live
+                        .log
+                        .iter()
+                        .rev()
+                        .take_while(|e| e.second == end)
+                        .any(|e| e.note == pitch::Note::Injury && e.side == self.g.side());
+                if end == 2700 || end == 5400 || sending_off || hurt {
+                    if hurt {
+                        self.screen.panel = 0;
+                    } else if sending_off {
                         self.screen.panel = 2;
                     }
                     self.running = false;
@@ -166,7 +243,7 @@ impl AppState {
                 }
             }
         }
-        if self.elapsed > 8. || !self.running {
+        if self.elapsed > 30. || !self.running {
             self.save();
         }
     }
@@ -178,7 +255,7 @@ impl Drop for AppState {
 }
 fn setup(mut commands: Commands, server: Res<AssetServer>, mut app: ResMut<AppState>) {
     commands.spawn(Camera2d);
-    app.ground = server.load("ground.png");
+    app.faces = server.load("portraits.png");
 }
 fn update(mut app: ResMut<AppState>, time: Res<Time<Real>>, mut settings: ResMut<WinitSettings>) {
     app.tick(time.delta_secs().min(0.1));
@@ -190,14 +267,79 @@ fn update(mut app: ResMut<AppState>, time: Res<Time<Real>>, mut settings: ResMut
     settings.unfocused_mode =
         UpdateMode::reactive_low_power(Duration::from_millis(if app.running { 95 } else { 1000 }));
 }
+/// A picture that changes with the game. The old one stays until the new one is ready.
+#[derive(Default)]
+struct Picture {
+    shown: Option<(String, Handle<Image>, bevy_egui::egui::TextureId)>,
+    next: Option<(String, Handle<Image>)>,
+}
+impl Picture {
+    fn show(&mut self, path: String, contexts: &mut EguiContexts, server: &AssetServer) {
+        let current = self.shown.as_ref().is_some_and(|s| s.0 == path);
+        if !current && self.next.as_ref().is_none_or(|n| n.0 != path) {
+            self.next = Some((path.clone(), server.load(path)));
+        }
+        let ready = self
+            .next
+            .as_ref()
+            .is_some_and(|(_, image)| self.shown.is_none() || server.is_loaded(image));
+        if ready && let Some((path, image)) = self.next.take() {
+            if let Some((_, old, _)) = self.shown.take() {
+                contexts.remove_image(&old);
+            }
+            let id = contexts.add_image(EguiTextureHandle::Strong(image.clone()));
+            self.shown = Some((path, image, id));
+        }
+    }
+    fn ready(&self, server: &AssetServer) -> bool {
+        self.next.is_none() && self.shown.as_ref().is_none_or(|s| server.is_loaded(&s.1))
+    }
+    fn id(&self) -> bevy_egui::egui::TextureId {
+        self.shown.as_ref().map_or_else(default, |s| s.2)
+    }
+}
+#[derive(Default)]
+struct Pictures {
+    faces: Option<bevy_egui::egui::TextureId>,
+    ground: Picture,
+    view: Picture,
+    parts: Picture,
+}
 fn draw(
     mut contexts: EguiContexts,
     mut app: ResMut<AppState>,
-    mut tex: Local<Option<bevy_egui::egui::TextureId>>,
+    server: Res<AssetServer>,
+    mut pictures: Local<Pictures>,
 ) -> Result {
-    let id = *tex
-        .get_or_insert_with(|| contexts.add_image(EguiTextureHandle::Strong(app.ground.clone())));
-    ui::render(contexts.ctx_mut()?, &mut app, id);
+    let p = &mut *pictures;
+    let faces = *p
+        .faces
+        .get_or_insert_with(|| contexts.add_image(EguiTextureHandle::Strong(app.faces.clone())));
+    let (stage, light) = app.g.scenery();
+    let file = format!("stadium/{stage}-{}.jpg", light.file());
+    p.ground.show(file, &mut contexts, &server);
+    if app.screen.on_grounds() {
+        let weather = app.g.weather();
+        let view = format!("grounds/{}.jpg", weather.file());
+        p.view.show(view, &mut contexts, &server);
+        let parts = if weather == grounds::Light::Snow {
+            "grounds/parts-snow.png"
+        } else {
+            "grounds/parts.png"
+        };
+        p.parts.show(parts.into(), &mut contexts, &server);
+    }
+    app.ready = server.is_loaded(&app.faces)
+        && [&p.ground, &p.view, &p.parts]
+            .iter()
+            .all(|i| i.ready(&server));
+    let art = ui::Art {
+        ground: p.ground.id(),
+        faces,
+        view: p.view.id(),
+        parts: p.parts.id(),
+    };
+    ui::render(contexts.ctx_mut()?, &mut app, art);
     Ok(())
 }
 fn main() {
@@ -205,7 +347,7 @@ fn main() {
         .map(PathBuf::from)
         .unwrap_or_else(|| {
             PathBuf::from(std::env::var_os("HOME").unwrap_or_default())
-                .join("Library/Application Support/Platzelf/karriere.json")
+                .join("Library/Application Support/Platzelf/career.json")
         });
     let resources = std::env::current_exe()
         .unwrap()
@@ -221,13 +363,15 @@ fn main() {
             .into_owned()
     };
     let mut app = App::new();
+    text::set(text::Lang::system());
     let mut state = AppState::new(path);
     if std::env::var_os("PLATZELF_PREVIEW").is_none() {
         state.desktop.prefs = preferences::Preferences::read(&state.base);
-        if let Some(id) = state.desktop.prefs.career
-            && state.career_path(Some(id)).is_file()
-        {
-            state.switch(Some(id));
+        text::set(state.desktop.prefs.language());
+        state.hall = legacy::read(&state.base);
+        let slot = state.desktop.prefs.slot;
+        if state.slot_path(slot).is_file() {
+            state.switch(slot);
         }
         state.desktop.page = preferences::Page::Home;
     }
@@ -241,7 +385,7 @@ fn main() {
                 .set(WindowPlugin {
                     close_when_requested: false,
                     primary_window: Some(Window {
-                        title: "Platzelf".into(),
+                        title: tr!("app.name").into(),
                         resolution: WindowResolution::new(1280, 820),
                         resize_constraints: WindowResizeConstraints {
                             min_width: 940.,
@@ -258,99 +402,7 @@ fn main() {
         .add_systems(Update, (update, preferences::apply, sound::play).chain())
         .add_systems(EguiPrimaryContextPass, draw);
     if let Some(output) = std::env::var_os("PLATZELF_PREVIEW") {
-        use bevy::render::view::screenshot::{Screenshot, ScreenshotCaptured, save_to_disk};
-        app.world_mut().resource_mut::<AppState>().locked = true;
-        if std::env::args().any(|arg| arg == "--preview-profiles") {
-            let mut state = app.world_mut().resource_mut::<AppState>();
-            state.screen.page = 1;
-            state.screen.profiles = true;
-        } else if std::env::args().any(|arg| arg == "--preview-training") {
-            let mut state = app.world_mut().resource_mut::<AppState>();
-            let mut game = Game::new();
-            for day in 0..5 {
-                if day > 0 {
-                    game.planned = training::recommend(&game.reports).map(|advice| advice.plan);
-                    game.next(None);
-                }
-                game.live.until(5400, &game.teams, Some(game.manager));
-                game.settle();
-            }
-            state.screen = ui::Screen::new(&game);
-            state.screen.page = 4;
-            state.g = game;
-        } else if std::env::args().any(|arg| arg == "--preview-tactics") {
-            let mut state = app.world_mut().resource_mut::<AppState>();
-            let mut game = Game::new();
-            game.live.until(2700, &game.teams, Some(0));
-            game.teams[0].shape = 1;
-            game.teams[0].plan = 2;
-            game.teams[0].press = 2;
-            game.live.until(5400, &game.teams, Some(0));
-            game.settle();
-            state.screen = ui::Screen::new(&game);
-            state.screen.show_comparison();
-            state.g = game;
-        }
-        if let Some(mode) =
-            std::env::args().find_map(|s| s.strip_prefix("--pro-preview=").map(String::from))
-        {
-            let mut state = app.world_mut().resource_mut::<AppState>();
-            let mut game = if mode == "season" || mode == "start" {
-                Game::new()
-            } else {
-                Game::professional(0, 0)
-            };
-            let count = match mode.as_str() {
-                "season" => 22,
-                "trend" | "growth" => 5,
-                "events" | "load" | "groups" | "europe" | "exit" => 2,
-                _ => 0,
-            };
-            for i in 0..count {
-                if i > 0 {
-                    game.next(None);
-                }
-                game.live.until(5400, &game.teams, Some(game.manager));
-                game.settle();
-            }
-            state.screen = ui::Screen::new(&game);
-            state.screen.preview(&mode);
-            use preferences::Page;
-            state.desktop.page = match mode.as_str() {
-                "start" => Page::Home,
-                "about" => Page::About,
-                "settings" => Page::Settings,
-                "exit" => Page::Exit,
-                "season" => Page::Season,
-                _ => Page::Play,
-            };
-            state.g = game;
-        }
-        app.add_systems(
-            Update,
-            move |mut commands: Commands,
-                  mut count: Local<u32>,
-                  gpu: Res<bevy::render::renderer::RenderAdapterInfo>,
-                  server: Res<AssetServer>,
-                  state: Res<AppState>| {
-                if !server.is_loaded(&state.ground) {
-                    return;
-                }
-                *count += 1;
-                if *count == 6 {
-                    println!("Rendering via {} / {:?}", gpu.name, gpu.backend);
-                    // The preview is read-only. Complete the synchronous capture even
-                    // when macOS has suspended redraws for an obscured window.
-                    let mut save = save_to_disk(PathBuf::from(&output));
-                    commands.spawn(Screenshot::primary_window()).observe(
-                        move |event: On<ScreenshotCaptured>| {
-                            save(event);
-                            std::process::exit(0);
-                        },
-                    );
-                }
-            },
-        );
+        preview::prepare(&mut app, output.into());
     }
     app.run();
 }

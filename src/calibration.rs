@@ -1,9 +1,12 @@
 //! Reproducible cohort checks. Sources and inclusion criteria in docs/calibration.md.
 use crate::{
-    model::{Game, ROLES},
+    model::{
+        Game, ROLES,
+        Role::{self, *},
+    },
     pitch::Match,
 };
-const POS: [&str; 5] = ["IV", "LV", "ZM", "LM", "ST"];
+const POS: [Role; 5] = [CentreBack, LeftBack, CentreMid, LeftMid, Striker];
 // Best five values per metric and player, rescale 98-minute games to 90.
 const REG: [[f32; 3]; 5] = [
     [10178.1, 398.1, 124.6],
@@ -40,33 +43,41 @@ impl Sample {
 fn run(first: usize, count: usize) {
     let pro = Game::professional(0, 0);
     let mut am = Game::new();
-    for t in &mut am.teams[12..] {
-        t.shape = 1;
+    let [low, regional] = [0, 3].map(|d| am.divisions[d].clone());
+    let top = &pro.divisions[5..];
+    for &id in &regional {
+        am.teams[id].shape = 1;
     }
     for level in 0..4 {
         let g = if level >= 2 { &pro } else { &am };
         let mut rows: [[Sample; 3]; 5] = Default::default();
         let mut dist = vec![];
         let mut best = std::collections::BTreeMap::new();
-        for seed in first..first + if level == 1 { 72 } else { count } {
+        for seed in first..first + if level == 1 { 96 } else { count } {
             let mut rng = crate::model::Rng(8345 + seed as u64 * 141);
             let mut pick = |n| rng.next() as usize % n;
             let ids = match level {
                 0 => {
                     let i = pick(12);
-                    [i, (i + 1 + pick(11)) % 12]
+                    [low[i], low[(i + 1 + pick(11)) % 12]]
                 }
                 1 => {
                     let i = seed - first;
-                    [12 + i % 12, 12 + (i % 12 + 1 + i / 12) % 12]
+                    [regional[i % 16], regional[(i % 16 + 1 + i / 16) % 16]]
                 }
                 2 => {
                     let i = pick(18);
-                    [i, (i + 1 + pick(17)) % 18]
+                    [top[0][i], top[0][(i + 1 + pick(17)) % 18]]
                 }
                 _ => {
                     let i = pick(6);
-                    [i * 18 + pick(6), (i + 1 + pick(5)) % 6 * 18 + pick(6)]
+                    let mut best = |i: usize| {
+                        let mut ids = top[i].clone();
+                        ids.sort_by(|&a, &b| pro.teams[b].level.total_cmp(&pro.teams[a].level));
+                        ids[pick(6)]
+                    };
+                    let first = best(i);
+                    [first, best((i + 1 + seed % 5) % 6)]
                 }
             };
             let mut m = Match::new(ids, &g.teams, seed as u64, level != 0);
@@ -90,10 +101,10 @@ fn run(first: usize, count: usize) {
                         continue;
                     }
                     let role = match ROLES[t.shape][i] {
-                        "IV" => 0,
-                        "LV" | "RV" => 1,
-                        "ZM" => 2,
-                        "ST" => 4,
+                        CentreBack => 0,
+                        LeftBack | RightBack => 1,
+                        CentreMid => 2,
+                        Striker => 4,
                         _ => 3,
                     };
                     if level == 1 {
@@ -136,7 +147,7 @@ fn run(first: usize, count: usize) {
             for (i, row) in rows.iter().enumerate() {
                 let means = row[0].mean();
                 assert!(row[0].n > 0);
-                println!("regional {} n={} {:.0?}", POS[i], row[0].n, &means[..3]);
+                println!("regional {:?} n={} {:.0?}", POS[i], row[0].n, &means[..3]);
                 for j in 0..3 {
                     err[j] += (means[j] * 98. / 90. / REG[i][j] - 1.).abs() * 20.;
                 }
@@ -162,7 +173,7 @@ fn run(first: usize, count: usize) {
                     means[j] += val / k as f32;
                 }
             }
-            println!("{} {:.1?}", POS[i], means);
+            println!("{:?} {:.1?}", POS[i], means);
             let rel = |v: f32, target: f32| (v / target - 1.).abs() * 20.;
             if level == 2 {
                 for j in 0..2 {
@@ -251,7 +262,7 @@ fn session_rates_and_peak_windows() {
     ] {
         session.days_to_match = day;
         session.minutes = duration;
-        let l = session.estimate("IV", &p);
+        let l = session.estimate(CentreBack, &p);
         assert!(
             (l.meters - total).abs() < 0.1
                 && (l.fast - fast).abs() < 0.1
@@ -260,7 +271,7 @@ fn session_rates_and_peak_windows() {
     }
     session.drill = Sprint;
     session.minutes = 60.;
-    let peak = session.estimate("ST", &p).peak_set;
+    let peak = session.estimate(Striker, &p).peak_set;
     println!("Peak sprint-event metres {peak:.1}");
     assert!((63.18..=107.49).contains(&peak));
     assert_eq!(athlete(10.).sprint_distances(25., 5.5).0, 0.);
@@ -282,7 +293,7 @@ fn physical_response_to_reference_programmes() {
             drill: Sprint,
         };
         for _ in 0..if pro { 8 } else { 12 } {
-            let work = session.estimate("ZM", &p);
+            let work = session.estimate(CentreMid, &p);
             p.develop(Sprint, work.sprint_dose, 1, pro);
         }
         let gain = base - p.sprint_time(length, 100.);
@@ -308,15 +319,16 @@ fn physical_response_to_reference_programmes() {
 #[test]
 fn recovery_after_ninety_minutes() {
     let mut g = Game::new();
-    for t in &mut g.teams[12..] {
-        for p in &mut t.players {
+    let ids = g.divisions[1].clone();
+    for &id in &ids {
+        for p in &mut g.teams[id].players {
             p.fitness = 100.;
         }
     }
     let mut losses = [0.; 4];
     let mut n = 0.;
     for i in 0..12 {
-        let mut m = g.fixture([12 + i, 12 + (i + 1) % 12]);
+        let mut m = g.fixture([ids[i], ids[(i + 1) % 12]]);
         m.until(5400, &g.teams, None);
         for (s, id) in m.ids.iter().enumerate() {
             for (p, st) in m.stats[s].iter().enumerate() {
@@ -353,6 +365,7 @@ fn actual_plans_scale_load_and_carry_it_into_the_next_fixture() {
             &g.live.stats[g.side()],
             days,
             false,
+            &mut crate::model::Rng(1),
         );
         team.players[5].clone()
     };
@@ -369,19 +382,4 @@ fn actual_plans_scale_load_and_carry_it_into_the_next_fixture() {
             && long.fitness < normal.fitness
     );
     assert!(long.profile.sprint > normal.profile.sprint);
-}
-
-#[test]
-fn older_saves_do_not_relabel_effort_points_as_srpe() {
-    let old: Development = serde_json::from_str(r#"{"effort":7.5,"attended":1}"#).unwrap();
-    assert_eq!(old.attended, 1);
-    assert!(old.block.is_none());
-    let mut g = Game::professional(0, 0);
-    assert!(!g.live.european);
-    g.europe.as_mut().unwrap().active = true;
-    let mut legacy = serde_json::to_value(g.fixture([0, 18])).unwrap();
-    legacy.as_object_mut().unwrap().remove("european");
-    g.live = serde_json::from_value(legacy).unwrap();
-    g.init_profiles();
-    assert!(g.live.european);
 }

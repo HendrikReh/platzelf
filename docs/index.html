@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Platzelf · Football management for Apple Silicon</title>
-  <meta name="description" content="Manage a German amateur club or chase a Champions League place. Watch all 22 players, compare tactical heatmaps and plan training in Platzelf, an offline game for Mac.">
+  <meta name="description" content="Take a village club from the Kreisliga to the Champions League. Watch every match, build the ground, outwit your rivals and leave a legacy in Platzelf, an offline football manager for Mac.">
   <meta name="theme-color" content="#0b1016">
   <link rel="canonical" href="https://hendrikreh.github.io/platzelf/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Platzelf · A goal down. Your move.">
-  <meta property="og:description" content="An offline football management game for Apple Silicon Macs. Change the press, follow the runners and see what changed after half-time.">
+  <meta property="og:description" content="An offline football manager for Apple Silicon Macs. Six German divisions, one village club and as many seasons as you like.">
   <meta property="og:url" content="https://hendrikreh.github.io/platzelf/">
   <meta property="og:image" content="https://hendrikreh.github.io/platzelf/start.png">
-  <meta property="og:image:alt" content="Platzelf with the SV Eichenau starting eleven lined up at Heidepark.">
+  <meta property="og:image:alt" content="Platzelf with the SV Eichenau starting eleven lined up on the village pitch.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="web/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="web/style.css">
@@ -23,7 +23,7 @@
   <header class="wrap bar">
     <a class="brand" href="#top"><img src="web/logo.svg" alt="" width="44" height="44">Platzelf</a>
     <nav aria-label="Main">
-      <a href="#match">Matchday</a><a href="#tactics">Tactics</a><a href="#training">Training</a><a href="#careers">Careers</a><a href="#install">Install</a>
+      <a href="#climb">Career</a><a href="#match">Matchday</a><a href="#club">Club</a><a href="#training">Training</a><a href="#install">Install</a>
       <a class="outline" href="https://github.com/HendrikReh/platzelf">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -31,7 +31,7 @@
     <section class="hero" aria-labelledby="headline">
       <div class="field" aria-hidden="true">
         <div class="stadium">
-          <img src="web/heidepark.webp" width="1800" height="1181" alt="" fetchpriority="high">
+          <img src="web/ground.webp" width="1800" height="1180" alt="" fetchpriority="high">
           <canvas width="1830" height="1200"></canvas>
         </div>
       </div>
@@ -42,37 +42,78 @@
         </div>
         <div class="copy">
           <h1 id="headline">A goal down.<br><em>Your move.</em></h1>
-          <p>Platzelf is an offline football management game for Apple Silicon Macs. Change the press at half-time, watch your wingers push forward and see where the next chance comes from.</p>
+          <p>Platzelf is an offline football manager for Apple Silicon Macs. Start with a village club in the Kreisliga, watch every match from above and find out how far you can take it.</p>
           <div class="actions">
             <a class="button" href="#install">Build for Mac <span aria-hidden="true">↓</span></a>
             <button type="button" id="toggle" hidden>Play replay</button>
           </div>
-          <p class="note">Single player &nbsp;·&nbsp; German interface &nbsp;·&nbsp; Built with Rust and Bevy</p>
+          <p class="note">Single player &nbsp;·&nbsp; German and English &nbsp;·&nbsp; Built with Rust and Bevy</p>
         </div>
       </div>
+    </section>
+    <section class="wrap split" id="climb">
+      <div>
+        <p class="eyebrow">Career</p>
+        <h2>It takes years to get to the top</h2>
+        <p>Six German divisions are linked by promotion and relegation. Players grow up, peak and retire. Your youngsters replace them, and now and then a golden generation comes through.</p>
+        <p>The career shown here began at SV Eichenau in the Kreisliga. After seven seasons, one sacking and a move to SV Rheinhagen, the league title followed in year 15.</p>
+        <a class="link" href="help.html#career">How a career works <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="shot" href="seasons.png"><img src="web/seasons.webp" width="1320" height="846" loading="lazy" alt="The history page with 17 seasons at SV Rheinhagen from the Landesliga to the 1. Liga, and the champions of every league in 2049/50."></a>
+    </section>
+    <section class="wrap split reverse">
+      <div>
+        <p class="eyebrow">This week</p>
+        <h2>A stray dog and a leaking roof</h2>
+        <p>Every week brings at most three decisions. A player wants a new contract, the board asks for a target, or someone has put fish in the vents. Answer them yourself, or let your assistant deal with whatever you leave open.</p>
+        <p>There are 76 stories. Each answer has a real effect, and some come back months later.</p>
+      </div>
+      <a class="shot" href="week.png"><img src="web/week.webp" width="1320" height="846" loading="lazy" alt="The week page with three cards: a dog by the pitch, a prank among players and a leaking clubhouse roof."></a>
     </section>
     <section class="wrap split" id="match">
       <div>
         <p class="eyebrow">Matchday</p>
-        <h2>Give your winger a run to make</h2>
-        <p>Pause the match. Pick a player, then click the patch of grass you want them to attack. A run down the line can stretch the defence and leave room for a teammate inside.</p>
-        <p>Watch all 22 players in real time, speed up to 128× or jump straight to half-time. The replay above follows 32 seconds of a simulated league match at Heidepark.</p>
+        <h2>Opponents learn your habits</h2>
+        <p>Formation, style and pressing each have a counter. Play the same way too often and the other bench will be ready for it. Before kick-off you can see what an opponent usually does and who has the better of it.</p>
+        <p>Watch all 22 players, speed up to 128× or jump to half-time. Pause, pick a player and click open grass to send them on a run. The replay above shows 32 seconds of a simulated Kreisliga match.</p>
         <a class="link" href="help.html#first">Play your first match <span aria-hidden="true">→</span></a>
       </div>
-      <a class="shot" href="spieltag.png"><img src="web/spieltag.webp" width="1320" height="845" loading="lazy" alt="SV Eichenau in a 4-4-2 before kick-off, with the tactics and substitutes panel open."></a>
+      <a class="shot" href="match.png"><img src="web/match.webp" width="1320" height="846" loading="lazy" alt="SV Rheinhagen in a 3-5-2 before a derby against SC Emsmoor in a 28,000-seat stadium, with the tactics panel open."></a>
     </section>
     <section class="wrap split reverse" id="tactics">
       <div>
         <p class="eyebrow">Tactics</p>
         <h2>Did the switch work?</h2>
-        <p>In the match shown here, Eichenau traded a 4-4-2 for a 4-3-3 and pressed higher. The outfield players spent more time in the attacking third. Did that extra time lead to better chances?</p>
-        <p>Orange marks ground the team occupied more often after the switch. Blue shows where they spent less time. Compare possession and expected goals alongside the map.</p>
+        <p>In the match shown here, Eichenau traded a 4-4-2 for an attacking 4-3-3 with a high press. The outfield players spent far more time in the final third. The heatmap also shows the price: fewer good chances than before the break.</p>
+        <p>Orange marks ground the team occupied more often after the switch. Blue shows where they spent less time.</p>
         <div class="comparison">
-          <span>Time in the attacking third</span>
-          <strong>14.6% <span aria-hidden="true">→</span> <em>26.1%</em></strong>
+          <span>Time in the final third</span>
+          <strong>16.2% <span aria-hidden="true">→</span> <em>26.8%</em></strong>
         </div>
       </div>
-      <a class="shot" href="taktikvergleich.png"><img src="web/taktikvergleich.webp" width="1320" height="845" loading="lazy" alt="Tactical heatmap comparing two halves of a 2–1 win. The attacking third share rose from 14.6% to 26.1%."></a>
+      <a class="shot" href="comparison.png"><img src="web/comparison.webp" width="1320" height="846" loading="lazy" alt="Tactical heatmap comparing two halves of a 3–1 win. The share of time in the final third rose from 16.2% to 26.8%."></a>
+    </section>
+    <section class="wrap gallery" id="club">
+      <p class="eyebrow">Club</p>
+      <h2>Build something that lasts</h2>
+      <p class="lead">You work within the board’s budget. Miss the target for too long and you will be looking for a new job, usually at a smaller club.</p>
+      <div class="grid">
+        <article>
+          <a class="shot" href="campus.png"><img src="web/campus.webp" width="1320" height="846" loading="lazy" alt="SV Rheinhagen’s ground with a covered stadium, academy, training ground, medical centre and scouting office."></a>
+          <h3>From a village pitch to 62,000 seats</h3>
+          <p>Develop the stadium, academy, training ground, medical care and scouting in four steps each. Everything you build appears on the site, and it all costs money to run.</p>
+        </article>
+        <article>
+          <a class="shot" href="rivals.png"><img src="web/rivals.webp" width="1320" height="846" loading="lazy" alt="Four rival coaches with their portraits, clubs, styles, results against you and the intensity of each rivalry."></a>
+          <h3>Rivals who remember</h3>
+          <p>Four coaches cross your path again and again. They have their own styles, they age, they change clubs and they try to sign your best players.</p>
+        </article>
+        <article>
+          <a class="shot" href="market.png"><img src="web/market.webp" width="1320" height="846" loading="lazy" alt="Eight transfer candidates and the negotiation with a 30-year-old midfielder about wage, contract length and role."></a>
+          <h3>Sign people, not numbers</h3>
+          <p>One player wants money, another wants to play, a third lives round the corner. Negotiate wage, contract and role. Nobody knows for certain how good a youngster will become.</p>
+        </article>
+      </div>
     </section>
     <section class="wrap gallery" id="training">
       <p class="eyebrow">Training</p>
@@ -80,7 +121,7 @@
       <p class="lead">Your winger kept losing the ball under pressure. Your fullback spent the second half sprinting to cover. They can come to the same session and do different work.</p>
       <div class="grid">
         <article>
-          <a class="shot" href="events.png"><img src="web/events.webp" width="1320" height="846" loading="lazy" alt="Heatmap of receptions under pressure during a European fixture."></a>
+          <a class="shot" href="events.png"><img src="web/events.webp" width="1320" height="846" loading="lazy" alt="Heatmap of receptions under pressure during a 4–1 away win."></a>
           <h3>Find the problem</h3>
           <p>Filter by player, half or score. Look for lost balls, passes out of trouble and places where your press won possession back.</p>
         </article>
@@ -90,7 +131,7 @@
           <p>Plan two sessions. Try a passing drill in a tight space for the winger, a lighter day for the fullback and extra runs for the reserves.</p>
         </article>
         <article>
-          <a class="shot" href="growth.png"><img src="web/growth.webp" width="1320" height="846" loading="lazy" alt="Lukas Winter’s development chart and individual skill changes over four training blocks."></a>
+          <a class="shot" href="growth.png"><img src="web/growth.webp" width="1320" height="846" loading="lazy" alt="Simon Kroll’s development chart and individual skill changes over four training blocks."></a>
           <h3>Track the next few weeks</h3>
           <p>Follow twelve attributes over as many as 52 training blocks. Compare a player’s development with their match reports before changing the plan.</p>
         </article>
@@ -100,26 +141,31 @@
       <div>
         <p class="eyebrow">Player development</p>
         <h2>Three days until kick-off</h2>
-        <p>Who can go again on Wednesday? Check sprint distance, session effort and lingering fatigue. A rested substitute may be the better choice for a high press.</p>
+        <p>Who can go again on Wednesday? Check sprint distance, session effort and lingering fatigue. Tired players get hurt more easily, so a rested substitute may be the better choice.</p>
         <p>Published amateur, Bundesliga and Champions League data inform running distances and training loads. The players are fictional, and the recovery figures are game estimates.</p>
         <a class="link" href="https://github.com/HendrikReh/platzelf/blob/main/docs/calibration.md">Read the calibration report <span aria-hidden="true">↗</span></a>
       </div>
-      <a class="shot" href="load.png"><img src="web/load.webp" width="1320" height="846" loading="lazy" alt="Till Berg’s workload after 59 minutes, with sprints, fitness, training distance and session effort."></a>
+      <a class="shot" href="load.png"><img src="web/load.webp" width="1320" height="846" loading="lazy" alt="Benedikt Nowak’s workload after 90 minutes, with sprints, fitness, training distance and session effort."></a>
     </section>
-    <section class="wrap gallery" id="careers">
-      <p class="eyebrow">Careers</p>
-      <h2>Floodlights or European nights?</h2>
-      <p class="lead">Start small in northern Germany or walk into a top-flight dressing room. Each career has its own save on your Mac.</p>
-      <div class="grid pair">
+    <section class="wrap gallery" id="legacy">
+      <p class="eyebrow">Legacy</p>
+      <h2>Nothing is forgotten</h2>
+      <p class="lead">The chronicle keeps every champion, your records and the matches worth telling. There is no time limit. You retire when you want to.</p>
+      <div class="grid">
         <article>
-          <a class="shot" href="career.png"><img src="web/career.webp" width="1320" height="846" loading="lazy" alt="Career selection with the amateur leagues and the 18 clubs in Germany’s first division."></a>
-          <h3>Keeping a small club going</h3>
-          <p>At SV Eichenau, evening training competes with the day job. Floodlights can get more players to practice. Decide whether the club can afford them, set ticket prices and chase one of two promotion places.</p>
+          <a class="shot" href="people.png"><img src="web/people.webp" width="1320" height="846" loading="lazy" alt="Twelve former players with portraits, matches, goals and where they are today."></a>
+          <h3>Old favourites come back</h3>
+          <p>Follow former players after they leave. Some end up on another bench. Others return to your club as a youth coach, an assistant or a scout.</p>
         </article>
         <article>
-          <a class="shot" href="europe.png"><img src="web/europe.webp" width="1320" height="846" loading="lazy" alt="The Champions League table and opening fixtures in Platzelf."></a>
-          <h3>Managing two competitions</h3>
-          <p>Choose from 108 fictional clubs across six countries. The top six in each league qualify for the Champions League. Face eight opponents in the league phase and rotate your 25 players around midweek travel.</p>
+          <a class="shot" href="europe.png"><img src="web/europe.webp" width="1320" height="846" loading="lazy" alt="The Champions League table with 36 clubs and the results of the first matchday."></a>
+          <h3>Cup nights and Europe</h3>
+          <p>In the German Cup, a village club can draw a giant at home. The top six of six national leagues play in the Champions League with its 36-club league phase.</p>
+        </article>
+        <article>
+          <a class="shot" href="farewell.png"><img src="web/farewell.webp" width="1320" height="846" loading="lazy" alt="The career review with 24 seasons, one league title, one cup, six promotions and a legacy of 799 points."></a>
+          <h3>A place in the hall of fame</h3>
+          <p>At the end, your career becomes a legacy score. Six optional challenges are waiting for the next one, such as winning the league without ever paying a transfer fee.</p>
         </article>
       </div>
     </section>
@@ -133,10 +179,10 @@
             <h3>What you need</h3>
             <ul>
               <li>A Mac with Apple silicon</li>
-              <li><a href="https://rustup.rs/">Rust and Cargo</a> (tested with Rust 1.94.1)</li>
+              <li><a href="https://rustup.rs/">Rust and Cargo</a> (tested with Rust 1.100.1)</li>
               <li>Apple’s Command Line Tools for Xcode</li>
             </ul>
-            <p>The first build also compiles Bevy and can take several minutes. The stadium is already rendered. You only need Blender to change it.</p>
+            <p>The first build also compiles Bevy and can take several minutes. All stadiums and portraits are already rendered. You only need Blender to change them.</p>
             <a class="link" href="help.html">Controls and troubleshooting <span aria-hidden="true">→</span></a>
           </div>
           <ol>

@@ -12,7 +12,7 @@ fn filters(c: &Canvas, a: &mut AppState, x: f32) {
         sc.player = a.g.live.stats[sc.heat_side].len();
     }
     let n = a.g.live.stats[sc.heat_side].len();
-    c.label(x, 300., "SPIELER");
+    c.label(x, 300., tr!("heat.player"));
     if c.btn([x, 316., 38., 36.], "‹", false) {
         sc.player = (sc.player + n) % (n + 1)
     }
@@ -20,27 +20,28 @@ fn filters(c: &Canvas, a: &mut AppState, x: f32) {
         sc.player = (sc.player + 1) % (n + 1)
     }
     let name = if sc.player >= n {
-        "Gesamtes Team".to_string()
+        tr!("heat.team").to_string()
     } else {
-        format!(
-            "{}  {}",
-            sc.player + 1,
-            a.g.teams[a.g.live.ids[sc.heat_side]].players[sc.player].name
-        )
+        let p = &a.g.teams[a.g.live.ids[sc.heat_side]].players[sc.player];
+        format!("{}  {}", p.shirt, p.name)
     };
     c.txt(x + 144., 334., name, 14., INK, MID, true);
-    c.label(x, 382., "ZEITRAUM");
+    c.label(x, 382., tr!("heat.period"));
     if let Some(i) = c.group(
         [x, 398., 289., 36.],
-        &["Gesamt", "1. Hälfte", "2. Hälfte"],
+        &[
+            tr!("heat.all_match"),
+            tr!("heat.first_half"),
+            tr!("heat.second_half"),
+        ],
         sc.half,
     ) {
         sc.half = i;
     }
-    c.label(x, 464., "BALLBESITZ");
+    c.label(x, 464., tr!("heat.possession"));
     if let Some(i) = c.group(
         [x, 480., 289., 36.],
-        &["Alle", "Eigener", "Gegner"],
+        &[tr!("heat.all"), tr!("heat.own"), tr!("heat.opponent")],
         sc.phase,
     ) {
         sc.phase = i;
@@ -48,7 +49,12 @@ fn filters(c: &Canvas, a: &mut AppState, x: f32) {
     if sc.layer != 0
         && let Some(i) = c.group(
             [x, 526., 289., 30.],
-            &["Alle", "Vorn", "Remis", "Hinten"],
+            &[
+                tr!("heat.all"),
+                tr!("heat.leading"),
+                tr!("heat.level"),
+                tr!("heat.trailing"),
+            ],
             sc.state,
         )
     {
@@ -56,7 +62,7 @@ fn filters(c: &Canvas, a: &mut AppState, x: f32) {
     }
     transparency(c, a, x, 573.);
     let sc = &mut a.screen;
-    if c.btn([x, 614., 289., 30.], "Filter zurücksetzen", false) {
+    if c.btn([x, 614., 289., 30.], tr!("heat.reset"), false) {
         sc.player = a.g.live.stats[sc.heat_side].len();
         sc.half = 0;
         sc.phase = 0;
@@ -66,16 +72,8 @@ fn filters(c: &Canvas, a: &mut AppState, x: f32) {
     }
 }
 fn transparency(c: &Canvas, a: &mut AppState, x: f32, y: f32) {
-    c.label(x, y, "TRANSPARENZ");
-    c.txt(
-        x + 289.,
-        y,
-        format!("{} %", a.g.alpha),
-        13.,
-        LIME,
-        RIGHT,
-        true,
-    );
+    c.label(x, y, tr!("heat.transparency"));
+    c.txt(x + 289., y, percent(a.g.alpha), 13., LIME, RIGHT, true);
     c.fill([x, y + 26., 289., 4.], EDGE, 2.);
     let z = a.g.alpha as f32 * 2.89;
     c.fill([x, y + 26., z, 4.], LIME, 2.);
@@ -94,13 +92,13 @@ fn latest(sc: &Screen, spells: &[Spell]) -> usize {
 }
 
 const LAYERS: [&str; 7] = [
-    "Positionen",
-    "Sprintstarts",
-    "Ballverluste",
-    "Annahmen unter Druck",
-    "Pressinggewinne",
-    "Abschlüsse",
-    "Vorwärts gelöst",
+    "heat.positions",
+    "heat.sprints",
+    "heat.losses",
+    "heat.pressured",
+    "heat.regains",
+    "heat.shots",
+    "heat.exits",
 ];
 fn layer_selector(c: &Canvas, sc: &mut Screen, x: f32, y: f32) {
     let n = LAYERS.len();
@@ -112,13 +110,21 @@ fn layer_selector(c: &Canvas, sc: &mut Screen, x: f32, y: f32) {
         sc.layer = (sc.layer + 1) % n;
         sc.heat = true;
     }
-    c.txt(x + 144., y + 14., LAYERS[sc.layer], 14., LIME, MID, true);
+    c.txt(
+        x + 144.,
+        y + 14.,
+        tr!(LAYERS[sc.layer]),
+        14.,
+        LIME,
+        MID,
+        true,
+    );
 }
 pub fn controls(c: &Canvas, a: &mut AppState, x: f32) {
     let sc = &mut a.screen;
     if let Some(i) = c.group(
         [x, 144., 289., 38.],
-        &["Positionen", "Taktikvergleich"],
+        &[tr!("heat.positions"), tr!("heat.compare")],
         usize::from(sc.comparison),
     ) {
         sc.comparison = i == 1;
@@ -135,7 +141,7 @@ pub fn controls(c: &Canvas, a: &mut AppState, x: f32) {
             c.txt(
                 x + 289.,
                 661.,
-                format!("n = {count:.0}"),
+                tr!("heat.count", n = count),
                 12.,
                 INK,
                 RIGHT,
@@ -143,16 +149,16 @@ pub fn controls(c: &Canvas, a: &mut AppState, x: f32) {
             );
         }
         c.dot(x + 9., 661., 5., C::YELLOW);
-        c.txt(x + 22., 661., "Seltener", 13., SUB, LEFT, false);
+        c.txt(x + 22., 661., tr!("heat.less"), 13., SUB, LEFT, false);
         c.dot(x + 109., 661., 5., RED);
-        c.txt(x + 122., 661., "Häufiger", 13., SUB, LEFT, false);
+        c.txt(x + 122., 661., tr!("heat.more"), 13., SUB, LEFT, false);
     }
     if c.btn(
         [x, c.h - 76., 289., 38.],
         if a.screen.heat {
-            "Heatmap ausblenden"
+            tr!("heat.hide")
         } else {
-            "Heatmap einblenden"
+            tr!("heat.show")
         },
         false,
     ) {
@@ -180,10 +186,10 @@ fn describe(c: &Canvas, x: f32, y: f32, s: &Spell, tag: &str, col: C) {
         x,
         y + 21.,
         format!(
-            "{}   ·   {}   ·   Pressing {}",
+            "{}   ·   {}   ·   {}",
             SHAPES[t.shape],
-            PLAN[t.plan],
-            ["tief", "mittel", "hoch"][t.press]
+            tr!(["tactics.defensive", "tactics.balanced", "tactics.attacking"][t.plan]),
+            tr!(["heat.press_low", "heat.press_medium", "heat.press_high"][t.press])
         ),
         14.,
         INK,
@@ -193,7 +199,7 @@ fn describe(c: &Canvas, x: f32, y: f32, s: &Spell, tag: &str, col: C) {
     c.txt(
         x,
         y + 40.,
-        format!("{} Laufwege", runs),
+        tr!("heat.runs", n = runs),
         12.,
         SUB,
         LEFT,
@@ -211,7 +217,11 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
         format!(
             "{}   ·   {}",
             c.club(a.g.manager),
-            if sc.layer == 0 { "Feldspieler" } else { "Team" }
+            if sc.layer == 0 {
+                tr!("heat.outfield")
+            } else {
+                tr!("heat.squad")
+            }
         ),
         14.,
         INK,
@@ -221,7 +231,11 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
     c.txt(
         x + 289.,
         207.,
-        if s == 0 { "Angriff →" } else { "← Angriff" },
+        if s == 0 {
+            tr!("heat.attack_right")
+        } else {
+            tr!("heat.attack_left")
+        },
         13.,
         SUB,
         RIGHT,
@@ -230,11 +244,14 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
     layer_selector(c, sc, x, 224.);
     if idx == 0 {
         if let Some(first) = spells.first() {
-            describe(c, x, 266., first, "Aktuelle Taktik", LIME);
+            describe(c, x, 266., first, tr!("heat.current"), LIME);
             c.txt(
                 x,
                 325.,
-                format!("Im Angriffsdrittel    {:.1} %", 100. * first.final_third(s)),
+                tr!(
+                    "heat.final_third_value",
+                    n = percent(dec(100. * first.final_third(s), 1))
+                ),
                 15.,
                 INK,
                 LEFT,
@@ -242,10 +259,10 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
             );
         }
         for (i, line) in [
-            "Für einen Vergleich zuerst spielen,",
-            "dann unter Taktik die Formation,",
-            "Spielweise, das Pressing oder einen",
-            "Laufweg ändern und weiterspielen.",
+            tr!("heat.how_1"),
+            tr!("heat.how_2"),
+            tr!("heat.how_3"),
+            tr!("heat.how_4"),
         ]
         .iter()
         .enumerate()
@@ -256,9 +273,9 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
             x,
             510.,
             if sc.layer == 0 {
-                "Gelb bis Rot zeigt die Aufenthaltsdauer."
+                tr!("heat.legend_time")
             } else {
-                "Aktionen pro 90 Min. · eigenes Team"
+                tr!("heat.legend_actions")
             },
             13.,
             INK,
@@ -277,7 +294,7 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
         c.txt(
             x + 144.,
             265.,
-            format!("Änderung {} von {}", idx, spells.len() - 1),
+            tr!("heat.change", n = idx, total = spells.len() - 1),
             13.,
             SUB,
             MID,
@@ -285,18 +302,22 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
         );
         let before = &spells[idx - 1];
         let after = &spells[idx];
-        describe(c, x, 291., before, "Vorher", COOL);
-        describe(c, x, 347., after, "Nachher", WARM);
+        describe(c, x, 291., before, tr!("heat.before"), COOL);
+        describe(c, x, 347., after, tr!("heat.after"), WARM);
         if let Some(i) = c.group(
             [x, 403., 289., 36.],
-            &["Vorher", "Differenz", "Nachher"],
+            &[
+                tr!("heat.before"),
+                tr!("heat.difference"),
+                tr!("heat.after"),
+            ],
             sc.map_mode,
         ) {
             sc.map_mode = i;
             sc.heat = true;
         }
         if sc.map_mode == 1 {
-            for (dx, col, text) in [(0., COOL, "Seltener"), (155., WARM, "Häufiger")] {
+            for (dx, col, text) in [(0., COOL, tr!("heat.less")), (155., WARM, tr!("heat.more"))] {
                 c.dot(x + dx + 7., 459., 5., col);
                 c.txt(x + dx + 21., 459., text, 13., INK, LEFT, false);
             }
@@ -305,9 +326,9 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
                 x,
                 459.,
                 if sc.layer == 0 {
-                    "Gelb bis Rot zeigt die Aufenthaltsdauer."
+                    tr!("heat.legend_time")
                 } else {
-                    "Aktionen pro 90 Min. · eigenes Team"
+                    tr!("heat.legend_actions")
                 },
                 13.,
                 SUB,
@@ -320,17 +341,25 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
             let right = x + 212. + 77. * j as f32;
             let col = [COOL, WARM][j];
             let seconds = spell.duration as f32;
-            c.txt(right, 497., ["Vorher", "Nachher"][j], 12., col, RIGHT, true);
+            c.txt(
+                right,
+                497.,
+                [tr!("heat.before"), tr!("heat.after")][j],
+                12.,
+                col,
+                RIGHT,
+                true,
+            );
             let events = events_in_period(&a.g.live, spell, s, sc.layer).count();
             let metrics = [
                 if sc.layer == 0 {
-                    format!("{:.1} %", 100. * spell.final_third(s))
+                    percent(dec(100. * spell.final_third(s), 1))
                 } else {
                     format!("{}", events)
                 },
-                format!("{:.1} %", 100. * spell.possession as f32 / seconds),
-                format!("{:.2}", spell.xg[0] * 5400. / seconds),
-                format!("{:.2}", spell.xg[1] * 5400. / seconds),
+                percent(dec(100. * spell.possession as f32 / seconds, 1)),
+                dec(spell.xg[0] * 5400. / seconds, 2),
+                dec(spell.xg[1] * 5400. / seconds, 2),
             ];
             for (i, val) in metrics.iter().enumerate() {
                 let y = 522. + i as f32 * 23.;
@@ -340,13 +369,13 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
                         y,
                         [
                             if sc.layer == 0 {
-                                "Im Angriffsdrittel"
+                                tr!("heat.final_third")
                             } else {
-                                "Aktionen gesamt"
+                                tr!("heat.actions")
                             },
-                            "Ballbesitz",
-                            "xG für / 90 Min.",
-                            "xG gegen / 90 Min.",
+                            tr!("heat.ball"),
+                            tr!("heat.xg_for"),
+                            tr!("heat.xg_against"),
                         ][i],
                         13.,
                         SUB,
@@ -362,9 +391,9 @@ fn comparison(c: &Canvas, a: &mut AppState, x: f32) {
             x,
             617.,
             if short {
-                "Unter 5 Min. – wenig Daten"
+                tr!("heat.short")
             } else {
-                "Anteile je Zeitabschnitt"
+                tr!("heat.shares")
             },
             12.,
             if short { ORANGE } else { SUB },
@@ -397,7 +426,7 @@ fn positions(a: &AppState) -> Grid {
         if sc.player < n && p != sc.player {
             continue;
         }
-        for (layer, cells) in st.heat.chunks_exact(150).enumerate() {
+        for (layer, cells) in st.heat.as_chunks::<150>().0.iter().enumerate() {
             if (sc.phase == 0 || sc.phase == 1 + layer % 2)
                 && (sc.half == 0 || sc.half == 1 + layer / 2)
             {
@@ -490,9 +519,9 @@ pub fn paint(c: &Canvas, a: &AppState, point: impl Fn(Point) -> (f32, f32)) {
                 x,
                 y - 10.,
                 if diff {
-                    "Keine räumliche Veränderung"
+                    tr!("heat.no_change")
                 } else {
-                    "Noch keine Daten für diese Auswahl"
+                    tr!("heat.no_data")
                 },
                 13.,
                 INK,
